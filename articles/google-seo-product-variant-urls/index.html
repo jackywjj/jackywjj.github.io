@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>独立站商品变体 SEO：SKU、ProductGroup 与变体 URL 实例 · 杰克的AI实验室</title>
+  <meta name="description" content="对照父商品、可售 SKU、变体网址与 ProductGroup。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/google-seo-product-variant-urls/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>独立站商品变体 SEO：SKU、ProductGroup 与变体 URL 实例</h1>
+  </header>
+  <div class="prose"><p>电商变体验收从父级商品到可售 SKU，再到 URL 与结构化数据。重点是从空白会话能否用链接恢复同一个变体。</p>
+<p>以下商品组、SKU 与地址为虚构旅行收纳站的教学例子。</p>
+<p><img src="/images/articles/google-seo-08-product-variant-urls/illustration-01.png" alt="黑色 28L 变体怎么查。父商品 → 可售 SKU → 落地页 → Feed"></p>
+<h2 id="本篇术语"><a href="#本篇术语" class="headerlink" title="本篇术语"></a>本篇术语</h2><ul>
+<li><strong>商品变体（Product variant）</strong>。同一款商品因颜色、尺码等属性不同而形成的可选版本。</li>
+<li><strong>库存单位（Stock Keeping Unit &#x2F; SKU）</strong>。商家用于识别和管理一个可售版本的内部记录单位。</li>
+<li><strong>商品组（ProductGroup）</strong>。结构化数据中归纳相关商品变体和共用属性的类型。</li>
+<li><strong>商品组 ID（Item group ID &#x2F; item_group_id）</strong>。Merchant Center 数据源中用来分组同款变体的标识字段。</li>
+</ul>
+<h2 id="先列清父商品和可买版本"><a href="#先列清父商品和可买版本" class="headerlink" title="先列清父商品和可买版本"></a>先列清父商品和可买版本</h2><p>用「Carry-On Backpack」作为父商品。颜色用黑、蓝、橄榄绿，规格有四档。每个实际可售的组合给稳定 SKU，例如黑色 28L 用 <code>CB28-BLK</code>。库存和价格记录在可售组合下，父商品保存可共用的品牌、基本描述和材质。</p>
+<p>在后台做一个抽查：从 <code>CB28-BLK</code> 找到颜色黑、容量 28L、美国站 USD、当前库存、落地 URL。再抽一个对照 SKU 验证后台记录、买家看到的商品信息和结账时选中项一致。</p>
+<h2 id="选中变体能否从网址重现"><a href="#选中变体能否从网址重现" class="headerlink" title="选中变体能否从网址重现"></a>选中变体能否从网址重现</h2><p>同页选规格可以用带参数的地址预选变体，例如 <code>/en-us/products/carry-on-backpack-28l?color=black</code>。地址打开就要选中黑色 28L，看到该商品的价格和库存。若用多个独立变体页，也需要检查 URL、可抓取入口和规范化。这两种实现都应验收从搜索、广告或 Feed 落地时的指定版本。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/specialty/ecommerce/designing-a-url-structure-for-ecommerce-sites?hl=zh-cn">电商网址结构</a></p>
+<p>常见故障来自只在会话里记规格。运营自己的浏览器记得上一次选的黑色，同事的新会话却回到默认蓝色。用无登录窗口粘贴变体地址，再做一次相同测试，就能区分网址问题和浏览器记忆。</p>
+<h2 id="标记与-Feed-对照着查"><a href="#标记与-Feed-对照着查" class="headerlink" title="标记与 Feed 对照着查"></a>标记与 Feed 对照着查</h2><p>网页的 <code>ProductGroup</code> 表示这组相关变体，各 <code>Product</code> 描述一个可卖版本。Feed 用各变体自己的 ID，共用 <code>item_group_id</code> 表示同一组。在产品标记、Feed 和用户页面上，用实际的同一组属性来对应。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/appearance/structured-data/product-variants?hl=zh-cn">Google 商品变体结构化数据</a> · <a target="_blank" rel="noopener" href="https://support.google.com/merchants/answer/7052112?hl=en">Merchant Center 商品数据规范</a></p>
+<p>验收每个抽样 SKU 时填「父商品 ID、可售 SKU、变体属性、可直达 URL、页面显示、Feed ID、实际库存」。结构化数据能通过测试之后，仍应打开落地页亲手切一遍规格。</p>
+<h2 id="单页变体最小抽查"><a href="#单页变体最小抽查" class="headerlink" title="单页变体最小抽查"></a>单页变体最小抽查</h2><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>父商品组</td>
+<td><code>CB-CARRYON</code></td>
+</tr>
+<tr>
+<td>SKU 和 Feed ID</td>
+<td><code>CB28-BLK</code>（示意商家采用一致映射）</td>
+</tr>
+<tr>
+<td>变体选择地址</td>
+<td><code>/en-us/products/carry-on-backpack-28l?color=black</code></td>
+</tr>
+<tr>
+<td>商品页</td>
+<td>黑色、28L、对应价格和库存</td>
+</tr>
+<tr>
+<td>数据标记</td>
+<td>变体 Product 及所在 ProductGroup 分开核对，标记与页面一致</td>
+</tr>
+</tbody></table>
+<hr>
+<p><a href="/articles/google-seo-product-page-title-copy/">上一篇 07</a> · <a href="/articles/google-seo-guide/">系列目录</a> · <a href="/articles/google-seo-merchant-center-free-listings/">下一篇 09</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

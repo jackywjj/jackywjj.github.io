@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>多区域独立站 SEO：美国站和英国站的 hreflang、URL 与 canonical · 杰克的AI实验室</title>
+  <meta name="description" content="用两个英文商品页演示语言地区标记、规范网址和地区切换。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/google-seo-multi-region-ecommerce-hreflang/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>多区域独立站 SEO：美国站和英国站的 hreflang、URL 与 canonical</h1>
+  </header>
+  <div class="prose"><p>英美站点验收拆成三个层次：地区内容与直达 URL、互相引用的 hreflang、规范网址。以下代码可在替换域名后用于两个对应商品页。</p>
+<p>以下币种、页面和站点为教学示例。真实配送、退货和税务口径以目标市场实际运营数据为准。</p>
+<p><img src="/images/articles/google-seo-04-multi-region-ecommerce-hreflang/illustration-01.png" alt="英美商品页互相指向。同一商品 · 两个地区版本"></p>
+<h2 id="本篇术语"><a href="#本篇术语" class="headerlink" title="本篇术语"></a>本篇术语</h2><ul>
+<li><strong>多区域网站（Multi-regional site）</strong>。以不同地区的买家为目标，可以用同一种语言。</li>
+<li><strong>语言与地区版本声明（hreflang annotation）</strong>。给 Google 指明同一内容面向不同语言或地区的对应网址。</li>
+<li><strong>规范网址（Canonical URL）</strong>。一组重复或相似页面的代表地址，站方能表达偏好，Google 会结合信号选择。</li>
+<li><strong>本地化（Localization）</strong>。依目标市场调整语言、货币、单位、配送和退货信息。</li>
+</ul>
+<h2 id="先确认每个地区可以买什么"><a href="#先确认每个地区可以买什么" class="headerlink" title="先确认每个地区可以买什么"></a>先确认每个地区可以买什么</h2><p>美国版示例地址是 <code>https://example.com/en-us/products/carry-on-backpack-28l</code>，英国版对应 <code>/en-gb/products/carry-on-backpack-28l</code>。各自用公开网址提供相应的货币、配送与退货说明。从无登录窗口进入两个链接，确认能手动切换，保留选择入口以便买家修改地区。仅在页头换个币种，核心商品信息和下单流程却仍回美国站，需要先修完整的地区体验。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites?hl=zh-cn">管理多区域与多语言网站</a></p>
+<h2 id="用-hreflang-把同款的两个版本连起来"><a href="#用-hreflang-把同款的两个版本连起来" class="headerlink" title="用 hreflang 把同款的两个版本连起来"></a>用 hreflang 把同款的两个版本连起来</h2><p>在两个商品页的 HTML <code>&lt;head&gt;</code> 都声明这组版本。美国页指向美国与英国，英国页也指向两者。写完整 HTTPS 地址。下面两行是对应关系示例：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">link</span> <span class="attr">rel</span>=<span class="string">&quot;alternate&quot;</span> <span class="attr">hreflang</span>=<span class="string">&quot;en-US&quot;</span> <span class="attr">href</span>=<span class="string">&quot;https://example.com/en-us/products/carry-on-backpack-28l&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">link</span> <span class="attr">rel</span>=<span class="string">&quot;alternate&quot;</span> <span class="attr">hreflang</span>=<span class="string">&quot;en-GB&quot;</span> <span class="attr">href</span>=<span class="string">&quot;https://example.com/en-gb/products/carry-on-backpack-28l&quot;</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>模拟一个常见错误：英国页填成 <code>en-UK</code>。修为 <code>en-GB</code> 后，两边都回查是否自引用与互相引用，目标地址是否可访问。若还有为其他地区提供的选择页，可以按实际结构另规划 <code>x-default</code>。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/specialty/international/localized-versions?hl=zh-cn">本地化版本规则</a></p>
+<h2 id="再对照规范网址与展现结果"><a href="#再对照规范网址与展现结果" class="headerlink" title="再对照规范网址与展现结果"></a>再对照规范网址与展现结果</h2><p>查看每页声明的 canonical。明确要保留独立可索引的美国、英国商品页，就把站内链接、站点地图和对应页面的声明指到预期地址。如果两份英语页面实质重复，要按 Google 的多区域与规范化指南决定代表地址，并保持语言地区标记一致。有可用的索引记录时，对照 Google 最终选了哪一个网址。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=zh-cn">规范网址指南</a></p>
+<p>上线验收可以按两行记录：市场、URL、币种、配送文案、<code>hreflang</code>、回链、声明 canonical、Google 所选网址。前六项随页面发布检查，索引状态更新后再补最后两项的实测结果。出现错误地区的搜索结果时，先从这个表找错链和配置。</p>
+<h2 id="多区域-URL-验收矩阵"><a href="#多区域-URL-验收矩阵" class="headerlink" title="多区域 URL 验收矩阵"></a>多区域 URL 验收矩阵</h2><table>
+<thead>
+<tr>
+<th>样本</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>en-US</code> 地址</td>
+<td>HTTP 200，币种 USD，语言地区链接含自身和英国版</td>
+</tr>
+<tr>
+<td><code>en-GB</code> 地址</td>
+<td>HTTP 200，币种 GBP，同组链接含自身和美国版</td>
+</tr>
+<tr>
+<td>地区切换</td>
+<td>同款商品仍可访问，当前市场有清楚标识</td>
+</tr>
+<tr>
+<td>索引回查</td>
+<td>记录用户声明与 Google 选择的规范网址及检查日期</td>
+</tr>
+</tbody></table>
+<hr>
+<p><a href="/articles/google-seo-ecommerce-page-architecture/">上一篇 03</a> · <a href="/articles/google-seo-guide/">系列目录</a> · <a href="/articles/google-seo-product-not-indexed/">下一篇 05</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

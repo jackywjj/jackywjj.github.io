@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>跨境独立站 Google 流量下降：按国家、分类与 SKU 排查 · 杰克的AI实验室</title>
+  <meta name="description" content="逐段核对搜索展示、点击、访问和变更时间，缩小流量下跌的范围。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/google-seo-us-search-traffic-drop/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>跨境独立站 Google 流量下降：按国家、分类与 SKU 排查</h1>
+  </header>
+  <div class="prose"><p>Google 搜索流量下降先在 Search Console 按国家、页面和查询分层诊断，再对照 GA4、发布日志和库存记录。以下例子用展示近似而点击下降定位检查对象。</p>
+<p>以下报告数字和站点变更均为教学设定。</p>
+<p><img src="/images/articles/google-seo-15-us-search-traffic-drop/illustration-01.png" alt="流量一跌先看哪几张表。教学例子 · 美国站登机背包分类"></p>
+<h2 id="本篇术语"><a href="#本篇术语" class="headerlink" title="本篇术语"></a>本篇术语</h2><ul>
+<li><strong>搜索展示次数（Impressions）</strong>。搜索结果中符合统计口径的展示计数。</li>
+<li><strong>点击率（Click-through rate &#x2F; CTR）</strong>。点击次数除以展示次数，按同一报告范围计算。</li>
+<li><strong>同比（Year-over-year comparison &#x2F; YoY）</strong>。与去年同期对照，帮助判断季节性。</li>
+<li><strong>核心更新（Core update）</strong>。Google 对搜索排名系统进行的大范围调整。</li>
+</ul>
+<h2 id="先确定是全站、一个市场，还是一类商品"><a href="#先确定是全站、一个市场，还是一类商品" class="headerlink" title="先确定是全站、一个市场，还是一类商品"></a>先确定是全站、一个市场，还是一类商品</h2><p>Search Console 选同样长度的两个周期，分别看美国和英国，再按目录、页面和设备缩小范围。例子里，问题集中在美国登机背包分类，商品页和其他分类变化小。看去年同期的走势，有助于判断是否可能遇到季节性。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops?hl=zh-cn">Google 自然搜索流量下降排查</a></p>
+<p>再看三个方向。展示和点击同时下降时，检查收录状态、排名或市场需求。展示近似、点击下降时，查查询构成、搜索结果样式、标题或竞品变化。Search Console 稳定而 GA4 明显下跌时，核对跟踪和来源口径。</p>
+<h2 id="沿着时间点查出能复现的异常"><a href="#沿着时间点查出能复现的异常" class="headerlink" title="沿着时间点查出能复现的异常"></a>沿着时间点查出能复现的异常</h2><p>教学例子里，美国背包分类的展示依旧约 20,000，点击由 900 降到 520。先查看哪些查询的点击率掉得最多，再查结果是否呈现了预期页面。把下跌起点和部署记录、促销结束、库存波动、Google 核心更新时间对照。若见到新版模板刚上线，打开实际网页核对标题和商品入口。</p>
+<p>搜索更新日期或部署日期靠近下跌，只能提供一个排查方向。若发现分类页确实跳转错误、主推商品全部缺货或者判定的代表网址变了，记录具体 URL 和证据，再确定该修哪一边。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/appearance/core-updates?hl=zh-cn">核心更新说明</a></p>
+<h2 id="按范围和证据复查"><a href="#按范围和证据复查" class="headerlink" title="按范围和证据复查"></a>按范围和证据复查</h2><table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>教学示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>影响范围</td>
+<td>美国站登机背包分类</td>
+</tr>
+<tr>
+<td>变化</td>
+<td>展示约持平，点击下降</td>
+</tr>
+<tr>
+<td>优先查</td>
+<td>查询分组、结果标题、落点与部署日期</td>
+</tr>
+<tr>
+<td>后续</td>
+<td>记录本次调整，选相近周期回看</td>
+</tr>
+</tbody></table>
+<p>用「起始日期／受影响页面／指标变化／证据／处理人／复查日期」记录。先完成一个有证据的修正，再观察趋势。大范围重做前，把问题范围和能够复现的异常交代清楚。</p>
+<h2 id="排查条件组合"><a href="#排查条件组合" class="headerlink" title="排查条件组合"></a>排查条件组合</h2><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>对照条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>站点级</td>
+<td>所有网页与按国家分组的走势</td>
+</tr>
+<tr>
+<td>目录级</td>
+<td><code>/en-us/</code> 下分类和商品页</td>
+</tr>
+<tr>
+<td>查询级</td>
+<td>同页的查询、排名、展示和点击率</td>
+</tr>
+<tr>
+<td>数据级</td>
+<td>GA4 来源筛选与站点跟踪发布记录</td>
+</tr>
+</tbody></table>
+<hr>
+<p><a href="/articles/google-seo-organic-search-orders-ga4/">上一篇 14</a> · <a href="/articles/google-seo-guide/">系列目录</a> · <a href="/articles/google-seo-google-ai-search-impressions/">下一篇 16</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>独立站商品未收录怎么查？Search Console SKU 页面排查清单 · 杰克的AI实验室</title>
+  <meta name="description" content="以美国站 28L 登机背包为例，用 URL Inspection、HTTP 响应、noindex 与 canonical 走完六步排查，并验证收录和美国市场展示。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/google-seo-product-not-indexed/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>独立站商品未收录怎么查？Search Console SKU 页面排查清单</h1>
+  </header>
+  <div class="prose"><p>如果商品页能正常打开，Google 却搜不到，先复制正式商品 URL，到 Search Console 的「网址检查」查索引状态。有排除原因就按报告检查页面。已经收录的话，去效果报告看对应市场和查询的展示。</p>
+<p>案例是一家虚构的旅行收纳独立站。美国站上架了一款黑色 28L 登机背包，SKU 为 <code>CB28-BLK</code>。索引状态、响应和修复结果均为教学记录，商品页用 <code>https://example.com/en-us/products/carry-on-backpack-28l</code> 示意。</p>
+<p><img src="/images/articles/google-seo-05-product-indexing/six-step-flow-persimmon.png" alt="商品搜不到的六步排查流程，含 noindex 案例及收录与展示的复查步骤"></p>
+<h2 id="本篇术语"><a href="#本篇术语" class="headerlink" title="本篇术语"></a>本篇术语</h2><table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+<th>排查时看什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>网址检查</td>
+<td>URL Inspection</td>
+<td>某条 URL 的索引记录和当前网页测试入口。</td>
+</tr>
+<tr>
+<td>实时测试</td>
+<td>Live test</td>
+<td>Google 现在能否访问这条 URL，以及读到的网页内容与索引指令。</td>
+</tr>
+<tr>
+<td>禁止编入索引</td>
+<td>noindex</td>
+<td>Googlebot 读到后将网页排除在索引之外的网页或 HTTP 指令。</td>
+</tr>
+<tr>
+<td>规范网址</td>
+<td>Canonical URL</td>
+<td>Google 选作一组相似或重复网页代表的地址，可与站方声明对照。</td>
+</tr>
+<tr>
+<td>搜索展示</td>
+<td>Impression</td>
+<td>按报告规则，链接在 Google 搜索结果中获得的展示，按市场和页面分析。</td>
+</tr>
+</tbody></table>
+<h2 id="1-锁定正式-URL-和影响范围"><a href="#1-锁定正式-URL-和影响范围" class="headerlink" title="1. 锁定正式 URL 和影响范围"></a>1. 锁定正式 URL 和影响范围</h2><p>用未登录的浏览器打开商品页。检查最后到达的 URL、目标市场和商品规格。后台预览地址、临时筛选参数及其他地区版本分别记录，先用买家会到达的正式页做检查。</p>
+<p>抽查三个对照：首页、背包分类页和一个已上线的同类商品。案例里三个对照都正常，问题集中在 <code>CB28-BLK</code>。若多个商品同时受影响，用「网页索引编制」报告找共同原因，并抽查近期上线或共用模板的 URL。 <a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/7440203?hl=zh-cn">网页索引编制报告</a></p>
+<h2 id="2-在-URL-Inspection-读索引记录"><a href="#2-在-URL-Inspection-读索引记录" class="headerlink" title="2. 在 URL Inspection 读索引记录"></a>2. 在 URL Inspection 读索引记录</h2><p>在覆盖正式 URL 的 Search Console 资源里打开「网址检查」，粘贴完整地址。记录这几项：</p>
+<ul>
+<li>网址是否已收录、未收录原因、上次抓取时间。</li>
+<li>抓取许可、网页抓取和是否允许编入索引。</li>
+<li>用户声明和 Google 选择的规范网址，以检查结果实际提供的字段为准。</li>
+</ul>
+<p>案例记录是「网址尚未收录」，原因指向 <code>noindex</code>。这个记录反映 Google 之前对网址的处理，下一步用「测试实际网址」核对当前版本。Google 选定的规范网址从索引记录看。 <a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/9012289?hl=zh-cn">网址检查工具</a></p>
+<p>没有资源权限时，可以先检查公开页面的 HTTP 响应、分类链接和索引指令，索引状态记为待核。<code>site:</code> 可抽看公开搜索结果，没看到时仍用网址检查确认。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site?hl=zh-cn">site: 运算符</a></p>
+<h2 id="3-核对分类页链接和站点地图"><a href="#3-核对分类页链接和站点地图" class="headerlink" title="3. 核对分类页链接和站点地图"></a>3. 核对分类页链接和站点地图</h2><p>沿首页、登机背包分类页、商品详情页走一遍，检查商品卡的链接是否指向正式 URL。开发检查时，确认商品链接类似 <code>&lt;a href=&quot;/en-us/products/carry-on-backpack-28l&quot;&gt;28L Carry-On Backpack&lt;/a&gt;</code>。如果只有客户端点击事件或商品仅靠站内搜索露出，把正式链接加到可访问的相关分类。再查 sitemap 是否列入同一条 URL。</p>
+<p>案例的分类和 sitemap 均指向同一个商品地址。若索引报告是「已发现 - 尚未编入索引」，看当前发现入口和抓取记录。若是「已抓取 - 尚未编入索引」，进一步核对抓取到的主要商品内容和规范网址。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=zh-cn">可抓取链接</a> · <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview?hl=zh-cn">站点地图概述</a></p>
+<h2 id="4-看最终-HTTP-响应、抓取许可和-noindex"><a href="#4-看最终-HTTP-响应、抓取许可和-noindex" class="headerlink" title="4. 看最终 HTTP 响应、抓取许可和 noindex"></a>4. 看最终 HTTP 响应、抓取许可和 noindex</h2><p>实际检查时，把变量中的示意 URL 换成有权限检查的商品地址。第一条请求显示最终状态和地址，第二条列出响应头。经过重定向时，看最后一组响应头。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">product_url=<span class="string">&#x27;https://example.com/en-us/products/carry-on-backpack-28l&#x27;</span></span><br><span class="line">curl -LsS -o /dev/null -w <span class="string">&#x27;%&#123;http_code&#125; %&#123;url_effective&#125;\n&#x27;</span> <span class="string">&quot;<span class="variable">$product_url</span>&quot;</span></span><br><span class="line">curl -LsS -D - -o /dev/null <span class="string">&quot;<span class="variable">$product_url</span>&quot;</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>状态和正文。</strong> 正式商品页应返回 <code>200</code> 和有效商品内容。发现 <code>404</code>、登录拦截、跳到错误商品或 <code>200</code> 空页面时，先处理实际响应。</li>
+<li><strong>抓取许可。</strong> 核对 <code>robots.txt</code> 和 URL Inspection 的抓取情况。网站挡住 Googlebot 时，网页内的 <code>noindex</code> 对它不可见。</li>
+<li><strong>索引指令。</strong> 检查最终响应头的 <code>X-Robots-Tag</code>、页面 HTML 的 robots meta，以及实时测试看到的主要商品正文。上面的命令仅显示此请求的 HTTP 结果，Google 看到的内容以网址检查的测试结果核对。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/essentials/technical?hl=zh-cn">Google 搜索技术要求</a> · <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=zh-cn">noindex 规则</a></li>
+</ul>
+<p>这款 28L 背包在案例中返回 <code>200</code>，商品内容也能读取。实时测试在公开页面 HTML 里仍读到：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">meta</span> <span class="attr">name</span>=<span class="string">&quot;robots&quot;</span> <span class="attr">content</span>=<span class="string">&quot;noindex&quot;</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>原因是从预览页复制上架时沿用了预览配置。修正公开商品的配置后，复查 HTML 和响应头，再对同一个 URL 做实时测试。</p>
+<h2 id="5-分流到规范网址或搜索表现"><a href="#5-分流到规范网址或搜索表现" class="headerlink" title="5. 分流到规范网址或搜索表现"></a>5. 分流到规范网址或搜索表现</h2><p><strong>报告选了另一个规范网址。</strong> 在索引记录里对比站方声明和 Google 选择的地址。打开被选页面核对商品、市场和状态。如果首选是美国站正式页，站内链接、sitemap 和 canonical 声明应一致地指向它。Google 会综合这些信号。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=zh-cn">指定规范网址的方法</a></p>
+<p><strong>报告显示已收录，但搜索没找到。</strong> 到效果报告，搜索类型选「网页」，按商品 URL、美国、所需日期范围过滤。看这个商品页有没有展示，再拆到「查询」。任选一次手动搜索只能记录当时看到的结果，报告能用来观察一段时间内的实际展示。 <a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/7576553?hl=zh-cn">搜索效果报告</a></p>
+<p>以上步骤查的是 Google 网页搜索。Google Shopping 的非付费商品展示可在 Merchant Center 查对应商品。</p>
+<h2 id="6-记录修复与分期复查结果"><a href="#6-记录修复与分期复查结果" class="headerlink" title="6. 记录修复与分期复查结果"></a>6. 记录修复与分期复查结果</h2><p>修复日，先从分类页访问正式 URL，回查 HTTP、索引指令和商品正文。再用 URL Inspection 的实时测试确认当前网页。具备相应权限时可请求重新抓取并记下日期，之后等索引记录更新。反复提交同一 URL 不会加快处理。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl?hl=zh-cn">请求 Google 重新抓取</a></p>
+<table>
+<thead>
+<tr>
+<th>何时查</th>
+<th>记录项</th>
+<th>28L 背包示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>修复当天</td>
+<td>最终地址、HTTP、抓取许可、索引指令、实时测试</td>
+<td>正式美国站商品页。HTTP <code>200</code>，测试通过，公开页已移除 <code>noindex</code>。</td>
+</tr>
+<tr>
+<td>索引记录更新后</td>
+<td>上次抓取时间、索引状态、Google 选择的规范网址</td>
+<td>待回查。先确认记录是否已更新到修复之后。</td>
+</tr>
+<tr>
+<td>效果报告有回看区间时</td>
+<td>网页搜索、美国、商品 URL、日期、展示与可用查询</td>
+<td>待回查。按对应市场和页面保留报告证据。</td>
+</tr>
+</tbody></table>
+<p>每条商品 URL 单独留一行记录，包含目标市场、站内发现入口、当前索引状态、报告原因、修复动作、复查日期和展示数据。复查时沿用同一条 URL，分别填写实时测试、实际索引和搜索展示。</p>
+<hr>
+<p><a href="/articles/google-seo-multi-region-ecommerce-hreflang/">上一篇 04</a> · <a href="/articles/google-seo-guide/">系列目录</a> · <a href="/articles/google-seo-faceted-navigation-pagination/">下一篇 06</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

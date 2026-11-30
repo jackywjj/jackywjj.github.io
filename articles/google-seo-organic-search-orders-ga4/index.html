@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Search Console + GA4：按市场追踪独立站自然搜索与订单 · 杰克的AI实验室</title>
+  <meta name="description" content="用 Search Console 和 GA4 按市场对照搜索与站内购买漏斗。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/google-seo-organic-search-orders-ga4/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>Search Console + GA4：按市场追踪独立站自然搜索与订单</h1>
+  </header>
+  <div class="prose"><p>Search Console 与 GA4 适合按日期、市场和落地页对照走势。先明确 <code>google / organic</code> 落地会话，再用同一群体的电商事件复盘。</p>
+<p>下文使用虚构旅行收纳站和教学数据。展示数字不代表实测成效。</p>
+<p><img src="/images/articles/google-seo-14-organic-search-orders-ga4/illustration-01.png" alt="点击涨了，订单没涨。教学周报 · 美国站 28L 商品落地页"></p>
+<h2 id="本篇术语"><a href="#本篇术语" class="headerlink" title="本篇术语"></a>本篇术语</h2><ul>
+<li><strong>自然搜索（Organic search）</strong>。通过非广告搜索结果获得的访问，本文复盘限定为 Google 来源。</li>
+<li><strong>点击次数（Clicks）</strong>。Search Console 中从 Google 搜索结果点击前往网站的次数。</li>
+<li><strong>会话（Session）</strong>。GA4 对同一段用户访问和互动活动的统计单位。</li>
+<li><strong>电商事件（Ecommerce events）</strong>。如 <code>view_item</code>、<code>add_to_cart</code>、<code>purchase</code>，分别记录商品浏览、加购与购买。</li>
+<li><strong>归因（Attribution）</strong>。依所用模型和时间范围，把转化贡献分配给相关营销接触点。</li>
+</ul>
+<h2 id="先把两份报告的范围对齐"><a href="#先把两份报告的范围对齐" class="headerlink" title="先把两份报告的范围对齐"></a>先把两份报告的范围对齐</h2><p>Search Console 选网页搜索、美国、商品页和相同长度的两段日期。记下展示、点击和搜索查询。GA4 用相同日期范围和落地页，筛选会话来源与媒介为 <code>google / organic</code>，检查站内访问与电商事件。市场 URL 和访客所在国家是两个维度，周报写清用哪一项。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console?hl=zh-cn">Search Console 与 Analytics</a></p>
+<p>搜索点击和会话的计数方式不同，跟踪、日期边界和归因也可能不同。对照趋势，漏斗的分母在同一套站内口径内取。</p>
+<h2 id="用同一口径读到购买"><a href="#用同一口径读到购买" class="headerlink" title="用同一口径读到购买"></a>用同一口径读到购买</h2><table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>上一教学周期</th>
+<th>当前教学周期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Search Console 点击</td>
+<td>800</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>GA4 Google 自然搜索落地会话</td>
+<td>720</td>
+<td>900</td>
+</tr>
+<tr>
+<td>同一组落地会话里有加购的会话</td>
+<td>90</td>
+<td>92</td>
+</tr>
+<tr>
+<td>同一组落地会话里的有效订单</td>
+<td>24</td>
+<td>24</td>
+</tr>
+</tbody></table>
+<p>这组数字显示搜索访问增长，带加购的会话变化有限。先拆查询类型、落地页和设备，再检查商品是否有货、首屏购买信息是否齐、加购按钮是否可用。还要用实际测试核对 <code>view_item</code>、<code>add_to_cart</code> 和 <code>purchase</code> 是否按行为上报，订单按正确的交易 ID 核对。 <a target="_blank" rel="noopener" href="https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?hl=zh-cn">GA4 电商事件</a></p>
+<p>B2B 批发页用询盘成功提交和销售确认的有效询盘画另一条漏斗。记录不同口径的原因，按各自的业务结果判断。</p>
+<h2 id="周报只写下一项可验证的动作"><a href="#周报只写下一项可验证的动作" class="headerlink" title="周报只写下一项可验证的动作"></a>周报只写下一项可验证的动作</h2><p>可以记成「本周美国背包页自然访问增加，带加购会话变化小。下周抽查移动端流量来源和库存状态，先确认加购事件完整」。同时保留日期范围、范围过滤、促销和改版日，下一次复查能对上同样的页面和指标。</p>
+<p>周报模板依次留「市场／着陆页／搜索展示及点击／自然落地会话／加购／订单或有效询盘／同期变化／下一步检查」。多一个指标要能回答一个具体问题。</p>
+<h2 id="GA4-复查字段"><a href="#GA4-复查字段" class="headerlink" title="GA4 复查字段"></a>GA4 复查字段</h2><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>检查项</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>流量获取或探索</td>
+<td>会话来源／媒介、落地页、设备和日期范围</td>
+</tr>
+<tr>
+<td>电商行为</td>
+<td><code>view_item</code>、<code>add_to_cart</code>、<code>purchase</code> 的实际触发与商品 ID</td>
+</tr>
+<tr>
+<td>订单核对</td>
+<td>交易 ID、重复上报和同一组会话内的计数口径</td>
+</tr>
+<tr>
+<td>投入复盘</td>
+<td>同期促销、缺货、改版和跟踪变更</td>
+</tr>
+</tbody></table>
+<hr>
+<p><a href="/articles/google-seo-mobile-product-page-performance/">上一篇 13</a> · <a href="/articles/google-seo-guide/">系列目录</a> · <a href="/articles/google-seo-us-search-traffic-drop/">下一篇 15</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

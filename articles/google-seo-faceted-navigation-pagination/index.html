@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>电商分面导航 SEO：分类筛选、排序和分页 URL 的处理方法 · 杰克的AI实验室</title>
+  <meta name="description" content="区分可索引的分类、临时筛选状态和发现商品所用的分页。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/google-seo-faceted-navigation-pagination/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>电商分面导航 SEO：分类筛选、排序和分页 URL 的处理方法</h1>
+  </header>
+  <div class="prose"><p>电商分类中的筛选、排序和分页分别服务于不同的访问目的。下面按 URL 作用区分，并给出分页链接和上线验收步骤。</p>
+<p>以下筛选项和页面地址来自虚构旅行收纳站，用于说明判断方法。</p>
+<p><img src="/images/articles/google-seo-06-faceted-navigation-pagination/illustration-01.png" alt="分类、筛选和分页。先区分地址用途，再决定抓取和索引"></p>
+<h2 id="本篇术语"><a href="#本篇术语" class="headerlink" title="本篇术语"></a>本篇术语</h2><ul>
+<li><strong>分面导航（Faceted navigation）</strong>。让用户按颜色、尺寸、价格等维度筛选商品的浏览方式。</li>
+<li><strong>查询参数（Query parameter）</strong>。附在 URL 中传递条件的字段，例如 <code>?color=black</code>。</li>
+<li><strong>分页（Pagination）</strong>。给长列表分配连续的独立页面，用户可以依次浏览。</li>
+<li><strong>无限滚动（Infinite scroll）</strong>。随用户向下浏览继续加载商品，SEO 验收要同时检查商品是否另有可抓取入口。</li>
+</ul>
+<h2 id="先给每类地址定用途"><a href="#先给每类地址定用途" class="headerlink" title="先给每类地址定用途"></a>先给每类地址定用途</h2><table>
+<thead>
+<tr>
+<th>示例地址</th>
+<th>页面用途</th>
+<th>排查重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/en-us/collections/carry-on-backpacks</code></td>
+<td>主分类，供买家比较范围和款式</td>
+<td>能否直达重点商品，有无独立分类内容</td>
+</tr>
+<tr>
+<td><code>?color=black&amp;size=28l</code></td>
+<td>偶尔用来缩小浏览范围</td>
+<td>先判断是否值得长期作为搜索落地页</td>
+</tr>
+<tr>
+<td><code>?sort=price-asc</code></td>
+<td>同一批商品换排序</td>
+<td>避免把排列顺序当成一个新品类</td>
+</tr>
+<tr>
+<td><code>?page=2</code></td>
+<td>访问另一批商品</td>
+<td>有独立网址和下一页链接</td>
+</tr>
+</tbody></table>
+<p>如果「黑色登机背包」在美国有持续需求，库存也能支撑长期维护，可以评估建一个独立分类。判断依据是能否给买家稳定提供可选商品和相应信息。保持参数页面供站内浏览即可，不必把所有颜色、容量和排序排列组合都加入站点地图。</p>
+<h2 id="抓取和收录是两次判断"><a href="#抓取和收录是两次判断" class="headerlink" title="抓取和收录是两次判断"></a>抓取和收录是两次判断</h2><p>遇到大量纯浏览组合，先列出产生地址的参数和公开链接，再决定是控制抓取还是排除索引。若用 <code>noindex</code> 排除一个可公开网址，要让 Googlebot 能读到指令。若控制大量分面地址的抓取，就先确认这些地址没有承担新品发现或重要分类的职责，再评估针对性处理。 <a target="_blank" rel="noopener" href="https://developers.google.com/crawling/docs/faceted-navigation?hl=zh-cn">Google 分面导航抓取指南</a></p>
+<p>例如一款新品只在「黑色＋28L」筛选结果出现，贸然挡住所有筛选地址前，先在主分类补一个可点击、可抓取的正式商品链接。修复后，再从首页走一遍验证。</p>
+<h2 id="翻到第-2-页检查真实链接"><a href="#翻到第-2-页检查真实链接" class="headerlink" title="翻到第 2 页检查真实链接"></a>翻到第 2 页检查真实链接</h2><p>如果用无限滚动或「加载更多」，给每段可以独立访问的商品列表提供 URL，检查有正常 <code>&lt;a href&gt;</code> 可以到达下一段。各分页分别使用自身规范 URL。保留页面之间的连续链接，抽查第二页和最后一页的商品。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading?hl=zh-cn">电商分页和增量加载</a></p>
+<p>一张表就能交接这次修改：参数类型、是否给搜索作入口、最终 URL、是否可抓取、首个可到达的商品、复查日期。把筛选体验和商品可发现性一起验收，免得列表更干净了，新品反而没入口。</p>
+<h2 id="分页检查示例"><a href="#分页检查示例" class="headerlink" title="分页检查示例"></a>分页检查示例</h2><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">a</span> <span class="attr">href</span>=<span class="string">&quot;/en-us/collections/carry-on-backpacks?page=2&quot;</span>&gt;</span>Next page<span class="tag">&lt;/<span class="name">a</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>从不执行点击事件的页面检查方式核对是否存在可抓取链接，再直接访问 <code>?page=2</code>。确认目录与商品链接可用，页面 canonical 指向当前分页。若默认排序链接生成带参数的第一页，确保站内使用一致的正式入口。</p>
+<hr>
+<p><a href="/articles/google-seo-product-not-indexed/">上一篇 05</a> · <a href="/articles/google-seo-guide/">系列目录</a> · <a href="/articles/google-seo-product-page-title-copy/">下一篇 07</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>
