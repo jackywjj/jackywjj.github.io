@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>看完Super-agent设计探索，我为什么又装了DeepSeek Harness？ · 杰克的AI实验室</title>
+  <meta name="description" content="读到Super-agent设计探索后，我又试了DeepSeek Harness。从WorkBuddy运营流程出发，把任务分派、权限、通知和交付记录，整理成六件准">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-026/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-11-04T00:00:00.000Z">2026.11.04</time>
+      
+    </div>
+    <h1>看完Super-agent设计探索，我为什么又装了DeepSeek Harness？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-026/026_cover.jpg" alt="封面"></p>
+<p>最近读到《Super-agent 设计探索：迈向更自主的 Agent 系统》，我有点动心。</p>
+<p>公司运营、公众号、资料整理，我已经在用 WorkBuddy。但任务一多，还是得在几个窗口之间切换，记住谁做到了哪一步。我想试试，能不能让 AI 自己接住后续信息、分派任务，在需要我判断时再找我。</p>
+<p>也是因为这个想法，我又装了 DeepSeek Harness，晚上花了一个小时体验。一个小时谈不上全面评测，不过接下来想试什么，倒是清楚了。</p>
+<p>01</p>
+<p>PART</p>
+<p>两个工具，先按我手里的工作来分</p>
+<p>OVERLAP</p>
+<p>两边都能处理文件、多步骤任务和代码，不能简单分成“程序员用”和“办公用”。</p>
+<p>WorkBuddy 的 Skill、专家、专家团、资料库，加上 MCP 和飞书，比较合我现在的运营习惯。公众号写出来以后，同事怎么继续用、成果怎么存回知识库，我已经搭了一些流程。</p>
+<p>Harness 让我想继续试的是插件机制：除了 Skill，还能注册工具、接服务、调整执行方式。它仍是开发者预览版，改得越深，也越需要自己维护。</p>
+<p>所以我准备让 WorkBuddy 继续跑日常运营，Harness 留一块地方做实验，先不急着搬家。</p>
+<p>02</p>
+<p>PART</p>
+<p>想让 AI 多干活、少打扰，我准备改这六件事</p>
+<p>SUPER-AGENT</p>
+<p>Super-agent 探索的是一种持续协作的系统：统一接住消息，分派给不同执行者，跟进任务和后续反馈。这是一种架构方向，不代表装好 Harness 就具备全部能力。下面六件事，是我从这个思路里整理出来、准备逐步验证的做法。</p>
+<p><strong>一，少占用人的注意力。</strong></p>
+<p>每次通知、提问和配置，都要花我的时间。我想先把汇报规则改掉：接到任务确认一次，成果能用了、需要决策了，或者做不下去了，再来找我。“正在处理”这类消息，就不必反复发了。</p>
+<p><strong>二，把消息、任务和执行分开。</strong></p>
+<p>消息进来先判断，值得做、也允许做，才形成有明确范围的任务；由 Router 负责接单协调，Worker 在各自的会话和目录里干活。后续讨论通过订阅送回已有任务，不必每条消息都重新接单。对应到运营，同事补一份品牌资料，应该先看它属于哪项工作。</p>
+<p><strong>三，看见了，不代表获准去做。</strong></p>
+<p>补充材料只是上下文，不能自动扩大权限。例如发现一份品牌资料更新了，先列出哪些选题可能受影响，由我检查；判断稳定以后，再允许它自动做这类检查。我明确交代的任务照常执行，额外发现的事情，先别急着动手。</p>
+<p><strong>四，提示词分工写，还要留版本。</strong></p>
+<p>我准备把沟通方式、任务边界、交付要求分开写，具体知识放进按需加载的 Skill。文章风格放一处，允许改哪些文件放一处，怎样验收再放一处。修改时留好版本，记录这次任务用了哪版规则，出问题也容易找到该改哪里。</p>
+<p><strong>五，做到哪一步，要留下能核对的记录。</strong></p>
+<p>我准备给任务留一份状态记录：做到了哪一步，文件存在哪里，是否已经发给别人。中断后先检查已有结果，再决定怎么继续，别把同一条消息发两次。写完文件、等待审核、已经交付，应该分开记，不能都叫“完成”。</p>
+<p><strong>六，管理界面先告诉我哪里需要人。</strong></p>
+<p>我希望打开工作台，先看到哪些任务等我判断，再看运行情况和历史。正常的事情尽量安静。试验环境也要单独安排：目录分开不等于权限隔离，能执行命令的 Agent，还得考虑专用账号和文件访问范围。这些细节，决定了我能不能放心让它持续工作。</p>
+<p>03</p>
+<p>PART</p>
+<p>先拿一份运营资料，跑通再说</p>
+<p>PRACTICE</p>
+<p>这些方法，我还没有全部部署。下一步准备拿三篇旧稿、一份品牌介绍、一张选题表，脱敏后各复制一份，放进两边独立的测试目录。</p>
+<p>先给同一条指令：</p>
+<p>PROMPT</p>
+<p>只读检查 materials，列出重复资料和缺失信息。提出三个公众号选题，逐项对应已有材料，标出待核实内容，保存到 outputs&#x2F;topics.md。不改原件，不编造案例，不上传、不发布。成果可检查或遇到阻塞时再汇报。</p>
+<p>验收就看：材料找得对不对、有没有编造、文件是否完整、指出问题后能不能改对。再记下用量和人工介入次数；模型不一致时，就承认比较的是两套配置。</p>
+<p><img src="/images/articles/wechat-20261126-026/026_01.png" alt="文章配图"></p>
+<p>成功以后，带回日常工作的，是经过验证的规则、样例、脚本和检查清单。聊天记录、权限和插件配置，分别处理，不能默认一起合并。</p>
+<p>WorkBuddy 的远程协同，让我可以不守在电脑旁。Super-agent 让我还想再往前走一步：人离开以后，任务仍有范围、有记录，到了该我判断的时候再叫我。先让一件小事这样跑通，再慢慢加。今天就写到这里，这个 super agent 很有意思，后面空了专门写几篇来谈谈使用感受。</p>
+<p>#DeepSeekHarness #WorkBuddy #AI工作流 #AI智能体</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/e0F37yujDjui66T7MkqU0Q">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-025/"><span>← 较新</span><strong>物资到办公，猪场能用上的12个WorkBuddy Skill</strong></a>
+    
+    
+      <a class="panel" href="/articles/ai-agent-and-microservices/"><span>较早 →</span><strong>AI Agent 很像微服务，但关键区别在这里</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

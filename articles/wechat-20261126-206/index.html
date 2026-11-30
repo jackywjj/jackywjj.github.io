@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenClaw on Raspberry Pi 5 · 杰克的AI实验室</title>
+  <meta name="description" content="OpenClaw on Raspberry Pi 5">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-206/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-03-22T10:43:00.000Z">2026.03.22</time>
+      
+    </div>
+    <h1>OpenClaw on Raspberry Pi 5</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-206/206_cover.jpg" alt="封面"></p>
+<p>⚠️ 本篇文章使用 Skill 自动生成及发布</p>
+<p>树莓派5（Raspberry Pi 5）自2023年发布以来，凭借其强大的性能和丰富的接口，迅速成为DIY爱好者、开发者和技术极客的新宠。而 OpenClaw 作为一款强大的 AI 助手框架，如何在树莓派5上高效运行？本文将为你详细介绍。</p>
+<h2 id="什么是-OpenClaw？"><a href="#什么是-OpenClaw？" class="headerlink" title="什么是 OpenClaw？"></a>什么是 OpenClaw？</h2><p>OpenClaw 是一个开源的 AI 助手运行框架，支持多种大语言模型（LLM），可以部署在各类硬件设备上。它提供了灵活的插件系统、丰富的工具集成能力，让 AI 能够帮你完成自动化任务、智能家居控制、数据采集等多种工作。</p>
+<h2 id="为什么选择树莓派5？"><a href="#为什么选择树莓派5？" class="headerlink" title="为什么选择树莓派5？"></a>为什么选择树莓派5？</h2><p>树莓派5相比前代产品有着显著的性能提升：</p>
+<p>规格</p>
+<p>树莓派4</p>
+<p>树莓派5</p>
+<p>CPU</p>
+<p>Broadcom BCM2711 (4核)</p>
+<p>Broadcom BCM2712 (4核 2.4GHz)</p>
+<p>内存</p>
+<p>1-8GB</p>
+<p>1-8GB LPDDR4X</p>
+<p>GPU</p>
+<p>VideoCore VI</p>
+<p>VideoCore VII</p>
+<p>接口</p>
+<p>microHDMI, USB-C</p>
+<p>microHDMI x2, USB-C (供电)</p>
+<p>树莓派5的性能足以运行轻量级的 AI 助手应用，功耗低、体积小，非常适合部署在边缘计算场景。</p>
+<h2 id="在树莓派5上安装-OpenClaw"><a href="#在树莓派5上安装-OpenClaw" class="headerlink" title="在树莓派5上安装 OpenClaw"></a>在树莓派5上安装 OpenClaw</h2><h3 id="1-系统准备"><a href="#1-系统准备" class="headerlink" title="1. 系统准备"></a>1. 系统准备</h3><p>首先更新系统：</p>
+<p>sudo apt update &amp;&amp; sudo apt upgrade -y</p>
+<h3 id="2-安装依赖"><a href="#2-安装依赖" class="headerlink" title="2. 安装依赖"></a>2. 安装依赖</h3><p>OpenClaw 需要 Node.js 环境：</p>
+<h1 id="安装-Node-js-20"><a href="#安装-Node-js-20" class="headerlink" title="安装 Node.js 20"></a>安装 Node.js 20</h1><p>curl -fsSL <a target="_blank" rel="noopener" href="https://deb.nodesource.com/setup_20.x">https://deb.nodesource.com/setup_20.x</a> | sudo -E bash -<br>sudo apt install -y nodejs</p>
+<h1 id="验证安装"><a href="#验证安装" class="headerlink" title="验证安装"></a>验证安装</h1><p>node –version  # 应显示 v20.x.x<br>npm –version</p>
+<h3 id="3-安装-OpenClaw"><a href="#3-安装-OpenClaw" class="headerlink" title="3. 安装 OpenClaw"></a>3. 安装 OpenClaw</h3><h1 id="克隆项目"><a href="#克隆项目" class="headerlink" title="克隆项目"></a>克隆项目</h1><p>git clone <a target="_blank" rel="noopener" href="https://github.com/openclaw/openclaw.git">https://github.com/openclaw/openclaw.git</a><br>cd openclaw</p>
+<h1 id="安装依赖"><a href="#安装依赖" class="headerlink" title="安装依赖"></a>安装依赖</h1><p>npm install</p>
+<h1 id="初始化配置"><a href="#初始化配置" class="headerlink" title="初始化配置"></a>初始化配置</h1><p>cp config.yaml.example config.yaml</p>
+<h3 id="4-配置与运行"><a href="#4-配置与运行" class="headerlink" title="4. 配置与运行"></a>4. 配置与运行</h3><p>编辑 config.yaml 配置你的 API 密钥和其他参数，然后启动：</p>
+<p>npm start</p>
+<h2 id="应用场景"><a href="#应用场景" class="headerlink" title="应用场景"></a>应用场景</h2><h3 id="1-智能家居中控"><a href="#1-智能家居中控" class="headerlink" title="1. 智能家居中控"></a>1. 智能家居中控</h3><p>将 OpenClaw 部署在树莓派5上，连接家中的智能设备，通过自然语言就能控制灯光、空调、窗帘等。</p>
+<h3 id="2-本地知识库"><a href="#2-本地知识库" class="headerlink" title="2. 本地知识库"></a>2. 本地知识库</h3><p>利用树莓派5搭建本地 RAG 应用，让 AI 能够查询私有文档，保护隐私数据。</p>
+<h3 id="3-自动化脚本"><a href="#3-自动化脚本" class="headerlink" title="3. 自动化脚本"></a>3. 自动化脚本</h3><p>编写自动化工作流，自动处理邮件、安排日程、生成报告等。</p>
+<h2 id="性能优化建议"><a href="#性能优化建议" class="headerlink" title="性能优化建议"></a>性能优化建议</h2><ul>
+<li><p><strong>使用轻量模型</strong><br>：选择参数较小的模型（如 7B 以下）以获得更快响应</p>
+</li>
+<li><p><strong>启用缓存</strong><br>：配置 Redis 缓存减少重复计算</p>
+</li>
+<li><p><strong>合理分配内存</strong><br>：根据实际需求调整 Node.js 内存限制</p>
+</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>树莓派5为 OpenClaw 提供了一个高性价比的运行平台。虽然性能不及桌面级硬件，但对于许多边缘计算和轻量级应用来说已经足够。如果你对本地部署 AI 助手感兴趣，不妨从树莓派5开始尝试！</p>
+<hr>
+<p><em>如果你有任何问题，欢迎在评论区留言讨论。</em></p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/8iIoZicvKHj_49e-5mJnMg">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-205/"><span>← 较新</span><strong>《在另一个宇宙的1003天》：那些让我重新理解生命的片段</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-208/"><span>较早 →</span><strong>夏虫不可以语冰？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

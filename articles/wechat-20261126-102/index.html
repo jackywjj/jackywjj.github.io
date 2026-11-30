@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构06｜离线很准，为什么上线失灵？ · 杰克的AI实验室</title>
+  <meta name="description" content="训练与服务是两个互相约束的系统，数据处理、特征时效、制品版本和接口不一致都会制造隐蔽偏差。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-102/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构06｜离线很准，为什么上线失灵？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-102/102_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 06 &#x2F; 24</p>
+<p>训练与服务是两个互相约束的系统，数据处理、特征时效、制品版本和接口不一致都会制造隐蔽偏差。</p>
+<p>模型在测试集上表现很好，一接真实流量就明显变差。遇到这种情况，大家常常先怀疑模型过拟合。还有一种更工程化、也更隐蔽的原因：训练和服务根本没有看到同一种数据。</p>
+<p>SECTION 01</p>
+<p>机器学习其实有两个系统</p>
+<p>训练系统读取历史数据，批量生成特征，输出模型制品；服务系统接收实时请求，取得当前特征，再返回预测。两边可以共享一部分代码，但运行时间、数据来源、依赖环境和性能要求都不同。只要处理逻辑有一点分叉，离线分数就可能无法代表线上效果。</p>
+<p>譬如训练时年龄按完整日期计算，服务端却按年份相减；训练数据里的交易统计更新到昨天，线上接口拿到的却是一周前缓存；实验使用了新版类别编码，服务仍加载旧映射。单看每一处都不像严重故障，组合起来足以让模型失准。</p>
+<p>SECTION 02</p>
+<p>一致性要落实到四份契约</p>
+<p>第一是数据处理契约，尽量复用同一套转换逻辑；第二是特征契约，定义名称、类型、计算窗口和新鲜度；第三是制品契约，把模型、预处理器、依赖和版本一起交付；第四是服务接口契约，明确输入缺失、超时、异常值和返回格式怎样处理。</p>
+<p>Google Cloud 的预测式 ML 质量指南把训练—服务偏差列为生产风险，并建议对输入分布和线上质量进行监控。我的理解是，防偏差不能只靠上线前对照一次，因为实时数据源、缓存和业务规则都可能继续变化。最稳妥的做法是保留一组影子请求，让新旧链路同时计算并比较结果。</p>
+<p>SECTION 03</p>
+<p>线上验证不能省略</p>
+<p>即使离线评估通过，也应从小流量开始。灰度阶段同时看服务错误、特征缺失、输出分布和业务反馈；一旦超过边界，可以切回旧模型或规则方案。这里的回滚对象不仅是模型文件，还可能包括特征代码和服务配置。</p>
+<p>各位，离线很准只说明模型在那份数据上有效。要证明它能在生产里工作，还必须证明训练与服务遵守同一套定义。</p>
+<p>还有一个经常被忽略的办法，是在上线前把一批固定样本同时送入离线和在线链路，逐字段比较中间特征与最终输出。差异不能只看最终分类是否相同，因为两个数值都可能落在同一阈值一侧。把这类一致性测试放进发布门禁，任何特征定义或依赖升级都自动重跑，能比上线后看业务下滑更早发现问题。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　把训练和服务当成两个系统：分别检查数据源、依赖和运行条件。</p>
+<p><strong>02</strong>　复用处理逻辑：避免两套代码实现同一个特征定义。</p>
+<p><strong>03</strong>　管理特征新鲜度：类型正确但过期的特征同样会误导模型。</p>
+<p><strong>04</strong>　制品成套交付：模型、预处理器、映射和依赖必须版本一致。</p>
+<p><strong>05</strong>　用灰度验证线上一致性：比较真实请求，并准备整套回滚路径。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/25CoQn65J5t77bbjv-FwFw">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

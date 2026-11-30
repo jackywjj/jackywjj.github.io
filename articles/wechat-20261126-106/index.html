@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构04｜模型之外，生产系统还有什么？ · 杰克的AI实验室</title>
+  <meta name="description" content="生产机器学习不是一个模型文件，而是数据、实验、流水线、服务、制品和观测共同组成的长期运行系统。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-106/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构04｜模型之外，生产系统还有什么？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-106/106_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 04 &#x2F; 24</p>
+<p>生产机器学习不是一个模型文件，而是数据、实验、流水线、服务、制品和观测共同组成的长期运行系统。</p>
+<p>离线实验里，一个 Notebook、一份数据和一个模型文件就能跑出漂亮结果。到了生产环境，团队才会发现：模型代码可能只是最小的一块，真正占用时间的是数据、验证、部署、监控和不断发生的变更。</p>
+<p>SECTION 01</p>
+<p>从一次实验变成长期系统</p>
+<p>Google Cloud 的 MLOps 指南把机器学习生命周期拆成开发、数据准备、训练、服务、流水线编排、制品组织和监控等阶段。这个划分提醒我们，模型并不是孤立部署物。它依赖训练数据版本、特征处理代码、参数、运行环境和评估报告，还要通过服务接口接收真实流量。</p>
+<p>我习惯把生产系统分成五层。数据层负责采集、校验和沿袭；实验层记录代码、参数和结果；流水线层把训练、评估和审批串起来；服务层处理流量、伸缩和回退；观测层持续检查服务状态、输入变化、模型质量与业务结果。缺一层，短期演示也许能跑，长期运营迟早会出现无法解释的问题。</p>
+<p>SECTION 02</p>
+<p>难点是把变更管理起来</p>
+<p>传统软件主要管理代码变化，机器学习还要面对数据和模型变化。代码没改，数据分布变了，结果也会变；训练数据没变，依赖版本升级，模型仍可能不同；服务正常返回 200，预测质量却可能已经下滑。</p>
+<p>这就是为什么配置、元数据和制品注册不能被当作“辅助工作”。团队必须能回答：这个线上版本用哪批数据训练，经过哪些测试，由谁批准，何时开始接流量，出了问题退回哪个版本。可复现和可回滚，才是模型进入生产的分界线。</p>
+<p>SECTION 03</p>
+<p>平台的价值不是堆工具</p>
+<p>公开的 ASML Google Cloud 客户材料描述了其通过统一 MLOps 平台处理数据科学家交付、安全与运维协作的问题。这类案例同样是供应商公开口径，数字和效果不能当作独立审计结论；但它反映了大型团队的共同难点：模型实验容易，稳定交接困难。</p>
+<p>所以建设平台时不要先列产品清单。先画清每一层的输入输出、责任人和质量门禁，再决定用托管服务、开源工具还是自建组件。工具只是在实现契约，不能替团队补上缺失的流程。</p>
+<p>落地时可以先做一张“最小生产清单”：输入数据有校验，实验有记录，候选模型有门禁，服务有灰度和回退，线上有质量信号。它不要求第一天就建立大型平台，却能防止团队只交付一个无法运营的端点。等模型数量、团队规模和变更频率上升，再把重复步骤产品化。平台应当从真实协作痛点长出来，而不是一次性把所有可能功能建设完。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　模型不是独立制品：它必须与数据、代码、参数和运行环境绑定记录。</p>
+<p><strong>02</strong>　至少建立五层：数据、实验、流水线、服务和观测缺一不可。</p>
+<p><strong>03</strong>　管理三类变更：代码、数据和模型都会改变系统行为。</p>
+<p><strong>04</strong>　保留完整元数据：每个线上版本都应可追溯、可复现、可回滚。</p>
+<p><strong>05</strong>　先定契约再选工具：平台价值来自稳定协作，不来自产品数量。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/34-mkUZFpqLU8bVRlCX5Gw">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

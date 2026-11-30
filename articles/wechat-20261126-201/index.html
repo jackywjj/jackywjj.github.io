@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Google工程师教你用AI：9小时Prompt课程精华，我替你浓缩成一篇文章 · 杰克的AI实验室</title>
+  <meta name="description" content="你每天都在用AI，但别人问出来的答案又专业又好用，你问出来的却像在和一台糊涂机器打交道？原因很简单：你没有掌握提示词的底层逻辑。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-201/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-04-06T11:43:00.000Z">2026.04.06</time>
+      
+    </div>
+    <h1>Google工程师教你用AI：9小时Prompt课程精华，我替你浓缩成一篇文章</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-201/201_cover.jpg" alt="封面"></p>
+<blockquote>
+</blockquote>
+<p><strong>摘要：</strong> 你每天都在用AI，但别人问出来的答案又专业又好用，你问出来的却像在和一台糊涂机器打交道？原因很简单：你没有掌握提示词的底层逻辑。</p>
+<p><img src="/images/articles/wechat-20261126-201/201_01.jpg" alt="文章配图"></p>
+<p>你每天都在用 AI，但是不是经常有这种感觉——</p>
+<p>明明是同一个问题，别人问出来的答案又专业又好用，你问出来的却像在和一台糊涂机器打交道？</p>
+<p>原因很简单：你没有掌握提示词的底层逻辑。</p>
+<p>Google 花了 9 个小时，录了一套官方 Prompt Engineering 课程，把他们内部工程师和产品团队用 AI 的核心方法都系统化了。</p>
+<p>读完这篇，你不一定成为提示词专家，但你与 AI 协作的效率，会有质的改变。</p>
+<h1 id="一、TCREI：你最需要掌握的提示词框架"><a href="#一、TCREI：你最需要掌握的提示词框架" class="headerlink" title="一、TCREI：你最需要掌握的提示词框架"></a>一、TCREI：你最需要掌握的提示词框架</h1><p>Google 给出的核心框架叫TCREI，五个字母代表五个步骤：</p>
+<p>字母</p>
+<p>含义</p>
+<p><strong>T</strong><br>Task（任务）</p>
+<p><strong>C</strong><br>Context（上下文）</p>
+<p><strong>R</strong><br>References（参考示例）</p>
+<p><strong>E</strong><br>Evaluate（评估标准）</p>
+<p><strong>I</strong><br>Iterate（迭代优化）</p>
+<p>记忆口诀：Tiny Crabs Ride Enormous Iguanas（小螃蟹骑着巨型鬣蜥）——荒诞，但确实好记。</p>
+<h2 id="T-—-Task：任务不只是”目标”"><a href="#T-—-Task：任务不只是”目标”" class="headerlink" title="T — Task：任务不只是”目标”"></a>T — Task：任务不只是”目标”</h2><p>很多人写 Prompt 的第一句话就已经输了。</p>
+<p>“帮我写篇文章” 这种提示，AI 拿到后只能靠猜。好的 Task 包含三个部分：</p>
+<ul>
+<li></li>
+</ul>
+<p>你要做什么（写文章 &#x2F; 分析数据 &#x2F; 写邮件）</p>
+<ul>
+<li></li>
+</ul>
+<p>AI 要扮演什么角色（资深数据分析师 &#x2F; 公众号作者 &#x2F; 产品经理）</p>
+<ul>
+<li></li>
+</ul>
+<p>输出格式是什么（Markdown &#x2F; 表格 &#x2F; 三段式 &#x2F; 分点列举）</p>
+<p>Task &#x3D; 目标 + 角色 + 格式，缺一不可。</p>
+<h2 id="C-—-Context：上下文是防止跑偏的护栏"><a href="#C-—-Context：上下文是防止跑偏的护栏" class="headerlink" title="C — Context：上下文是防止跑偏的护栏"></a>C — Context：上下文是防止跑偏的护栏</h2><p>AI 最怕信息不足。你给的上下文越充分，它越能发挥真正的实力。</p>
+<p>上下文可以包含：</p>
+<ul>
+<li></li>
+</ul>
+<p>写给谁看（目标受众）</p>
+<ul>
+<li></li>
+</ul>
+<p>要解决什么问题</p>
+<ul>
+<li></li>
+</ul>
+<p>使用场景（公众号 &#x2F; 报告 &#x2F; 演示稿）</p>
+<ul>
+<li></li>
+</ul>
+<p>期望的语气风格</p>
+<ul>
+<li></li>
+</ul>
+<p>不能做什么（不能编造 &#x2F; 必须基于我提供的信息）</p>
+<h2 id="R-—-References：一个好例子，胜过一百句描述"><a href="#R-—-References：一个好例子，胜过一百句描述" class="headerlink" title="R — References：一个好例子，胜过一百句描述"></a>R — References：一个好例子，胜过一百句描述</h2><p>给 AI 一个你满意的例子，它立刻能对齐风格和质量。</p>
+<p>只需要一个黄金样例，AI 的表现能上一个台阶。</p>
+<h2 id="E-—-Evaluate：告诉-AI-什么叫”答对了”"><a href="#E-—-Evaluate：告诉-AI-什么叫”答对了”" class="headerlink" title="E — Evaluate：告诉 AI 什么叫”答对了”"></a>E — Evaluate：告诉 AI 什么叫”答对了”</h2><p>好的评估标准包括：</p>
+<ul>
+<li></li>
+</ul>
+<p>必须包含哪些结构</p>
+<ul>
+<li></li>
+</ul>
+<p>禁止出现什么内容</p>
+<ul>
+<li></li>
+</ul>
+<p>字数范围、段落数</p>
+<ul>
+<li></li>
+</ul>
+<p>是否允许 AI 自行推断</p>
+<h2 id="I-—-Iterate：第一次输出不是终点"><a href="#I-—-Iterate：第一次输出不是终点" class="headerlink" title="I — Iterate：第一次输出不是终点"></a>I — Iterate：第一次输出不是终点</h2><p>不断迭代，质量会成倍提升。</p>
+<p><img src="/images/articles/wechat-20261126-201/201_02.jpg" alt="文章配图"></p>
+<h1 id="二、RSTI：让输出越来越好的四种迭代方法"><a href="#二、RSTI：让输出越来越好的四种迭代方法" class="headerlink" title="二、RSTI：让输出越来越好的四种迭代方法"></a>二、RSTI：让输出越来越好的四种迭代方法</h1><p>口诀是：Ramen Saves Tragic Idiots（拉面拯救悲惨的傻瓜）</p>
+<p>方法</p>
+<p>说明</p>
+<p><strong>R</strong><br>Return to the framework（回到框架）</p>
+<p><strong>S</strong><br>Simplify sentences（切句 &#x2F; 简化句式）</p>
+<p><strong>T</strong><br>Try different phrasings（换种表述方式）</p>
+<p><strong>I</strong><br>Include constraints（加入约束条件）</p>
+<p>S 简化示例：</p>
+<p>❌ 不推荐：</p>
+<blockquote>
+</blockquote>
+<p>“帮我写一篇关于咖啡豆处理法的文章，要求好懂、有科普感，适合小白……”</p>
+<p>✅ 推荐：</p>
+<ul>
+<li>帮我写一篇咖啡处理法科普- 对象：完全小白- 风格：公众号风- 要求：不学术，好懂</li>
+</ul>
+<h1 id="三、多模态：让-AI-从”文字助手”升级为”第二大脑”"><a href="#三、多模态：让-AI-从”文字助手”升级为”第二大脑”" class="headerlink" title="三、多模态：让 AI 从”文字助手”升级为”第二大脑”"></a>三、多模态：让 AI 从”文字助手”升级为”第二大脑”</h1><p>很多人只会用文字和 AI 交互。但 AI 能处理的远不止文字——图片、截图、表格、音频、视频，都可以作为输入。</p>
+<p>几个典型场景：</p>
+<ul>
+<li></li>
+</ul>
+<p>上传冰箱照片 → 让 AI 推荐今晚能做的菜</p>
+<ul>
+<li></li>
+</ul>
+<p>上传产品包装图 → 生成公众号产品介绍文案</p>
+<ul>
+<li></li>
+</ul>
+<p>上传 PPT 截图 → 提取 KPI 数据和一句话摘要</p>
+<p>减少主观描述误差，直接给信息，AI 的对齐质量会显著提升。</p>
+<h1 id="四、日常任务-Prompt：80-的工作场景都能提效"><a href="#四、日常任务-Prompt：80-的工作场景都能提效" class="headerlink" title="四、日常任务 Prompt：80% 的工作场景都能提效"></a>四、日常任务 Prompt：80% 的工作场景都能提效</h1><p>任务类型</p>
+<p>❌ 低效写法</p>
+<p>✅ 高效写法</p>
+<p>写邮件</p>
+<p>“帮我写封邮件”</p>
+<p>“像一位友好同事，语气温和，不超过150字”</p>
+<p>写摘要</p>
+<p>“帮我总结这篇文章”</p>
+<p>“120字，减少术语，用生活类比”</p>
+<p>头脑风暴</p>
+<p>“给我一些建议”</p>
+<p>“10个不同方向，附优缺点”</p>
+<p>文案改写</p>
+<p>“写好一点”</p>
+<p>“改成小红书风格，加情绪开头”</p>
+<h1 id="五、高级技巧：CoT、ToT-和-Meta-Prompting"><a href="#五、高级技巧：CoT、ToT-和-Meta-Prompting" class="headerlink" title="五、高级技巧：CoT、ToT 和 Meta Prompting"></a>五、高级技巧：CoT、ToT 和 Meta Prompting</h1><h2 id="Chain-of-Thought（思维链）"><a href="#Chain-of-Thought（思维链）" class="headerlink" title="Chain of Thought（思维链）"></a>Chain of Thought（思维链）</h2><p>在 Prompt 末尾加上：”Please explain your reasoning step-by-step before giving the final answer.”</p>
+<p>让 AI 逐步展示推理过程，特别适合逻辑推理和复杂分析类任务。</p>
+<h2 id="Tree-of-Thought（思维树）"><a href="#Tree-of-Thought（思维树）" class="headerlink" title="Tree of Thought（思维树）"></a>Tree of Thought（思维树）</h2><p>不让 AI 只给一个答案，而是同时给多条推理路径。</p>
+<p>适合场景：头脑风暴、商业策略、创意写作。</p>
+<h2 id="Meta-Prompting（元提示）"><a href="#Meta-Prompting（元提示）" class="headerlink" title="Meta Prompting（元提示）"></a>Meta Prompting（元提示）</h2><p>当你不知道怎么写 Prompt 时——让 AI 帮你写 Prompt。</p>
+<p>“请重写我的提示词，给出3个改进版本。”</p>
+<h1 id="六、AI-Agent：让-AI-成为你的持续对话专家"><a href="#六、AI-Agent：让-AI-成为你的持续对话专家" class="headerlink" title="六、AI Agent：让 AI 成为你的持续对话专家"></a>六、AI Agent：让 AI 成为你的持续对话专家</h1><h2 id="Agent-Sim（模拟类）"><a href="#Agent-Sim（模拟类）" class="headerlink" title="Agent Sim（模拟类）"></a>Agent Sim（模拟类）</h2><p>AI 扮演一个持续的角色，模拟真实场景。</p>
+<ul>
+<li></li>
+</ul>
+<p>AI 扮演”挑剔的面试官”，对你进行模拟面试</p>
+<ul>
+<li></li>
+</ul>
+<p>AI 扮演”苛刻的客户”，测试你的销售话术</p>
+<h2 id="Agent-X（专家评审类）"><a href="#Agent-X（专家评审类）" class="headerlink" title="Agent X（专家评审类）"></a>Agent X（专家评审类）</h2><p>AI 扮演专业评审官，对你的作品进行结构化点评。</p>
+<p>设计 AI Agent 的关键四要素：</p>
+<ul>
+<li></li>
+</ul>
+<p>Persona — 它是谁，有什么背景</p>
+<ul>
+<li></li>
+</ul>
+<p>Context — 对话发生在什么场景</p>
+<ul>
+<li></li>
+</ul>
+<p>Scope — 它只做什么，不做什么</p>
+<ul>
+<li></li>
+</ul>
+<p>Stop Phrase — 当你说某句话时，它立刻退出角色</p>
+<p><img src="/images/articles/wechat-20261126-201/201_03.jpg" alt="文章配图"></p>
+<h1 id="我的思考：为什么提示词是值得认真学的技能"><a href="#我的思考：为什么提示词是值得认真学的技能" class="headerlink" title="我的思考：为什么提示词是值得认真学的技能"></a>我的思考：为什么提示词是值得认真学的技能</h1><p>提示工程本质上是一种结构化表达能力。</p>
+<p>它要求你清楚地知道自己想要什么、给谁看、用什么格式、达到什么标准。这些能力，在你不用 AI 的时候，也是写作、沟通、管理中的核心能力。</p>
+<p>另外有一点 Google 课程反复强调，我觉得特别重要：</p>
+<p>AI 是合作伙伴，不是搜索引擎。</p>
+<p>你不是在”查询”它，你是在”协作”它。它会犯错，你要评估；它给的不够好，你要迭代。</p>
+<p>把 AI 当成一个聪明但需要不断校准的同事，而不是一个”问一次就应该答对”的工具。</p>
+<h1 id="快速上手清单"><a href="#快速上手清单" class="headerlink" title="快速上手清单"></a>快速上手清单</h1><ul>
+<li></li>
+</ul>
+<p>写 Prompt 先想 TCREI：任务 &#x2F; 背景 &#x2F; 示例 &#x2F; 标准 &#x2F; 迭代</p>
+<ul>
+<li></li>
+</ul>
+<p>Task 里必须包含角色 + 格式，不只是目标</p>
+<ul>
+<li></li>
+</ul>
+<p>给一个黄金样例（Reference），比描述100句风格更有效</p>
+<ul>
+<li></li>
+</ul>
+<p>迭代不是重写，是在当前对话里持续补充和修正</p>
+<ul>
+<li></li>
+</ul>
+<p>遇到复杂任务用思维链（CoT），遇到创意任务用思维树（ToT）</p>
+<ul>
+<li></li>
+</ul>
+<p>不会写 Prompt？让 AI 帮你写 Prompt（Meta Prompting）</p>
+<blockquote>
+</blockquote>
+<p><strong>你在用 AI 的时候，最大的困扰是什么？</strong><br>欢迎在留言区分享，我们一起聊聊。</p>
+<p>参考：Google AI Prompt Engineering Essentials 课程；Tina Huang YouTube 频道 @TinaHuang1。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/aes6ur7YHqRLKnJIU-17SQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-200/"><span>← 较新</span><strong>《解忧杂货店》最戳我的，不是故事，是这三个字</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-202/"><span>较早 →</span><strong>吴清源：棋盘上的神话，人生中的迷途</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

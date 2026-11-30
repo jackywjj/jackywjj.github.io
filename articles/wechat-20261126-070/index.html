@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI模型越来越多，我是怎么选国产模型的？ · 杰克的AI实验室</title>
+  <meta name="description" content="从 MiniMax、DeepSeek 到千问、智谱、混元和豆包，我按普通用户的方式重新走了一遍入口，再谈我为什么想用 WorkBuddy 把模型接进业务工作流。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-070/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-05T00:02:00.000Z">2026.10.05</time>
+      
+    </div>
+    <h1>AI模型越来越多，我是怎么选国产模型的？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-070/070_cover.jpg" alt="封面"></p>
+<p>这几天在家休息，我一边准备节后和朋友们分享 WorkBuddy 的使用案例，一边突然想做个小实验：先放下工程师的习惯，设定自己是第一次接触 AI 的普通用户，把国内几家大模型的官网一个个点开看看。</p>
+<p>我因为MiniMax 和 DeepSeek 用得多，所以比较熟；千问以前订过两个月，后来退了；智谱订过一个月，也退了。我承认，里面有一点“先薅一阵羊毛”的心态。混元是因为 WorkBuddy 里一直能用，而且免费，所以我也持续在用。Kimi 和豆包则是偶尔打开，处理过家里小朋友学习的问题。</p>
+<p>这不是模型能力测评。我没有用同一套题打分，也不准备排谁第一，只想看看一件更接近日常的事：第一次点进产品，能不能马上看懂它能做什么；如果还想把它接进自己的工作，又要跨过哪些门槛。</p>
+<p>**MiniMax **给我的感觉，像是一家把产品目录摆清楚了的模型公司。代码、设计、语音、视频和开放平台，各有自己的入口。官方页面也把 MiniMax Code、Design、Audio、星野等产品，与不同模态的模型放在比较容易辨认的位置。</p>
+<p>我点进去试时，很快能判断下一步该去哪里，套餐和 API 也容易找到。我自己用 MiniMax 给 OpenClaw 提供模型服务已经一年多，日常用下来比较趁手；订阅价格对我来说也比较亲民。这里说的是我的使用感受，具体套餐和价格会变化，订阅前还是要看当时页面。</p>
+<p>**DeepSeek **给我的体验也很直接，就是个大语言模型。想找对话和 API，首页能看到网页版、Harness、API 平台和文档，入口不绕。官方 API 页面把模型、文档和计费放在一起，模型选择也不算多。现在的产品已不止一个纯文本入口，所以更准确地说，是我这次找文字模型和 API 时觉得路径很清楚。DeepSeek API 平台和模型与价格说明都能直接找到。</p>
+<p>我用它时最看重的是，不需要先研究一堆套餐名，想体验就先体验，想接 API 再沿着文档走。API 价格在我看来很亲民，但具体费用会随模型、缓存和计费时段变化，“我觉得便宜”不是固定报价。</p>
+<p>到了<strong>千问</strong>，我明显感觉自己从应用走进了云平台。搜索后进入阿里云，再去百炼；如果没用过阿里云控制台，入口和术语就需要多花点时间理解。百炼的“业务空间”也不是装饰性名词：官方文档说明，它和阿里云 RAM 控制台权限是两套体系，API Key 还会归属到具体地域、业务空间和用户。</p>
+<p>Coding Plan 与 Token Plan 的 Key、接入地址和使用规则也不同。百炼权限说明、Coding Plan 说明和Token Plan 说明分别解释了这些概念。这些门槛老实讲比较高的。</p>
+<p>站在系统开发者的角度，我理解这样的权限和空间划分。团队要隔离环境、管账单、管谁能调用什么模型，迟早需要这些设计。但如果一个非开发人员想试用模型，连续遇到“业务空间是什么”“我该用哪种 Key”“套餐能不能接这个工具”，注意力就会从模型本身转移到平台规则上。之前我用 OpenClaw、OpenCode 配置时，也确实被这些细节绊过一下。</p>
+<p>**智谱 **让我记住的是另一个小落差。我点产品时，以为会直接进入体验界面，结果先到了文档；想试一试，又遇到登录门槛。对我来说，先看见能做什么、再决定要不要登录，会更顺。后来我查官方文档，发现智谱也提供智能体开发平台，有对话型、文本型和知识问答型智能体，非技术用户可以从模板和画布开始搭建。智谱智能体平台文档这说明我遇到的主要是入口预期没对上，不能据此说它没有产品体验入口；但第一次点击时的感受，确实会影响我愿不愿意继续。</p>
+<p>**混元 **我最近主要是在 WorkBuddy 里用。今天再看腾讯的产品页面，整体感觉中规中矩，上手不费劲。说实话，免费也是我愿意持续用的原因之一。腾讯云文档还提到，混元相关能力正逐步迁移到 TokenHub，旧平台后续不会新增模型能力，所以我今天看到的入口也不一定是以后唯一的入口。</p>
+<p>**豆包 **是我觉得最亲民的一家。打开后不用先理解一长串模型名，我看到的选项大致是快一点，或者更偏专家模式；下面还有 PPT、图像、协作、视频等智能体入口。先不评价每项任务最终做得怎么样，单说“我知道可以点什么试试”，这一步就很重要。豆包官方介绍也把聊天、语音和自定义智能体放在普通用户能理解的场景里。</p>
+<p>Kimi 我也会偶尔用，不过这次没有系统试它的产品路径，就不硬凑一段点评。它的官方帮助页把助手和开发者 API 分开介绍，具体能做什么仍以实际账号和当前入口为准。</p>
+<p>这一圈看下来，我更确定自己想做的不是“找出唯一最强模型”，而是搭一套基于国内模型的工作脚手架。工程师很容易先想到可插拔、可替换，把模型接成统一接口，换一家厂商就行。但接口能换，不等于费用规则、上下文能力、工具权限、API Key 和套餐限制也都一样。真正能不能无缝替换，要看业务任务和工作方法有没有梳理清楚。</p>
+<p>所以我准备先从 WorkBuddy 里的实际工作开始。比如公众号策划、竞品分析或热点搜集，先挑一项具体任务，而不是抽象地做“模型大比拼”；再把可用资料、交付形式、事实核验要求和需要我判断的地方说清楚，写进工作流。接着用同一项任务试不同模型，看看谁能减少返工、稳定遵守规则、接得上现有工具，而不只看一次回答是否精彩。验证有效之后，再把提示词、资料入口、Skill、MCP 连接和检查步骤留下来，让模型保留切换空间，把业务规则和验收标准沉淀下来。</p>
+<p>对普通用户来说，第一次打开能不能马上开始很重要；对工程师来说，后面的权限、接口和流程治理也重要。这两件事并不矛盾。WorkBuddy 对我有用的地方，是让我先用内置模型从真实业务任务出发，再慢慢把有效的做法整理成可重复使用的工具链。</p>
+<p>我现在更愿意从“这项工作怎么做顺”开始选模型。模型可以换，真正值得留下来的，是我们把工作拆清楚、验证清楚，再做成流程的能力。</p>
+<p><img src="/images/articles/wechat-20261126-070/070_01.png" alt="文章配图"></p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/HZeZSC8A3eSR6_kPqzBagQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-069/"><span>← 较新</span><strong>AI架构17｜MCP 为什么不是万能连接器？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-071/"><span>较早 →</span><strong>AI架构16｜生产级 Agent 的八类组件</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

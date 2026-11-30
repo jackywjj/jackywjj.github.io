@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>数字化项目立项前，必须问清楚的 12 个&#34;异步问题&#34; · 杰克的AI实验室</title>
+  <meta name="description" content="过去做数字化项目，立项材料里常见的是功能清单：">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-191/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-05-05T10:40:00.000Z">2026.05.05</time>
+      
+    </div>
+    <h1>数字化项目立项前，必须问清楚的 12 个&#34;异步问题&#34;</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-191/191_cover.jpg" alt="封面"></p>
+<p><img src="/images/articles/wechat-20261126-191/191_01.png" alt="文章配图"></p>
+<p>过去做数字化项目，立项材料里常见的是功能清单：</p>
+<p>我要一个看板，我要一个流程，我要一个报表，我要一个智能助手。</p>
+<p>但当 AI Agent 开始异步工作，立项方式也要变。</p>
+<p>因为它不是一个点功能，而是一个会持续运行、会主动触达、会跨时间推进任务的工作单元。</p>
+<h1 id="先换一个立项视角"><a href="#先换一个立项视角" class="headerlink" title="先换一个立项视角"></a>先换一个立项视角</h1><p>传统项目问：系统能不能支持这个功能？</p>
+<p>异步 Agent 项目要问：当人不在线、系统还在运行时，业务责任怎么持续？</p>
+<p>这句话听起来有点绕，但很关键。AI 在后台干活，带来的不是”功能多一点”，而是企业流程的时间边界被拉长了。</p>
+<h1 id="12-个问题"><a href="#12-个问题" class="headerlink" title="12 个问题"></a>12 个问题</h1><h2 id="1-这个-Agent-服务哪个业务指标"><a href="#1-这个-Agent-服务哪个业务指标" class="headerlink" title="1. 这个 Agent 服务哪个业务指标"></a>1. 这个 Agent 服务哪个业务指标</h2><p>不要写”提升效率”。要写清楚：缩短响应时间、减少延期订单、降低库存、提升回款率，还是降低故障停机时长。</p>
+<h2 id="2-它从什么事件开始工作"><a href="#2-它从什么事件开始工作" class="headerlink" title="2. 它从什么事件开始工作"></a>2. 它从什么事件开始工作</h2><p>是定时触发，还是事件触发？例如每天 9 点生成日报，或当库存低于安全线时启动分析。</p>
+<h2 id="3-它需要哪些系统数据"><a href="#3-它需要哪些系统数据" class="headerlink" title="3. 它需要哪些系统数据"></a>3. 它需要哪些系统数据</h2><p>CRM、ERP、MES、WMS、OA、邮箱、文档库分别提供什么数据？数据延迟是多少？</p>
+<h2 id="4-它的记忆保存在哪里"><a href="#4-它的记忆保存在哪里" class="headerlink" title="4. 它的记忆保存在哪里"></a>4. 它的记忆保存在哪里</h2><p>AI 是否能记住上次处理到哪一步？换设备、换人接手、会话中断后还能不能继续？</p>
+<h2 id="5-它能主动找谁"><a href="#5-它能主动找谁" class="headerlink" title="5. 它能主动找谁"></a>5. 它能主动找谁</h2><p>通知渠道是企业微信、钉钉、邮件、短信，还是系统待办？不同级别事件是否分渠道？</p>
+<h2 id="6-它能做哪些动作"><a href="#6-它能做哪些动作" class="headerlink" title="6. 它能做哪些动作"></a>6. 它能做哪些动作</h2><p>只读、建议、创建待办、发送消息、修改单据、触发流程，这些权限必须分层。</p>
+<h2 id="7-哪些动作必须人工确认"><a href="#7-哪些动作必须人工确认" class="headerlink" title="7. 哪些动作必须人工确认"></a>7. 哪些动作必须人工确认</h2><p>涉及价格、合同、付款、客户承诺、生产计划变更、安全处置，建议默认人工确认。</p>
+<h2 id="8-它出错后如何追溯"><a href="#8-它出错后如何追溯" class="headerlink" title="8. 它出错后如何追溯"></a>8. 它出错后如何追溯</h2><p>要有日志：看了什么数据、生成了什么判断、调用了什么工具、谁确认了动作。</p>
+<h2 id="9-它和现有流程是什么关系"><a href="#9-它和现有流程是什么关系" class="headerlink" title="9. 它和现有流程是什么关系"></a>9. 它和现有流程是什么关系</h2><p>是替代某个岗位的动作，还是补齐流程中的监控、提醒、汇总、复盘环节？</p>
+<h2 id="10-它的效果怎么验收"><a href="#10-它的效果怎么验收" class="headerlink" title="10. 它的效果怎么验收"></a>10. 它的效果怎么验收</h2><p>验收指标不能只写”可用”。要写响应时间、处理量、准确率、人工节省时间、业务指标变化。</p>
+<h2 id="11-它会不会制造新的打扰"><a href="#11-它会不会制造新的打扰" class="headerlink" title="11. 它会不会制造新的打扰"></a>11. 它会不会制造新的打扰</h2><p>一个天天乱提醒的 AI，很快会被业务拉黑。通知必须有优先级和静默规则。</p>
+<h2 id="12-试点失败怎么退出"><a href="#12-试点失败怎么退出" class="headerlink" title="12. 试点失败怎么退出"></a>12. 试点失败怎么退出</h2><p>如果 4 周内没有业务动作发生，或者误报率过高，项目要调整场景，而不是继续堆功能。</p>
+<h1 id="一个小练习"><a href="#一个小练习" class="headerlink" title="一个小练习"></a>一个小练习</h1><p>请你拿企业里最想做的一个 AI 场景，回答上面 12 个问题。</p>
+<p>如果有 5 个以上回答不出来，先不要急着立项。那不是 AI 项目不值得做，而是业务闭环还没设计好。</p>
+<p>异步 Agent 的价值，是让 AI 从”等人提问”变成”替人盯事”。</p>
+<p>但越是能后台运行，越需要前台规则清楚。数字化项目立项不能只问功能，更要问任务、数据、权限、触达、责任和审计。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/j4ZHQV5as0htrNxI2FEM6Q">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-190/"><span>← 较新</span><strong>别再建系统了，企业缺的是&#34;任务总线&#34;</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-192/"><span>较早 →</span><strong>从代码里走过半生：读《软件故事：谁发明了那些经典的编程语言》有感</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

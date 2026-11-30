@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构20｜AI 安全不只是内容过滤 · 杰克的AI实验室</title>
+  <meta name="description" content="AI安全要覆盖数据、提示、模型、检索、工具、运行时和供应链，输出过滤只是最后一层。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-060/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构20｜AI 安全不只是内容过滤</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-060/060_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 20 &#x2F; 24</p>
+<p>AI安全要覆盖数据、提示、模型、检索、工具、运行时和供应链，输出过滤只是最后一层。</p>
+<p>谈 AI 安全时，很多方案最后落成一层输入输出过滤。它确实有用，却只能处理部分内容风险。数据怎样进入系统、检索是否越权、工具拥有什么权限、模型制品是否被替换，这些问题都发生在过滤器之外。</p>
+<p>SECTION 01</p>
+<p>把每个输入都当作不可信</p>
+<p>Google Cloud 的 AI&#x2F;ML 安全指南强调安全应从设计开始，并把训练数据、用户提示、检索内容和外部工具响应都视为可能不可信。提示注入不一定来自用户直接输入，也可能藏在被检索的网页、邮件或文档中。</p>
+<p>因此系统指令与外部内容要隔离，检索结果不能获得改变权限的能力，工具参数必须经过服务端策略检查。模型说“用户已经批准”不等于真实授权，审批状态必须来自可信业务系统。</p>
+<p>SECTION 02</p>
+<p>权限跟着用户和任务走</p>
+<p>RAG 不能因为建立了统一索引就绕过原文权限。Agent 调用工具也不应长期持有管理员凭据。更稳妥的方式是传递用户身份或短期任务身份，让每次读取和执行都按最小权限校验。</p>
+<p>高风险动作要分段：模型可以准备退款方案，但真正执行前由确定性规则检查金额、对象和审批；写操作使用幂等键，日志保存谁发起、模型建议什么、最终执行了什么。模型可以参与判断，不能成为权限本身。</p>
+<p>SECTION 03</p>
+<p>供应链和数据生命周期不能漏</p>
+<p>模型、容器、依赖、提示和微调数据都是制品，需要来源验证、版本固定、漏洞处理和访问审计。敏感数据应尽量少收集，明确保留期限，日志中避免存储完整提示和个人信息。</p>
+<p>安全也会失效，所以要做红队测试、异常检测和事件响应演练。发现越权检索时，团队应能撤销凭据、关闭工具、回滚组合版本，并追踪受影响请求，而不是只更新一条过滤规则。</p>
+<p>威胁模型要随着能力变化更新。一个只回答问题的系统加入文件上传后，多了恶意内容与敏感数据风险；接入写工具后，又增加越权执行和重复操作。每开放一种能力，都应重新检查资产、攻击面、信任边界和最坏后果。安全评审不是上线前的一次盖章，而是和模型、知识与工具版本一起持续演进的工作。</p>
+<p>还要明确哪些日志可供安全调查、保存多久、由谁访问，既保证事件能够追踪，也不让审计数据成为新的泄露源。生产和测试环境的凭据、数据与工具权限也必须隔离。</p>
+<p>安全策略必须和真实运行状态保持一致，并接受持续验证。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　把用户、检索内容和工具响应都视为不可信输入。</p>
+<p><strong>02</strong>　让权限跟随真实用户和任务，不要授予 Agent 长期高权限。</p>
+<p><strong>03</strong>　模型建议与确定性授权分开。</p>
+<p><strong>04</strong>　保护模型、提示、依赖和数据等整个供应链。</p>
+<p><strong>05</strong>　准备撤权、停用、回滚和事件追踪路径。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/dTZe9XD8HUD3AqTrp_7SIA">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

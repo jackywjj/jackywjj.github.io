@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>猪场用WorkBuddy，这10个Skill分别能帮什么忙？ · 杰克的AI实验室</title>
+  <meta name="description" content="从生产台账、试验比较到文献与基因组文件，按场景认识10个可供WorkBuddy选用的Skill，分清基础整理、进阶分析与专业判断。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-034/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-30T00:00:00.000Z">2026.10.30</time>
+      
+    </div>
+    <h1>猪场用WorkBuddy，这10个Skill分别能帮什么忙？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-034/034_cover.jpg" alt="封面"></p>
+<p>聊到猪场用AI，很容易把话题一下拉到自动诊断、智能选种。真落到手头，往往还有更基础的事：几张生产表对不上，文献存了一堆，检测文件到了却不知道先检查什么。</p>
+<p>从这些具体工作看WorkBuddy：先把输入材料理清楚，让分析过程能复核，再谈后面的判断。</p>
+<p>这篇按任务挑了10个Skill，涵盖台账、统计、文献、生物文件和图表。它们大多是通用数据或科研工具，下面的猪场例子是建议用法，不是已验证的生产效果。</p>
+<p>01　先看看，你的工作卡在哪儿</p>
+<p>1．生产台账缺失、重复或字段不统一，需要先检查再合并汇总。</p>
+<p>2．比较胎次、批次或试验组，区分观察到的差异和可靠结论。</p>
+<p>3．繁殖、营养和遗传研究，需要检索并整理可追溯的证据。</p>
+<p>4．收到VCF&#x2F;BAM或FASTA等文件，需要按格式检查和处理。</p>
+<p>5．尝试生产指标预测，先建立可验证的基线并检查数据泄漏。</p>
+<p>6．把已核对的分析结果画成趋势、分组和不确定性图表。</p>
+<p><img src="/images/articles/wechat-20261126-034/034_01.png" alt="文章配图"></p>
+<p>02　这些Skill，各管哪一段</p>
+<p>xlsx可在WorkBuddy官网“办公文档四件套”中找到介绍。科研类名称来自GitHub上的 K-Dense-AI&#x2F;scientific-agent-skills ，具体文件在skills目录下按同名查找。</p>
+<p>注意：开源条目需要审阅技能包，再通过“添加技能→上传技能”导入；科研类通常还需要Python和相应依赖。</p>
+<p>数据检查与汇总</p>
+<p>这三个工具侧重点不同：xlsx面对日常表格，数据探索先暴露问题，polars适合明确规则后的批量关联。</p>
+<p>01 xlsx</p>
+<p>WorkBuddy官网介绍</p>
+<p>解决什么：生产台账清洗、指标汇总与公式核对。</p>
+<p>怎么用：提供表格、字段说明和统计口径，先列异常再汇总。</p>
+<p>示例：检查耳号缺失与重复记录，汇总各批次生产指标。</p>
+<p>02 exploratory-data-analysis</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：文件结构、缺失和分布的初步检查。</p>
+<p>怎么用：提供CSV&#x2F;TSV等受支持文件及字段语义，限定检查范围。</p>
+<p>示例：给生产台账出一份缺失、分布与异常线索摘要。</p>
+<p>03 polars</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：多文件关联、转换与分组汇总。</p>
+<p>怎么用：配置Python&#x2F;Polars，指定主键、单位与汇总规则。</p>
+<p>示例：关联猪只档案、生产记录和批次表，生成分析底表。</p>
+<p>试验比较与建模</p>
+<p>看见两个数字不一样，还不能直接判断是哪项措施起了作用。分组、实验单位和重复观测要先交代清楚。</p>
+<p>04 statistical-analysis</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：试验比较和统计检验选择。</p>
+<p>怎么用：提供分组、指标及重复观测情况，先核对比较设计。</p>
+<p>示例：比较两组饲养试验的日增重，报告不确定性。</p>
+<p>05 statsmodels</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：回归及一般混合模型分析。</p>
+<p>怎么用：配置Python环境，明确变量、分组与模型假设。</p>
+<p>示例：分析胎次、批次与某生产指标的关联。</p>
+<p>文献证据</p>
+<p>想了解一个做法有没有依据，可以先整理研究问题、样本条件和结论差异，保留可追溯的出处。</p>
+<p>06 literature-review</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：文献查找、筛选与证据整理。</p>
+<p>怎么用：导入并配置依赖，说明检索问题、范围和筛选条件。</p>
+<p>示例：整理母猪繁殖研究的结论与证据差异。</p>
+<p>生物文件处理</p>
+<p>先认清文件格式。pysam偏向比对和变异文件，biopython适合序列解析与转换，两者并不负责替你作选种决定。</p>
+<p>07 pysam</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：VCF&#x2F;BAM等基因组文件检查。</p>
+<p>怎么用：配置依赖，核对文件格式、参考与索引后输出摘要。</p>
+<p>示例：汇总VCF的样本数、位点数和基因型缺失。</p>
+<p>08 biopython</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：FASTA等序列解析、转换和基础统计。</p>
+<p>怎么用：配置依赖，明确格式和本地处理任务。</p>
+<p>示例：统计序列条数、长度与GC比例，另存结果。</p>
+<p>预测与结果表达</p>
+<p>预测要有独立验证，图表要说明数据含义。模型分数和图形效果，都需要回到原始数据核对。</p>
+<p>09 scikit-learn</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：分类回归基线与模型验证。</p>
+<p>怎么用：指定目标和可用时点，按猪只&#x2F;场&#x2F;时间合理划分训练验证集。</p>
+<p>示例：建立日增重预测基线，用独立数据检验误差。</p>
+<p>10 scientific-visualization</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：统计图与不确定性展示。</p>
+<p>怎么用：提供核对后的结果、单位和图表用途，配置绘图库。</p>
+<p>示例：画各批次指标分布，标明样本量和区间含义。</p>
+<p>03　先选眼前能用上的</p>
+<p>如果只是想把日常生产表理顺，先从xlsx开始；遇到多文件合并和数据质量问题，再看polars与exploratory-data-analysis。用到统计、预测或基因组文件时，再准备对应的环境和判断依据。</p>
+<p>这里要分清三件事：文件能读出来、分析能跑起来、结论适合当前群体。前两步完成，不代表第三步已经成立。statsmodels不是专门的BLUP或GBLUP育种评估工具，scikit-learn也不能凭一个预测分数替代育种判断。</p>
+<p>我建议先挑一份脱敏表格，把输入字段、统计口径和想看的结果说清楚。能稳定复核这一步，再增加下一种能力。</p>
+<p>之前的WorkBuddy系列教程</p>
+<p>如果你刚开始用WorkBuddy，安装配置、任务怎么说清楚、Skill怎么用，可以回看我之前整理的17篇系列教程，按自己需要的部分挑着看，以下是链接。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzUzNjkxOTYxMg==&scene=1&album_id=4735560023278665734&count=10#wechat_redirect">WorkBuddy从安装到工作流</a></p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/w-lRVzgjuvlrKZh8P5mucg">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-033/"><span>← 较新</span><strong>7张图看懂WorkBuddy架构</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-036/"><span>较早 →</span><strong>WorkBuddy远程控制怎么用？分享我这套运营与研发的分工方法</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

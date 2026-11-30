@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构07｜CI、CD、CT 到底各管什么？ · 杰克的AI实验室</title>
+  <meta name="description" content="ML的CI验证代码、数据和模型，CD交付可部署流水线，CT只在条件满足时触发再训练。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-100/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构07｜CI、CD、CT 到底各管什么？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-100/100_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 07 &#x2F; 24</p>
+<p>ML的CI验证代码、数据和模型，CD交付可部署流水线，CT只在条件满足时触发再训练。</p>
+<p>把训练好的模型上传到一个在线端点，只能算部署动作，不能算完整 MLOps。机器学习系统有代码、数据和模型三类变化，发布对象也不只是二进制文件。因此软件工程里的 CI&#x2F;CD 到了这里，需要多一个 CT。</p>
+<p>SECTION 01</p>
+<p>CI 验证的不只是代码</p>
+<p>传统 CI 关心编译、单元测试和集成测试。机器学习的 CI 还要验证数据 Schema、特征处理、训练可重复性、模型质量和公平性边界。代码能运行，不代表新数据训练出的模型就能上线。</p>
+<p>譬如一次特征修改通过了单元测试，但让少数类别召回率明显下降，CI 应该在评估门禁处拦住它。ML 的持续集成，集成的是代码、数据和模型行为。没有固定评估集和准入阈值，流水线只是把风险自动化了。</p>
+<p>SECTION 02</p>
+<p>CD 交付的是可运行流水线</p>
+<p>Google Cloud 的 MLOps 指南强调，持续交付应验证并部署一条能够可靠产生模型服务的流水线。它包括数据准备、训练、评估、注册、审批、灰度和回滚，而不是手动挑一个模型文件上传。</p>
+<p>这样做的意义，是让每个版本都沿着同一条路径进入生产。谁发起、用了什么数据、通过哪些测试、部署到哪里，都留下元数据。遇到故障时，团队才能重放过程和恢复旧版本。</p>
+<p>SECTION 03</p>
+<p>CT 不是定时重训</p>
+<p>CT 指持续训练，但“持续”不等于每天凌晨无条件跑一次。触发条件可以是新标注数据达到规模、输入分布变化、线上质量下降，或者业务周期到来。重新训练后仍要经过质量门禁和审批，不能让新模型自动替换线上版本。</p>
+<p>Churney 的 Google Cloud 客户材料将模型监控和数据漂移纳入其 MLOps 流程。它是供应商公开案例，效果口径需要谨慎看待，不过这个结构是合理的：监控发现变化，触发训练；训练产出候选版本；评估和灰度决定是否发布。闭环中每一步都有责任，才叫工程化。</p>
+<p>三者之间还要有清楚的审批边界。低风险实验可以自动运行，但生产放量应由质量结果和业务责任人共同决定；紧急回滚则不应等待复杂审批。流水线不是把所有人工步骤消灭，而是把“什么情况下必须由谁判断”固定下来。自动化负责重复执行，人负责价值取舍和风险承担，这样才不会出现流程很先进、责任却无人认领的情况。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　CI 验证三类对象：代码、数据和模型行为都要过门禁。</p>
+<p><strong>02</strong>　CD 交付完整路径：训练、评估、注册、审批和部署应可重复。</p>
+<p><strong>03</strong>　CT 按条件触发：漂移或新数据出现时重训，不做无意义的定时刷新。</p>
+<p><strong>04</strong>　重训不等于上线：候选模型仍需评估、灰度和批准。</p>
+<p><strong>05</strong>　保存全程元数据：让每次变更可追溯、可重放、可回滚。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/xF1oMqaxr2RufhZjrwVxpg">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>换一种选育方案，长期的遗传增益、近交和成本怎么算？ · 杰克的AI实验室</title>
+  <meta name="description" content="用 AlphaSimR 和 MoBPS 分别搭建最小育种模拟，比较选择方法、近交趋势与分型预算。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-002/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-11-24T23:30:00.000Z">2026.11.25</time>
+      
+    </div>
+    <h1>换一种选育方案，长期的遗传增益、近交和成本怎么算？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-002/002_cover.jpg" alt="封面"></p>
+<blockquote>
+</blockquote>
+<p>即将要离开育种这个行业了，以后还有没有机会回来，我也说不准。刚入行时，遇到有意思的术语就顺手查一查，有些知识连算哪个领域都没弄明白，就这么东学一点、西学一点。最近把这些零散的笔记整理成了几篇文章，也不确定自己理解得对不对。分享出来，请熟悉这些方向的朋友帮忙指正。</p>
+<p>开源育种工具 · 05</p>
+<p>AlphaSimR × MoBPS</p>
+<p>第一次汇总 AlphaSimR 的输出时，发现每代平均育种值都接近零。顺着接口往回查，才看到这里的 bv() 按当代群体中心化。两组都在变，汇总却把代际变化抵消了。</p>
+<p>把纯加性例子的起点固定下来，用同一基础群分别跑表型选择和基因组选择。再用 MoBPS 加上两档分型比例，看看多出来的成本对应多少模拟增益。</p>
+<p>01</p>
+<p>AlphaSimR：把选择规则写成可替换的一步</p>
+<p>安装 install.packages(“AlphaSimR”)。先用 quickHaplo() 构造便于复跑的教学用创始单倍型，再用 newPop() 创建基础群体。基因组方案用基础群训练 RR-BLUP，之后暂时固定模型，观察多轮选择中的变化。教学设定每轮相同的选留数与交配数，并通过系谱计算平均近交系数。</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>library(AlphaSimR);<br>pedigree_f &lt;- function(ped) {  A &lt;- matrix(0, nrow(ped), nrow(ped));  sire &lt;- match(ped$father, ped$id, nomatch &#x3D; 0L);  dam &lt;- match(ped$mother, ped$id, nomatch &#x3D; 0L);  for (i in seq_len(nrow(ped))) {    j &lt;- seq_len(i - 1L);    stopifnot(sire[i] &lt; i, dam[i] &lt; i);    if (sire[i] &gt; 0L) A[i, j] &lt;- A[i, j] + 0.5 * A[sire[i], j];    if (dam[i] &gt; 0L) A[i, j] &lt;- A[i, j] + 0.5 * A[dam[i], j];    A[j, i] &lt;- A[i, j];    A[i, i] &lt;- 1;    if (sire[i] &gt; 0L &amp;&amp; dam[i] &gt; 0L) {      A[i, i] &lt;- 1 + 0.5 * A[sire[i], dam[i]];    };  };  setNames(diag(A) - 1, ped$id);};<br>prepare_alpha &lt;- function(seed) {  set.seed(seed);  founders &lt;- quickHaplo(nInd &#x3D; 120, nChr &#x3D; 3, segSites &#x3D; 300);  sp &lt;- SimParam$new(founders);  sp$nThreads &lt;- 1L;  sp$setSexes(“yes_sys”);  sp$addTraitA(nQtlPerChr &#x3D; 30);  sp$addSnpChip(nSnpPerChr &#x3D; 100);  sp$setVarE(h2 &#x3D; 0.35);  base &lt;- newPop(founders, simParam &#x3D; sp);  model &lt;- RRBLUP(base, use &#x3D; “pheno”, simParam &#x3D; sp);</p>
+<h1 id="用随机交配产生第一批候选，两个方案共享参考群和起始候选。-pop"><a href="#用随机交配产生第一批候选，两个方案共享参考群和起始候选。-pop" class="headerlink" title="用随机交配产生第一批候选，两个方案共享参考群和起始候选。  pop &lt;- randCross(base, nCrosses &#x3D; 30, nProgeny &#x3D; 4, simParam &#x3D; sp);  list(sp &#x3D; sp, model &#x3D; model, pop &#x3D; pop, ped &#x3D; rbind(getPed(base), getPed(pop)));};"></a>用随机交配产生第一批候选，两个方案共享参考群和起始候选。  pop &lt;- randCross(base, nCrosses &#x3D; 30, nProgeny &#x3D; 4, simParam &#x3D; sp);  list(sp &#x3D; sp, model &#x3D; model, pop &#x3D; pop, ped &#x3D; rbind(getPed(base), getPed(pop)));};</h1><p>run_alpha &lt;- function(seed, initial, criterion) {  set.seed(seed + 1000L);  sp &lt;- initial$sp$clone(deep &#x3D; TRUE);  pop &lt;- initial$pop;  ped &lt;- initial$ped;  start_gv &lt;- mean(gv(pop));  result &lt;- vector(“list”, 6L);<br>for (cycle in 0:5) {    f &lt;- pedigree_f(ped);    result[[cycle + 1L]] &lt;- data.frame(      seed &#x3D; seed, method &#x3D; criterion, cycle &#x3D; cycle,      gain &#x3D; mean(gv(pop)) - start_gv,      mean_f &#x3D; mean(f[pop@id])    );    if (cycle &#x3D;&#x3D; 5) break;    if (criterion &#x3D;&#x3D; “ebv”) pop &lt;- setEBV(pop, initial$model, simParam &#x3D; sp);    pop &lt;- selectCross(pop, nFemale &#x3D; 20, nMale &#x3D; 10,                        nCrosses &#x3D; 30, nProgeny &#x3D; 4,                        use &#x3D; criterion, simParam &#x3D; sp);    ped &lt;- rbind(ped, getPed(pop));  };<br>do.call(rbind, result);};<br>alpha &lt;- do.call(rbind, lapply(c(81, 82, 83), function(seed) {  initial &lt;- prepare_alpha(seed);  rbind(run_alpha(seed, initial, “pheno”), run_alpha(seed, initial, “ebv”));}));print(aggregate(cbind(gain, mean_f) ~ method + cycle, alpha, mean));</p>
+<p>gain 用候选群的平均遗传值 gv() 减去共同起点。这里的性状只有加性遗传效应，因此这个差值用来衡量模拟的遗传进展。直接平均 bv() 容易踩坑：本例中它按当代群体中心化，每一代的平均值都几乎为零。若模型还含显性效应，要另定加性遗传进展的评价口径。mean_f 则是同批候选的平均系谱近交。若实际方案会更早选种，应按日历时间比较每年增益，并把预测模型何时重训写入假设。</p>
+<p>在 AlphaSimR 2.1.0 的这个小例子里，三个种子的第 5 轮平均增益，固定基因组模型约为 0.33，表型选择约为 3.24。这里的创始单倍型是简单随机生成的，训练群小，而且模型始终没更新。要评估实际的基因组选择方案，可以用 runMacs() 建模带连锁结构的创始群，再把训练群更新和世代间隔写入模拟。</p>
+<p>02</p>
+<p>MoBPS：把候选分型比例变成预算参数</p>
+<p>安装 install.packages(“MoBPS”)，若 CRAN 当前没有适配构建，使用项目说明里访问 pkg 子目录的安装方式。练习先建基础群，再让 breeding.diploid() 逐代产生后代。每次加入一批候选时改变 share.genotyped。从第二轮开始，候选由内部育种值估计排序。低、高预算都使用相同的选留数量、表型测定设置和分型单价。</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>library(MoBPS);<br>run_mobps &lt;- function(seed, share, unit_cost &#x3D; 100) {  set.seed(seed);  pop &lt;- creating.diploid(nsnp &#x3D; 600, nindi &#x3D; 100, n.traits &#x3D; 1,                         n.additive &#x3D; 30, trait.name &#x3D; “ADG”,                         miraculix &#x3D; FALSE, miraculix.dataset &#x3D; FALSE,                         verbose &#x3D; FALSE);  base_values &lt;- drop(get.bv(pop, gen &#x3D; 1));  base_bv &lt;- mean(base_values);  residual_variance &lt;- var(base_values) * (1 &#x2F; 0.35 - 1);  result &lt;- vector(“list”, 4L);<br>for (g in 1:4) {    pop &lt;- breeding.diploid(      pop, breeding.size &#x3D; 100, selection.size &#x3D; c(15, 25),      selection.m.gen &#x3D; g, selection.f.gen &#x3D; g,      selection.criteria &#x3D; if (g &#x3D;&#x3D; 1) “random” else “bve”,      share.genotyped &#x3D; share, phenotyping.child &#x3D; “obs”,      bve &#x3D; g &gt; 1, bve.gen &#x3D; seq_len(g), sigma.e &#x3D; residual_variance,      relationship.matrix &#x3D; “GBLUP”, verbose &#x3D; FALSE    );    genotyped &lt;- sum(get.genotyped(pop, gen &#x3D; g + 1));    K &lt;- kinship.emp(pop, gen &#x3D; g + 1);    result[[g]] &lt;- data.frame(      seed &#x3D; seed, share &#x3D; share, cycle &#x3D; g,      gain &#x3D; mean(get.bv(pop, gen &#x3D; g + 1)) - base_bv,      mean_pair_kinship &#x3D; mean(K[upper.tri(K)]),      genotyped &#x3D; genotyped, cost &#x3D; genotyped * unit_cost    );  };<br>out &lt;- do.call(rbind, result);  out$cumulative_cost &lt;- cumsum(out$cost);  out;};<br>mobps &lt;- do.call(rbind, lapply(c(81, 82, 83), function(seed) {  rbind(run_mobps(seed, 0.25), run_mobps(seed, 0.75));}));print(aggregate(cbind(gain, mean_pair_kinship, genotyped, cumulative_cost) ~                  share + cycle, mobps, mean));</p>
+<p>get.genotyped() 核对实际分型数，用它乘以假设单价得到这一轮的直接分型费。表里另有候选两两的平均经验亲缘，作为这一方案的群体监控量。它与 AlphaSimR 段落里的平均个体近交是不同的量。做真实的成本比较，还要加上测定、数据处理、维护和其他受影响的成本。</p>
+<p>用 MoBPS 1.13.1 对三个种子复跑，25% 和 75% 两组到第 4 轮的平均累计直接分型费分别是 10,300 和 29,700 个货币单位，对应的平均模拟增益约为 2.28 和 2.46 个性状单位。可以用这四个值检查脚本输出，再改变单价或重复次数观察结论。</p>
+<p><img src="/images/articles/wechat-20261126-002/002_01.png" alt="文章配图"></p>
+<p>03</p>
+<p>避坑与验收</p>
+<p>• 先看两种方案的起点和代数。 AlphaSimR 两条路的第 0 轮平均育种值与平均近交应一致。MoBPS 先核对各代候选数和实际分型数，再比较累计费用。</p>
+<p>• 给模拟留足重复。 三个种子用于演示汇总。正式论证应扩大重复，报告增益与近交分布，并检验遗传力、分型比例和成本假设对结果的影响。</p>
+<p>• 区分增益、近交和费用。 可以先设可接受的近交约束，再看达到相同目标的费用。两个软件的示例各自独立，原始数值基准未校准，跨软件结果适合比较流程。</p>
+<p>• 检查哪些信息能在选种时拿到。 模拟器知道个体真实育种值，现实中只能依据当时可用的测定、基因型、系谱或其预测值。把真实育种值留给模拟后的评价。</p>
+<p>04</p>
+<p>中英术语</p>
+<p>创始群体 Founder Population<br>两种路线共享的起始遗传材料</p>
+<p>基因组选择 Genomic Selection, GS<br>依据基因组预测结果选择亲本</p>
+<p>岭回归最佳线性无偏预测 Ridge Regression Best Linear Unbiased Prediction, RR-BLUP<br>AlphaSimR 示例采用的预测模型</p>
+<p>遗传增益 Genetic Gain<br>相对于约定基准的群体平均育种值变化</p>
+<p>系谱近交系数 Pedigree Inbreeding Coefficient<br>由系谱估计的个体两份等位基因同祖概率</p>
+<p>同祖同源 Identity by Descent, IBD<br>两份等位基因可追溯到同一祖先拷贝</p>
+<p>世代间隔 Generation Interval<br>亲本到出生后代的代际时间尺度</p>
+<p>敏感性分析 Sensitivity Analysis<br>改一组假设，看方案排序是否随之变化</p>
+<p>模拟值得带到决策桌上的，是结果随假设变化的范围。把分型费、遗传增益和亲缘趋势并排呈现，就能看出哪些方案值得做实地验证。</p>
+<p>#育种模拟 #AlphaSimR #MoBPS #遗传增益</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/5iwxgLBWigiNBL9_aSsg3Q">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/geo-ai-search-validation/"><span>← 较新</span><strong>GEO到底在做什么？从AI搜索原理到效果验证</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-003/"><span>较早 →</span><strong>LightGBM 能帮育种预测多少，做一次跨世代对照</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

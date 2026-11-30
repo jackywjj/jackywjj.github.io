@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用 GEMMA 跑 GWAS，从关系矩阵到关联结果 · 杰克的AI实验室</title>
+  <meta name="description" content="用 GEMMA 0.98.5 和官方小鼠示例完成两步关联分析，读懂样本日志、关系矩阵、效应等位基因和 P 值。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-006/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-11-20T23:30:00.000Z">2026.11.21</time>
+      
+    </div>
+    <h1>用 GEMMA 跑 GWAS，从关系矩阵到关联结果</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-006/006_cover.jpg" alt="封面"></p>
+<blockquote>
+</blockquote>
+<p>即将要离开育种这个行业了，以后还有没有机会回来，我也说不准。刚入行时，遇到有意思的术语就顺手查一查，有些知识连算哪个领域都没弄明白，就这么东学一点、西学一点。最近把这些零散的笔记整理成了几篇文章，也不确定自己理解得对不对。分享出来，请熟悉这些方向的朋友帮忙指正。</p>
+<p>开源育种工具 · 01</p>
+<p>GEMMA</p>
+<p>GEMMA 跑完后，看到两个不同的样本数。关系矩阵有 1940 行，CD8 的关联分析只用了 1410 个体。这两个数字都来自同一次公开样例，分别对应关系矩阵覆盖范围和性状分析样本。</p>
+<p>容易漏掉的是，关系矩阵没有个体 ID。两条命令之间只要重排过样本，第二步就有可能拿错矩阵。下面把输入顺序、矩阵维度和日志放到一起核对。</p>
+<p>01</p>
+<p>准备环境和输入</p>
+<p>实操固定到 GEMMA 0.98.5。原项目说明主开发已迁到 PanGEMMA。下面用原项目的 0.98.5 示例和参数。Linux x86-64 用户可以使用项目发布的静态可执行文件，解压并确认 gemma 在 PATH 中。ARM 机器应使用相符的构建或 Linux 环境。</p>
+<p>官方公开练习来自小鼠群体，本篇选第一列表型 CD8。文件采用 BIMBAM 格式，适合照着同一版本手册核对；后面也给出 PLINK 二进制文件的命令。先在一个空目录下载三个输入文件：</p>
+<p>Bash</p>
+<p>base&#x3D;<a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/genetics-statistics/GEMMA/v0.98.5/example">https://raw.githubusercontent.com/genetics-statistics/GEMMA/v0.98.5/example</a> for part in geno.txt.gz pheno.txt anno.txt; do   curl -fLO “$base&#x2F;mouse_hs1940.$part” || exit 1 done</p>
+<p>*.geno.txt.gz标记 ID、等位基因和每个个体的数值型基因型<br>每行的样本列顺序一致</p>
+<p>*.pheno.txt表型，每行一个个体，多个性状可分列<br>行顺序与基因型的样本列一致</p>
+<p>*.anno.txt标记位置与染色体注释<br>标记 ID 能对上基因型文件</p>
+<p>02</p>
+<p>两步跑出关联结果</p>
+<p>Bash</p>
+<p>gemma -g mouse_hs1940.geno.txt.gz -p mouse_hs1940.pheno.txt \   -n 1 -gk 1 -o mouse_k  gemma -g mouse_hs1940.geno.txt.gz -p mouse_hs1940.pheno.txt \   -n 1 -a mouse_hs1940.anno.txt -k output&#x2F;mouse_k.cXX.txt \   -lmm 4 -o mouse_cd8</p>
+<p>第一条用 -gk 1 生成中心化关系矩阵。第二条读取它，控制由亲缘造成的表型相关，再对每个位点做单性状线性混合模型关联分析。-lmm 4 在这个版本中请求 Wald、似然比和得分三种检验。先选定你要解读的一列，例如 p_wald，再根据同一口径排序。</p>
+<p>Bash</p>
+<p>awk ‘NR&#x3D;&#x3D;1 {width&#x3D;NF} NF!&#x3D;width {exit 1}      END {if (!NR || NR!&#x3D;width) exit 1; print NR “ x “ width}’ \   output&#x2F;mouse_k.cXX.txt head -n 4 output&#x2F;mouse_cd8.assoc.txt awk ‘&#x2F;number of|pve estimate&#x2F; {print}’ output&#x2F;mouse_cd8.log.txt</p>
+<p>关联表中常用 rs 找标记、用 chr 和 ps 定位、用 beta 和 se 看效应及不确定性。解读 beta 的正负时连同结果的 allele1、allele0 和该版本的编码规则一起看。日志里的实际分析样本数还会受表型、协变量和缺失过滤影响。按日志核对，避免把关系矩阵维度直接当成最终样本数。</p>
+<p>这份公开小鼠数据复跑时，关系矩阵是 1940 × 1940，日志列出的分析个体只有 1410 个。关联表有 p_wald、p_lrt 和 p_score 三列。矩阵维度与参与某个性状检验的个体数，是两个要分别验收的数字。</p>
+<p>如果手里已有 PLINK 的 .bed、.bim、.fam 三件套，把共同前缀传给 -bfile。同一官方示例也提供了这三个文件。把下面的前缀换成自己的文件名，就能沿用这套命令：</p>
+<p>Bash</p>
+<p>base&#x3D;<a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/genetics-statistics/GEMMA/v0.98.5/example">https://raw.githubusercontent.com/genetics-statistics/GEMMA/v0.98.5/example</a> for part in bed bim fam; do   curl -fLO “$base&#x2F;mouse_hs1940.$part” || exit 1 done gemma -bfile mouse_hs1940 -gk 1 -o study_k gemma -bfile mouse_hs1940 -k output&#x2F;study_k.cXX.txt -lmm 4 -o study_gwas</p>
+<p><img src="/images/articles/wechat-20261126-006/006_01.png" alt="文章配图"></p>
+<p>03</p>
+<p>避坑与验收</p>
+<p>• 把样本顺序固定下来。 PLINK 路径以 .fam 中个体顺序为准，BIMBAM 路径则逐一核对基因型列和表型行。重排或删减样本后，从同一份输入重新构建关系矩阵最直接。</p>
+<p>• 把缺失值按输入格式处理。 零可能是有效性状值。先确认表型格式与缺失编码，再对照分析日志核对保留样本。加入协变量时，同时核对列的含义、行顺序及手册对截距的要求。</p>
+<p>• 先验收文件，再解读峰值。 检查矩阵方阵、日志中计数、关联表的列名和有效 P 值。更换芯片或做跨群体比较时，额外对齐参考版本和等位基因方向。输出的小 P 值支持统计关联，位点效应仍需要独立验证。</p>
+<p>04</p>
+<p>中英术语</p>
+<p>线性混合模型 Linear Mixed Model, LMM<br>同时处理固定因素和亲缘造成的相关性</p>
+<p>中心化关系矩阵 Centered Relatedness Matrix<br>-gk 1 的输出</p>
+<p>缺失表型 Missing Phenotype<br>该性状没有可用于分析的观测</p>
+<p>PLINK 二进制文件集 PLINK Binary Fileset<br>.bed、.bim、.fam 三个同前缀文件</p>
+<p>效应等位基因 Effect Allele<br>解读效应方向所依赖的编码</p>
+<p>Wald 检验 Wald Test<br>p_wald 对应的检验</p>
+<p>似然比检验 Likelihood Ratio Test, LRT<br>比较含与不含标记效应的模型</p>
+<p>得分检验 Score Test<br>从零假设模型的局部变化构造检验</p>
+<p>把命令、样本清单和日志一起保存，后续同事就能沿着 标记输入 → 关系矩阵 → 关联结果 找到每一步用的数据。</p>
+<p>#GEMMA #GWAS #PLINK #线性混合模型</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Y9B1p8oDvL0jp74CYFNtbw">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-005/"><span>← 较新</span><strong>日增重和背膘厚，怎么放进同一个遗传评估模型</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-007/"><span>较早 →</span><strong>本地部署H3，让我重新看懂了育种里的矩阵</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

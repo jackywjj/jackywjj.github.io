@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构22｜AI 系统需要四层可观测性 · 杰克的AI实验室</title>
+  <meta name="description" content="AI系统要同时观察基础设施、应用链路、模型与数据、业务结果，才能解释一次任务为何失败。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-050/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构22｜AI 系统需要四层可观测性</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-050/050_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 22 &#x2F; 24</p>
+<p>AI系统要同时观察基础设施、应用链路、模型与数据、业务结果，才能解释一次任务为何失败。</p>
+<p>CPU、内存、错误率和延迟都正常，用户仍然可能得到错误答案；模型质量看起来稳定，业务转化却在下降。AI 系统的可观测性如果只停留在基础设施层，最多能证明服务活着，不能证明它有用。</p>
+<p>SECTION 01</p>
+<p>四层信号要连在一起</p>
+<p>第一层是基础设施：计算、显存、存储、网络和容量。第二层是应用链路：请求、检索、模型调用、工具执行、重试与超时。第三层是模型和数据：输入分布、召回、接地性、输出安全、漂移与版本。第四层是业务：一次解决率、人工接管率、有效转化、投诉和单位任务成本。</p>
+<p>Google Cloud 的 AI&#x2F;ML 可靠性指南同样提出端到端、分层的观测方式。重点不是建设四套互不相干的仪表盘，而是让同一次任务拥有统一追踪标识，能够从业务异常一路追到某次检索、某个提示版本或某个工具错误。</p>
+<p>SECTION 02</p>
+<p>SLO 要贴近用户结果</p>
+<p>传统接口 SLO 可能只写 99.9% 可用。知识助理还需要“有证据回答比例”“高风险问题正确拒答率”“p95 端到端时延”等目标。Agent 则要增加任务完成率、平均步骤数、工具成功率和人工介入率。</p>
+<p>指标不能无限增加。每个 SLO 都要有负责人、告警阈值和处置动作。没有人处理的指标，只会让仪表盘越来越漂亮。对无法即时获得真实标签的任务，可以先用人工抽检和业务替代信号，再逐步建立自动评估。</p>
+<p>SECTION 03</p>
+<p>日志要可用，也要克制</p>
+<p>为复现问题，需要记录模型、提示、索引、工具和策略版本，但不代表保存全部原始对话。日志应脱敏、限制访问、设置保留期限，敏感内容尽量存摘要或引用标识。</p>
+<p>以技术人的视角看，可观测性的最终问题很简单：当用户说“这次回答不对”，我们能否在合理时间内解释它经过了什么，并采取行动。</p>
+<p>为了避免指标孤岛，事故复盘也应沿四层展开：基础资源是否异常，应用链路在哪一步变慢，模型或数据发生了什么变化，最终影响了哪些用户与业务结果。复盘结论再转成新的告警、评估样本或容量规则。这样可观测性不是被动看图，而是不断缩短发现、解释和修复问题的时间。</p>
+<p>指标版本同样要记录，特别是自动评估器升级后，分数变化可能来自评判方法，而不是模型本身。关键业务结论仍应定期使用人工样本校准，避免观测工具自己产生系统性误导。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　同时观察基础设施、应用、模型数据和业务四层。</p>
+<p><strong>02</strong>　用统一追踪标识串起一次完整任务。</p>
+<p><strong>03</strong>　SLO 要覆盖质量、延迟、工具执行和业务结果。</p>
+<p><strong>04</strong>　每个告警绑定负责人和处置动作。</p>
+<p><strong>05</strong>　日志满足复现即可，避免无边界保存敏感内容。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/pN0tlcm0Af5hbhS2qo3_Ow">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

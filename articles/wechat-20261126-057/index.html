@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构21｜AI 系统如何优雅降级？ · 杰克的AI实验室</title>
+  <meta name="description" content="模型、检索和工具故障时，系统应按风险切换小模型、缓存、规则、只读模式或人工处理。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-057/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构21｜AI 系统如何优雅降级？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-057/057_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 21 &#x2F; 24</p>
+<p>模型、检索和工具故障时，系统应按风险切换小模型、缓存、规则、只读模式或人工处理。</p>
+<p>生产 AI 不是只有“正常”和“宕机”两种状态。模型可能变慢，检索可能找不到资料，工具可能限流，回答质量也可能突然低于门槛。好的系统不会把所有故障都变成一条“请稍后再试”。</p>
+<p>SECTION 01</p>
+<p>先拆开依赖，再定义故障模式</p>
+<p>Google Cloud 的 AI&#x2F;ML 可靠性指南强调模块化和优雅降级。模型、RAG、工具、记忆和业务接口应有清楚边界，才能单独判断哪里失败。端到端只看到超时，却不知道是检索慢还是工具卡住，就无法选择正确的降级方式。</p>
+<p>模型不可用，可以切到较小模型或固定模板；RAG 失败，可以只回答公开常识并明确不能访问企业资料，或者完全拒答；写工具失败，可以降为只读查询并保存待处理任务；记忆不可用，则回到当前会话，不应假装记得用户偏好。</p>
+<p>SECTION 02</p>
+<p>降级不是偷偷降低质量</p>
+<p>用户需要知道系统能力发生了变化。不能在没有证据时继续生成看似完整的企业答案，也不能工具执行失败却告诉用户“已经完成”。优雅降级的核心，是保留可信能力并明确暴露缺失能力。</p>
+<p>不同任务的降级顺序也不同。内容推荐可以退回热门列表，资金操作则宁可停止并转人工。团队应按照失败代价预先配置策略，而不是事故发生时临时讨论。</p>
+<p>SECTION 03</p>
+<p>把回退路径纳入日常测试</p>
+<p>备用模型如果半年没调用，很可能接口、权限或提示已经失效。缓存内容也可能过期。可靠性演练要主动关闭一个依赖，验证超时、熔断、状态保存、用户提示和恢复流程。</p>
+<p>还要设置调用预算和截止时间。某个工具反复失败时，Agent 不应无限重试；达到上限后应终止、说明当前进度，并把任务交给可控路径。个人观点，能清楚失败，比勉强给出错误成功更可靠。</p>
+<p>降级策略还要避免级联故障。主模型变慢时，所有流量同时切到容量更小的备用服务，可能把备用也压垮。切换应结合限流、排队、优先级和熔断，先保障高价值与高风险请求。恢复时也不要瞬间把全部流量切回主路径，而要逐步放量并确认错误率和延迟已经稳定。</p>
+<p>被中断的任务要有去重与续跑规则，防止恢复后重复发送消息、创建工单或执行交易。用户已经转人工的请求，也不能再被自动流程悄悄接管。恢复不仅是服务变绿，还要保证业务状态仍然一致。</p>
+<p>这类一致性检查要写入恢复清单并定期演练，结果也要进入事故复盘。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　按模型、检索、工具和状态拆分故障。</p>
+<p><strong>02</strong>　为每个依赖预设替代、只读、拒答或人工路径。</p>
+<p><strong>03</strong>　降级时明确告知用户能力变化。</p>
+<p><strong>04</strong>　按失败代价安排降级顺序。</p>
+<p><strong>05</strong>　定期演练备用路径、超时、熔断和恢复。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/90Ssl2_VENWx2UMiH6DfoQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

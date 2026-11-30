@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>国庆在家，我开始试用 ChatGPT 的 dot · 杰克的AI实验室</title>
+  <meta name="description" content="从 dot 的持续任务与应用连接，聊聊我最想尝试的工作流：先在隔离环境测试新 Skill，验证后再带回生产工作区。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-072/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-03T00:00:00.000Z">2026.10.03</time>
+      
+    </div>
+    <h1>国庆在家，我开始试用 ChatGPT 的 dot</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-072/072_cover.jpg" alt="封面"></p>
+<p>国庆在家，我又帮大家试用了新玩意儿， ChatGPT 里的 <strong>dot</strong>。它给我的第一印象，不是又多了一个聊天框，而是能不能把一件事接着往下做，而不是每开一个新对话就从头开始。</p>
+<p>按 OpenAI 的官方介绍，dot 由 GPT-6 Astra 驱动，有自己的云端电脑和浏览器；任务可以在两次对话之间继续推进，云端工作也能在我的电脑关机时继续。功能正逐步开放，具体是否可用取决于账号、地区和工作区条件。</p>
+<h3 id="它能接住哪些工作？"><a href="#它能接住哪些工作？" class="headerlink" title="它能接住哪些工作？"></a>它能接住哪些工作？</h3><p>**持续跟进一件事。**把目标、资料、优先级和哪些决定要我参与说清楚，dot 可以跟进进度、判断下一步，并在需要我拍板时回来问。比如筹备活动，持续整理已确认事项、截止日期和未解决问题，先起草邮件供我审核。</p>
+<p>**结合已授权的应用。**我的引导页出现邮件、日历、联系人和云端文档等连接选项。按官方连接说明，dot 能做什么取决于连接器和账号权限：例如整理重要邮件、准备会议简报，或基于云盘文件起草内容。截图是连接引导，不代表我已经接通这些应用。</p>
+<p>**在云端或连接的电脑上做任务。**官方列出的场景包括搜索、数据分析、准备文档和软件开发。dot 也可以创建 Work 或 Codex 任务；如果要用我本机的文件和软件，需要单独授权，而且本机要联网、桌面应用保持运行。</p>
+<p>开启dot非常简单，如下图，两步即可完成。</p>
+<p><img src="/images/articles/wechat-20261126-072/072_01.jpg" alt="文章配图"></p>
+<p>我的 dot 创建与应用连接引导页面</p>
+<h3 id="我最喜欢的设计：任务能接着做，成果能带回工作区"><a href="#我最喜欢的设计：任务能接着做，成果能带回工作区" class="headerlink" title="我最喜欢的设计：任务能接着做，成果能带回工作区"></a>我最喜欢的设计：任务能接着做，成果能带回工作区</h3><p>我经常会尝试新 Skill、搭一条工作流。最理想的做法，是先把它放在独立的测试环境里，用几组真实但脱敏的任务试跑：看输入要求是否清楚、结果能否复现、遇到异常会不会停下来。验证成功后，再把 Skill 和工作流规则带回日常生产环境。</p>
+<p>这里有个容易说混的地方：dot 的确能把相关记忆和它自己的工作笔记带到后续对话，但<strong>每个新任务有独立对话上下文</strong>，不会自动读取我所有历史 session；我也没在官方资料里找到“一键合并多个 session 或 workspace”的说明。</p>
+<p>如果这项实验涉及代码或本地 Skill 工程，可以配合 Codex 的 Worktree：它能隔离一份 Git 工作区，也支持把同一个 chat 连同 Git 状态在 Local 和 Worktree 之间交接。交接后仍要检查差异、跑测试，再用 Git 把确认过的变更合入主工作区；这不是自动把多个 session 熔成一个。Worktree 与交接说明。若用 Codex Cloud，每个任务也有独立工作区，任务改动不会自动更新可复用环境，需要审查后更新并重新发布。</p>
+<p>这正是我感兴趣的部分：让 dot 帮忙持续跟住实验，让隔离环境承接试错，最后由我审核并决定哪些能力进入生产。它能不能让这条链路更顺，我准备接下来实际试一遍。</p>
+<p>dot 是一个可以持续帮你工作的 AI 助手，适合处理需要长期跟进、定期执行或跨应用协作的任务。比如：自动整理邮件和日程、持续跟进项目、定期搜集资料、汇总工作进展、执行重复性任务。简单说：ChatGPT 更适合即时问答，dot 更适合长期、持续、自动化地帮你做事。</p>
+<p>又是尝鲜款，因为个人原因，之前的工作环境全部都在 Codex ，因此目前2个长期需要跟进的项目已经持续使用中了，目前不亦乐乎中。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/MLmVrr759d7_thsUBAaVbQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-071/"><span>← 较新</span><strong>AI架构16｜生产级 Agent 的八类组件</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-073/"><span>较早 →</span><strong>愿祖国山河锦绣，万家灯火长明。</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

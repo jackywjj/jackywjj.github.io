@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用了一天 GPT-6 Astra，我突然觉得 AGI 真近了 · 杰克的AI实验室</title>
+  <meta name="description" content="用 GPT-6 Astra 做了一次数字化猪场演示后，我感受到的不只是能力变强，而是模型开始自己组织工具、媒体和验证步骤。它未必已经是 AGI，但离我心中的那道">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-117/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-09-07T00:30:00.000Z">2026.09.07</time>
+      
+    </div>
+    <h1>用了一天 GPT-6 Astra，我突然觉得 AGI 真近了</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-117/117_cover.jpg" alt="封面"></p>
+<p>GPT-6 Astra 发布以后，我连续用了一天。刚开始我以为，它大概就是更强、更快一点的新模型。但真正把任务交给它以后，我的感觉变了：<strong>这次变化不只是答案更聪明，而是它开始像一个会自己组织工作的执行者。</strong></p>
+<h2 id="我没有给它画工作流，它自己去找工具了"><a href="#我没有给它画工作流，它自己去找工具了" class="headerlink" title="我没有给它画工作流，它自己去找工具了"></a>我没有给它画工作流，它自己去找工具了</h2><p>以前做一个介绍短片或广告片，我通常会先拆工作流：哪里要查网页，哪里要做图片、动态效果和声音，最后又怎么合成。模型当然能帮忙，但很多时候，我得提前告诉它每一步用什么工具。</p>
+<p>这次我拿一个数字化猪场的建筑环境做演示，只说了目标，没有逐个点名工具。Astra 会自己判断什么时候查资料、生成视觉素材、调用代码，再把零散结果组织成一个可以看的成品。</p>
+<p>我最直观的感受有两个：速度明显快了，结果也更接近“完成”，不是给我一堆零件，让我回去自己拼。当然，这只是一天的体验，后面还要放进真实业务继续测。</p>
+<p><img src="/images/articles/wechat-20261126-117/117_01.jpg" alt="文章配图"></p>
+<h2 id="GPT-6-真正升级的，是“怎么把事做完”"><a href="#GPT-6-真正升级的，是“怎么把事做完”" class="headerlink" title="GPT-6 真正升级的，是“怎么把事做完”"></a>GPT-6 真正升级的，是“怎么把事做完”</h2><p>OpenAI 对 Astra 的定位，本来就不是普通聊天模型。它可以做计算机操作、网页浏览、软件工程和专业文档，也支持搜索、代码、图片、Shell、MCP 等工具。105 万 tokens 的上下文也不是只为“装得更多”，而是让它在长任务里不容易丢掉方向。</p>
+<p>这次还增加了异步工具调用和中途追加指令。一个工具还在跑，它不用原地等着；我工作到一半补一句新要求，它也能接住。以前我们强调把工作流写死，现在模型开始根据目标动态决定下一步。</p>
+<p>官方演示也很直观：Astra 可以在 Codex 里做程序化太空游戏，也能通过 Blender 的 Python API 建房子、补家具、调材质、看预览，再修正问题。<strong>它不再只告诉你应该怎么做，而是在软件里把事情往前推。</strong></p>
+<h2 id="它开始像一个第一次拿到游戏的小孩"><a href="#它开始像一个第一次拿到游戏的小孩" class="headerlink" title="它开始像一个第一次拿到游戏的小孩"></a>它开始像一个第一次拿到游戏的小孩</h2><p>我心里判断 AGI，有一个很朴素的标准。就像我们小时候第一次拿到游戏，没有说明书，按几个按钮，失败几次，慢慢就知道规则、目标和下一步应该怎么走。</p>
+<p>ARC-AGI-3 测的就是类似能力：模型进入没有说明的陌生环境，自己探索、建立规则、寻找目标，再规划动作。Astra 在为它定制的适配环境中拿到 99.9%，并在 96% 的关卡上比人类中位水平用了更少动作。它还会临时发明符号、记录状态，甚至为某个游戏写小工具。</p>
+<p>这里要讲清楚：这不是模型一边用、一边重新训练参数，而是在当前任务里根据反馈快速学习。ARC Prize 也明确提醒，跑通一个封闭基准，不等于证明已经实现 AGI。</p>
+<h2 id="所以，AGI-到底还有多远？"><a href="#所以，AGI-到底还有多远？" class="headerlink" title="所以，AGI 到底还有多远？"></a>所以，AGI 到底还有多远？</h2><p>OpenAI 总裁 Greg Brockman 认为，Astra 可能就是 AGI 的到来，最后甚至讲了一句：“欢迎来到 AGI 时代。”我还是想保守一点。对我来说，它只是把几个关键部件拼得更完整了：理解目标、探索环境、调用工具、记住状态、发现错误，再继续执行。</p>
+<p>至于网上流传“11 月中旬还会发布下一版 AGI”，目前没有 OpenAI 的正式时间表。能查到的是一个代号叫 “Doug” 的年末大模型传闻，但没有正式产品名、API 和发布日期。所以这件事，我先当作传闻看，不把它写成新闻。</p>
+<p>接下来我还会继续测，把它放进功能开发、QA、数字化运营和真实业务流程，看它能不能稳定完成长任务，出错以后能不能回来，权限和成本能不能控制。<strong>真正的 AGI，不应该只在演示里聪明，还得在现实里可靠。</strong></p>
+<p>以下是做的一个Demo</p>
+<p>我会继续分享数字化建设、数字化运营、数字化产品和数字化管理中的一线思考，欢迎关注「玩AI的杰克」。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/-hUERhadrJ-Pt8BM4B1EIw">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/mac-mini-ai-agent-setup-plan/"><span>← 较新</span><strong>给 AI Agent 一台 Mac mini，AI 能干哪些活？（上篇）</strong></a>
+    
+    
+      <a class="panel" href="/articles/rules-prediction-generation-agent/"><span>较早 →</span><strong>预测、生成还是 Agent？先看任务怎么做</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -29,6 +29,83 @@
     <author>
       <name>Jacky Wu</name>
     </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-002/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-002/"/>
+    <published>2026-11-24T23:30:00.000Z</published>
+    <summary>用 AlphaSimR 和 MoBPS 分别搭建最小育种模拟，比较选择方法、近交趋势与分型预算。</summary>
+    <title>换一种选育方案，长期的遗传增益、近交和成本怎么算？</title>
+    <updated>2026-11-30T06:40:25.528Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-003/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-003/"/>
+    <published>2026-11-23T23:30:00.000Z</published>
+    <summary>用同一份模拟种猪数据和同一批第三代验证个体，对照 LightGBM、贝叶斯岭回归与均值基线。</summary>
+    <title>LightGBM 能帮育种预测多少，做一次跨世代对照</title>
+    <updated>2026-11-30T06:40:25.529Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-004/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-004/"/>
+    <published>2026-11-22T23:30:00.000Z</published>
+    <summary>用 BGLR 比较不同标记效应先验，再用 hibayes 演示把表型、基因型和系谱合到一次预测里。</summary>
+    <title>贝叶斯基因组预测，先验怎么选，没做分型的个体怎么办？</title>
+    <updated>2026-11-30T06:40:25.529Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-005/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-005/"/>
+    <published>2026-11-22T00:00:00.000Z</published>
+    <summary>用模拟种猪的双性状记录和加性关系矩阵拟合 sommer，区分表型相关、遗传相关和育种值。</summary>
+    <title>日增重和背膘厚，怎么放进同一个遗传评估模型</title>
+    <updated>2026-11-30T06:40:25.530Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-006/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-006/"/>
+    <published>2026-11-20T23:30:00.000Z</published>
+    <summary>用 GEMMA 0.98.5 和官方小鼠示例完成两步关联分析，读懂样本日志、关系矩阵、效应等位基因和 P 值。</summary>
+    <title>用 GEMMA 跑 GWAS，从关系矩阵到关联结果</title>
+    <updated>2026-11-30T06:40:25.530Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-007/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-007/"/>
+    <published>2026-11-19T23:30:00.000Z</published>
+    <summary>从 MiniMax H3 的低秩压缩说起，用一头猪的日增重和一颗红苹果，讲清育种值预测与生成式 AI 用到了哪些相通的数学，以及怎么判断模型做得好不好。</summary>
+    <title>本地部署H3，让我重新看懂了育种里的矩阵</title>
+    <updated>2026-11-30T06:40:25.531Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-008/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-008/"/>
+    <published>2026-11-19T00:00:00.000Z</published>
+    <summary>给模拟玉米数据埋入一个已知信号，用 rMVP 和 GAPIT 跑关联分析，检查标记、样本和模型设置怎样影响结果。</summary>
+    <title>GWAS 曼哈顿图怎么跑？怎么看？</title>
+    <updated>2026-11-30T06:40:25.531Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
     <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI 工作流" scheme="https://jackywjj.github.io/tags/AI-%E5%B7%A5%E4%BD%9C%E6%B5%81/"/>
     <category term="WorkBuddy" scheme="https://jackywjj.github.io/tags/WorkBuddy/"/>
@@ -38,6 +115,28 @@
     <summary>用虚拟书店和公众号两个项目，讲清工作台、换机迁移、选题防重、云端记忆、工作流和 Skill 的六个具体做法。</summary>
     <title>最近使用 workbuddy 几个最佳实践</title>
     <updated>2026-11-26T16:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-010/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-010/"/>
+    <published>2026-11-17T00:00:00.000Z</published>
+    <summary>WorkBuddy装好以后，怎样把工作组织成自己的工作台？从资料、语境、规则、能力、交付五层，看清它们之间的连接与反馈。</summary>
+    <title>WorkBuddy装好了，你的工作台该长什么样？</title>
+    <updated>2026-11-30T06:40:25.532Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-011/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-011/"/>
+    <published>2026-11-16T00:00:00.000Z</published>
+    <summary>从写公众号、试新Skill和整理项目资料三个场景出发，把任务选材、来源核对、方法复用与成果维护串成可操作的工作流。</summary>
+    <title>资料收藏了很多，怎样在下一次工作里用上（续）</title>
+    <updated>2026-11-30T06:40:25.533Z</updated>
   </entry>
   <entry>
     <author>
@@ -85,6 +184,50 @@
     <author>
       <name>Jacky Wu</name>
     </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-015/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-015/"/>
+    <published>2026-11-12T00:00:00.000Z</published>
+    <summary>按需求、架构、原型、接口、SQL和排障梳理12个Skill，看看集团IT如何为WorkBuddy安排具体任务，以及哪些流程需要适配。</summary>
+    <title>集团IT用WorkBuddy，这12个Skill怎么分工？</title>
+    <updated>2026-11-30T06:40:25.533Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-016/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-016/"/>
+    <published>2026-11-11T00:00:00.000Z</published>
+    <summary>承接 Reflection，继续聊协作与治理：按业务领域拆分专业能力，明确上下文、工具、目标和责任，再用权限、审批与审计，让 AI 在可控范围内参与业务。</summary>
+    <title>从反思到协作与治理，重新看一遍业务</title>
+    <updated>2026-11-30T06:40:25.534Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-017/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-017/"/>
+    <published>2026-11-10T00:30:00.000Z</published>
+    <summary>从互联网团队到猪场，再到Agent，反思应贯穿任务执行与交付，让每次纠错影响下一次工作。</summary>
+    <title>Reflection：反思，藏在业务的每一个角落</title>
+    <updated>2026-11-30T06:40:25.534Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-018/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-018/"/>
+    <published>2026-11-08T23:30:00.000Z</published>
+    <summary>从洞察力、记忆、推理和行动四个方面，重新梳理猪场的管理能力。</summary>
+    <title>为什么说，有没有 AI 都要重建你的猪场？</title>
+    <updated>2026-11-30T06:40:25.535Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
     <id>https://jackywjj.github.io/articles/ai-business-needs-to-delivery/</id>
     <link href="https://jackywjj.github.io/articles/ai-business-needs-to-delivery/"/>
     <published>2026-11-08T01:00:00.000Z</published>
@@ -99,194 +242,11 @@
     <author>
       <name>Jacky Wu</name>
     </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI Agent" scheme="https://jackywjj.github.io/tags/AI-Agent/"/>
-    <category term="软件架构" scheme="https://jackywjj.github.io/tags/%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84/"/>
-    <id>https://jackywjj.github.io/articles/ai-agent-and-microservices/</id>
-    <link href="https://jackywjj.github.io/articles/ai-agent-and-microservices/"/>
-    <published>2026-11-03T00:00:00.000Z</published>
-    <summary>从系统架构师的视角看，AI Agent 很像一个可以组合、拆分和演进的微服务，但它多了上下文、判断和不确定性。</summary>
-    <title>AI Agent 很像微服务，但关键区别在这里</title>
-    <updated>2026-11-26T16:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="WorkBuddy" scheme="https://jackywjj.github.io/tags/WorkBuddy/"/>
-    <category term="Skill" scheme="https://jackywjj.github.io/tags/Skill/"/>
-    <id>https://jackywjj.github.io/articles/first-reusable-skill/</id>
-    <link href="https://jackywjj.github.io/articles/first-reusable-skill/"/>
-    <published>2026-10-27T00:00:00.000Z</published>
-    <summary>有一条提示词，第一次成功了，第二次换个文件就漏字段。想把它做成Skill之前，先要知道哪些步骤必须保留、参数在哪里，以及失败时该停在哪一步。</summary>
-    <title>怎样把跑通的流程做成自己的第一个 Skill</title>
-    <updated>2026-10-27T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="WorkBuddy" scheme="https://jackywjj.github.io/tags/WorkBuddy/"/>
-    <category term="会议纪要" scheme="https://jackywjj.github.io/tags/%E4%BC%9A%E8%AE%AE%E7%BA%AA%E8%A6%81/"/>
-    <id>https://jackywjj.github.io/articles/meeting-notes-to-action-items/</id>
-    <link href="https://jackywjj.github.io/articles/meeting-notes-to-action-items/"/>
-    <published>2026-10-23T00:00:00.000Z</published>
-    <summary>纪要写得很顺，大家看完也没有意见。可过了几天，会上说“尽快处理”的事仍然没人推进，谁来做、何时完成、怎样算结束，都没有落下来。</summary>
-    <title>会议纪要写完以后，工作才刚开始</title>
-    <updated>2026-10-23T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="WorkBuddy" scheme="https://jackywjj.github.io/tags/WorkBuddy/"/>
-    <category term="数据核对" scheme="https://jackywjj.github.io/tags/%E6%95%B0%E6%8D%AE%E6%A0%B8%E5%AF%B9/"/>
-    <id>https://jackywjj.github.io/articles/ai-number-reconciliation/</id>
-    <link href="https://jackywjj.github.io/articles/ai-number-reconciliation/"/>
-    <published>2026-10-21T00:00:00.000Z</published>
-    <summary>两张清单的总金额都等于600，就能说明对得上吗？不能。有可能一边多了一笔，另一边少了一笔，差额恰好互相抵消。</summary>
-    <title>AI 算出的数字，怎样确认它没有算错</title>
-    <updated>2026-10-21T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="WorkBuddy" scheme="https://jackywjj.github.io/tags/WorkBuddy/"/>
-    <category term="Excel" scheme="https://jackywjj.github.io/tags/Excel/"/>
-    <id>https://jackywjj.github.io/articles/excel-merge-data-rules/</id>
-    <link href="https://jackywjj.github.io/articles/excel-merge-data-rules/"/>
-    <published>2026-10-20T00:00:00.000Z</published>
-    <summary>三张表合成一张，文件能打开，行数也看起来正常。可金额一汇总，就有人问：“这一列到底含不含税？”这时才发现，合并动作完成了，业务口径还没确认。</summary>
-    <title>合并多张 Excel 表以前，先核对哪些口径？</title>
-    <updated>2026-10-20T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="企业数字化" scheme="https://jackywjj.github.io/categories/%E4%BC%81%E4%B8%9A%E6%95%B0%E5%AD%97%E5%8C%96/"/>
-    <category term="企业数字化" scheme="https://jackywjj.github.io/tags/%E4%BC%81%E4%B8%9A%E6%95%B0%E5%AD%97%E5%8C%96/"/>
-    <category term="B端产品" scheme="https://jackywjj.github.io/tags/B%E7%AB%AF%E4%BA%A7%E5%93%81/"/>
-    <id>https://jackywjj.github.io/articles/b2b-systems-and-business-processes/</id>
-    <link href="https://jackywjj.github.io/articles/b2b-systems-and-business-processes/"/>
-    <published>2026-10-11T23:30:00.000Z</published>
-    <summary>做ERP、经销商系统或集团信息化平台时，真正的判断标准不是谁职位高、谁使用频繁，而是业务现在怎样运转、未来准备怎样运转。</summary>
-    <title>B端系统到底该听谁的：老板、员工，还是业务？</title>
-    <updated>2026-10-11T23:30:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI架构" scheme="https://jackywjj.github.io/tags/AI%E6%9E%B6%E6%9E%84/"/>
-    <category term="RAG" scheme="https://jackywjj.github.io/tags/RAG/"/>
-    <id>https://jackywjj.github.io/articles/rag-indexing-and-serving/</id>
-    <link href="https://jackywjj.github.io/articles/rag-indexing-and-serving/"/>
-    <published>2026-09-26T00:00:00.000Z</published>
-    <summary>RAG包含离线索引与在线问答两条链路，检索质量和生成质量必须分开测量。</summary>
-    <title>RAG 的两条链路：离线索引和在线问答</title>
-    <updated>2026-09-26T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI架构" scheme="https://jackywjj.github.io/tags/AI%E6%9E%B6%E6%9E%84/"/>
-    <category term="验收" scheme="https://jackywjj.github.io/tags/%E9%AA%8C%E6%94%B6/"/>
-    <id>https://jackywjj.github.io/articles/model-score-and-release-criteria/</id>
-    <link href="https://jackywjj.github.io/articles/model-score-and-release-criteria/"/>
-    <published>2026-09-12T00:00:00.000Z</published>
-    <summary>把业务KPI翻译成质量、延迟、吞吐、成本和人工介入边界，才能判断一个高分模型是否真的能上线。</summary>
-    <title>模型分数很高，怎么判断业务能否上线？</title>
-    <updated>2026-09-12T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="读书笔记" scheme="https://jackywjj.github.io/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/"/>
-    <category term="工程团队" scheme="https://jackywjj.github.io/tags/%E5%B7%A5%E7%A8%8B%E5%9B%A2%E9%98%9F/"/>
-    <id>https://jackywjj.github.io/articles/masters-of-doom-ai-teamwork/</id>
-    <link href="https://jackywjj.github.io/articles/masters-of-doom-ai-teamwork/"/>
-    <published>2026-09-09T00:30:00.000Z</published>
-    <summary>重读《DOOM启世录》，我想起的不只是DOS时代和第一次进入3D世界的震撼，更是两个约翰如何因互补走到一起</summary>
-    <title>重读《DOOM启世录》，我突然理解了AI时代</title>
-    <updated>2026-09-09T00:30:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="Mac mini" scheme="https://jackywjj.github.io/tags/Mac-mini/"/>
-    <id>https://jackywjj.github.io/articles/mac-mini-ai-agent-setup-plan/</id>
-    <link href="https://jackywjj.github.io/articles/mac-mini-ai-agent-setup-plan/"/>
-    <published>2026-09-08T00:30:00.000Z</published>
-    <summary>硬件扩展、远程操作、基础环境与 Agent 分工，先给 AI 准备一个固定工作环境。</summary>
-    <title>给 AI Agent 一台 Mac mini，AI 能干哪些活？（上篇）</title>
-    <updated>2026-09-08T00:30:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI架构" scheme="https://jackywjj.github.io/tags/AI%E6%9E%B6%E6%9E%84/"/>
-    <category term="Agent" scheme="https://jackywjj.github.io/tags/Agent/"/>
-    <id>https://jackywjj.github.io/articles/rules-prediction-generation-agent/</id>
-    <link href="https://jackywjj.github.io/articles/rules-prediction-generation-agent/"/>
-    <published>2026-09-06T00:30:00.000Z</published>
-    <summary>AI路线不是从传统模型一路升级到Agent，而要看任务确定性、知识边界、工具执行和自主决策是否真的必要。</summary>
-    <title>预测、生成还是 Agent？先看任务怎么做</title>
-    <updated>2026-09-06T00:30:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="软件架构" scheme="https://jackywjj.github.io/tags/%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84/"/>
-    <category term="AI架构" scheme="https://jackywjj.github.io/tags/AI%E6%9E%B6%E6%9E%84/"/>
-    <id>https://jackywjj.github.io/articles/ai-architecture-define-the-problem/</id>
-    <link href="https://jackywjj.github.io/articles/ai-architecture-define-the-problem/"/>
-    <published>2026-09-05T00:30:00.000Z</published>
-    <summary>AI项目真正的起点不是模型排行榜，而是把问题、输入、输出、约束、失败代价和业务指标写成一份可检查的系统契约。</summary>
-    <title>AI架构01｜别急着选模型，先把问题说清楚</title>
-    <updated>2026-09-05T00:30:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="技术运营" scheme="https://jackywjj.github.io/tags/%E6%8A%80%E6%9C%AF%E8%BF%90%E8%90%A5/"/>
-    <category term="AI治理" scheme="https://jackywjj.github.io/tags/AI%E6%B2%BB%E7%90%86/"/>
-    <id>https://jackywjj.github.io/articles/ai-marketing-accountability/</id>
-    <link href="https://jackywjj.github.io/articles/ai-marketing-accountability/"/>
-    <published>2026-08-30T00:30:00.000Z</published>
-    <summary>AI营销需要一位明确的业务负责人，同时把市场、技术与法务的输入、门禁和异常处理写成接口。</summary>
-    <title>市场、技术、法务，谁该为AI结果负责</title>
-    <updated>2026-08-30T00:30:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="企业数字化" scheme="https://jackywjj.github.io/categories/%E4%BC%81%E4%B8%9A%E6%95%B0%E5%AD%97%E5%8C%96/"/>
-    <category term="企业 AI" scheme="https://jackywjj.github.io/tags/%E4%BC%81%E4%B8%9A-AI/"/>
-    <category term="项目验收" scheme="https://jackywjj.github.io/tags/%E9%A1%B9%E7%9B%AE%E9%AA%8C%E6%94%B6/"/>
-    <id>https://jackywjj.github.io/articles/ai-business-impact-levels/</id>
-    <link href="https://jackywjj.github.io/articles/ai-business-impact-levels/"/>
-    <published>2026-08-29T00:30:00.000Z</published>
-    <summary>AI节省工时、改变流程、重做产品和改变商业模式是不同层级，不能用同一组指标证明。</summary>
-    <title>企业用AI，先分清提效和重做生意</title>
-    <updated>2026-11-26T16:00:00.000Z</updated>
+    <id>https://jackywjj.github.io/articles/wechat-20261126-020/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-20261126-020/"/>
+    <published>2026-11-08T00:00:00.000Z</published>
+    <summary>Agent 能跑很久，但“完成”从来不是一个自动词。把目标、边界和验收交给人，执行交给 AI。 #AIAgent #AI编程 #验收标准 #技术负责人 #玩AI</summary>
+    <title>Agent 跑一夜，谁来验收？</title>
+    <updated>2026-11-30T06:40:25.703Z</updated>
   </entry>
 </feed>

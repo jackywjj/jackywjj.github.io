@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构19｜什么时候需要多 Agent？ · 杰克的AI实验室</title>
+  <meta name="description" content="多Agent应在职责、权限、模型或伸缩需求确实不同的时候拆分，并用清晰协议控制协作成本。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-063/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-10T23:30:00.000Z">2026.10.11</time>
+      
+    </div>
+    <h1>AI架构19｜什么时候需要多 Agent？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-063/063_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 19 &#x2F; 24</p>
+<p>多Agent应在职责、权限、模型或伸缩需求确实不同的时候拆分，并用清晰协议控制协作成本。</p>
+<p>多 Agent 架构看起来像一支会自动协作的专家团队，但拆得越多，通信、状态、权限和故障处理就越复杂。如果一个 Agent 加几种工具能够稳定完成任务，拆分往往只会增加转述和等待。</p>
+<p>SECTION 01</p>
+<p>什么时候值得拆</p>
+<p>Google Cloud 的 Agent 设计模式指南把单 Agent 作为更简单的起点。只有职责边界明显、工具权限不同、需要不同模型、独立伸缩，或者任务能够真正并行时，多 Agent 才有架构价值。</p>
+<p>譬如研究报告流程可以拆成检索、分析和审校，但前提是三者有清楚的输入输出。如果所谓“专家”只是用不同系统提示重复阅读同一段材料，再让总控总结一遍，成本增加了，信息却未必增加。</p>
+<p>SECTION 02</p>
+<p>协作协议比角色名称重要</p>
+<p>每个 Agent 要明确接受什么任务、返回什么结构、允许使用哪些工具、超时后怎么办。传递内容应包括事实、证据、置信度和未完成项，而不是一大段自然语言。否则上游的小误解会被下游继续放大。</p>
+<p>总控 Agent 也不能无限委派。要设置最大深度、最大并发、总调用预算和终止条件。并行任务要处理重复工作与结果冲突；顺序任务要保留中间状态；任何高风险动作都要回到统一审批点。</p>
+<p>SECTION 03</p>
+<p>先模块化，再决定是否进程化</p>
+<p>多角色不一定等于多个独立服务。早期可以在同一运行时内以模块方式分工，等到权限、负载或团队责任真正不同，再拆成独立 Agent。这样既保留清晰边界，也避免过早承担分布式系统成本。</p>
+<p>Delivery Hero 的 Google Cloud 客户材料提到 Herogen 多 Agent 方案和 MLOps 流程。这是供应商案例，效果应按单方口径理解；它更值得参考的是把协作放进可运行、可监控的工程体系，而不是只展示角色对话。</p>
+<p>评估多 Agent 时，不能只看最终答案。还要统计交接次数、重复调用、冲突率、等待时间，以及某个子 Agent 失败后全局是否能够继续。若新增角色让答案提升很少，却显著增加这些指标，拆分就没有通过工程验证。团队还应保留一条单 Agent 或固定流程的基线，避免协作架构出现问题时无路可退。</p>
+<p>子 Agent 的版本也要进入组合发布记录，否则一次提示调整就可能让整条协作链发生意外变化。出现问题时，应能单独停用某个角色，而不是只能关闭整套系统。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　单 Agent 能稳定完成时，优先保持简单。</p>
+<p><strong>02</strong>　按职责、权限、模型和伸缩差异决定拆分。</p>
+<p><strong>03</strong>　用结构化协议传事实、证据和未完成项。</p>
+<p><strong>04</strong>　限制委派深度、并发和总预算。</p>
+<p><strong>05</strong>　先在一个运行时模块化，再按真实需要分布式拆分。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/C5AmLJPAxY1PYZaVWKLBEQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/b2b-systems-and-business-processes/"><span>← 较新</span><strong>B端系统到底该听谁的：老板、员工，还是业务？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-064/"><span>较早 →</span><strong>从 LLM 到 World Model：需求，从来不该是设计的起点</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构09｜选大模型，别只看排行榜 · 杰克的AI实验室</title>
+  <meta name="description" content="满足质量门槛以后，再在延迟、吞吐、许可、数据驻留、维护与费用之间选择更合适的模型。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-095/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-09-19T00:00:00.000Z">2026.09.19</time>
+      
+    </div>
+    <h1>AI架构09｜选大模型，别只看排行榜</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-095/095_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 09 &#x2F; 24</p>
+<p>满足质量门槛以后，再在延迟、吞吐、许可、数据驻留、维护与费用之间选择更合适的模型。</p>
+<p>排行榜给了我们一个方便的起点，却很容易制造错觉：排名最高的模型，好像天然就是项目的最佳选择。可通用基准测的是平均能力，生产系统面对的是具体任务、真实流量和明确预算。两者之间还有一段很长的距离。</p>
+<p>SECTION 01</p>
+<p>先建立自己的质量门槛</p>
+<p>模型比较应从一组代表真实业务的样本开始。客服要覆盖常见问题、高风险问题和拒答场景；文档抽取要包含长表格、扫描件与异常格式；代码任务要用团队真实语言和仓库约束。只有同一评估集、同一评分规则，模型结果才可比较。</p>
+<p>质量达到门槛后，再看延迟、吞吐和稳定性。一个复杂任务偶尔使用强模型没有问题，若每次输入都走最昂贵路径，费用与排队时间会迅速放大。实践中更合理的是模型路由：简单请求交给轻量模型，复杂请求再升级，关键任务保留人工确认。</p>
+<p>SECTION 02</p>
+<p>控制权有实际成本</p>
+<p>Google Cloud 的生成式 AI 部署指南把模型质量、延迟、费用、许可、数据位置与运维能力都列为选择因素。托管模型省去基础设施维护，更新速度快；开放权重模型提供更多部署与定制控制，但团队要承担容量、补丁、伸缩和安全责任。</p>
+<p>数据驻留和许可证也不是附注。受监管数据能否离开指定区域，模型输出能否用于商业产品，供应商是否保留输入，这些条件可能直接排除某条路线。所谓控制权，不是“自己部署”四个字，而是愿意长期承担由此带来的工程责任。</p>
+<p>SECTION 03</p>
+<p>给业务逻辑留一个替换接口</p>
+<p>模型市场变化很快，把提示、参数和供应商 SDK 散落在业务代码里，后续替换会很痛苦。更稳妥的做法是建立统一调用接口，记录每次请求的模型版本、费用、延迟和评估结果。切换模型时先做影子测试，再逐步放量。</p>
+<p>个人观点，最佳模型不是一张固定名单，而是一个持续评估结果。今天合适的选择，可能因为价格、版本或任务分布变化而失效。架构要允许替换，团队才不会被一次选型锁死。</p>
+<p>选型结果最好分成“默认、升级和备用”三档。默认模型覆盖大多数请求，升级模型只处理复杂或高价值任务，备用模型用于主服务不可用时维持关键能力。每一档都用相同评估集验证，并明确切换条件。这样模型选择就从一次采购决定，变成可观察、可调整的运行策略，也能减少价格或服务变化带来的被动。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　先用真实样本设质量门槛，不要直接照搬通用排行榜。</p>
+<p><strong>02</strong>　质量达标后再比较延迟、吞吐和费用。</p>
+<p><strong>03</strong>　把许可、数据驻留和运维责任纳入选型。</p>
+<p><strong>04</strong>　用模型路由匹配任务难度，不让所有请求走最贵路径。</p>
+<p><strong>05</strong>　隔离供应商接口，为影子测试和模型替换留出空间。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/OjyGULdHSw5382Z95UwdZA">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-093/"><span>← 较新</span><strong>猪会近视、老花吗？答案比我想的复杂</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-097/"><span>较早 →</span><strong>为什么技术人员更适合做新媒体运营？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构17｜MCP 为什么不是万能连接器？ · 杰克的AI实验室</title>
+  <meta name="description" content="MCP解决工具交互标准化，认证、限流、生命周期、审计和业务安全仍需完整的工具治理层。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-069/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-06T00:00:00.000Z">2026.10.06</time>
+      
+    </div>
+    <h1>AI架构17｜MCP 为什么不是万能连接器？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-069/069_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 17 &#x2F; 24</p>
+<p>MCP解决工具交互标准化，认证、限流、生命周期、审计和业务安全仍需完整的工具治理层。</p>
+<p>MCP 让模型与工具之间有了更统一的描述和调用方式，这是很有价值的进步。但标准化交互不等于自动解决认证、限流、审计、幂等和业务风险。把服务器接上 Agent，只是连接完成，不是治理完成。</p>
+<p>SECTION 01</p>
+<p>先分清协议和管理层</p>
+<p>Google Cloud 的 Agent 组件指南区分了 MCP 与 API 管理的职责：前者关注模型如何发现并使用工具，后者仍要处理身份、访问控制、配额、版本、生命周期和观测。企业已有 API 网关，不应因为接入 MCP 就绕过原来的安全边界。</p>
+<p>每个工具都需要清楚的契约：名称和描述不能含糊，参数要有类型和范围，返回结构要稳定，错误要能分类。模型可能生成意外参数，因此服务端必须重新校验，不能把“模型应该懂”当安全措施。</p>
+<p>SECTION 02</p>
+<p>工具越多，选择越困难</p>
+<p>一次暴露几百个工具，会扩大提示上下文，也会提高选错工具和参数的概率。更合理的方式是按任务、角色和权限逐步披露，只把当前需要的少量工具交给 Agent。高风险工具还可以分成“准备动作”和“确认执行”，把最终副作用留给用户或审批系统。</p>
+<p>工具调用还要幂等。网络超时后 Agent 可能重试，如果创建订单、付款或发消息没有幂等键，同一意图会被执行多次。每次调用都应保存用户身份、Agent 决策、参数摘要、执行结果和关联任务，方便审计。</p>
+<p>SECTION 03</p>
+<p>把失败当成正常输入</p>
+<p>工具会超时、限流、返回部分数据，也会发生权限变化。Agent 需要知道哪些错误可重试，哪些应该降级，哪些必须转人工。重试次数和总预算要有限制，不能让模型在失败工具上无限循环。</p>
+<p>个人观点，MCP 降低了接线成本，却让工具治理更重要。连接越容易，越要把最小权限和可观测性做在默认路径上。</p>
+<p>上线前可以对每个工具做一张风险卡：数据读取范围、可能产生的副作用、是否可撤销、是否需要审批、失败怎样补偿。只读搜索与批量删除显然不该共享同一策略。工具描述也要防止把敏感内部信息直接暴露给模型。标准接口提升了复用效率，但工具目录、权限策略和审计记录仍应由企业自己掌握。</p>
+<p>工具版本升级时，应先在影子环境验证参数兼容性，避免描述没有变化、实际语义已经改变。下线工具也要有过渡期和明确错误，不能让 Agent 在旧名称上不断重试。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　MCP 管交互标准，不替代认证、限流和生命周期管理。</p>
+<p><strong>02</strong>　工具参数必须在服务端重新校验。</p>
+<p><strong>03</strong>　按任务和权限逐步披露工具，避免工具臃肿。</p>
+<p><strong>04</strong>　副作用操作使用幂等键、审批和完整审计。</p>
+<p><strong>05</strong>　为超时、限流和权限错误设计有限重试与降级。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/UXDlN9KO6dGGPasMt_deYQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-068/"><span>← 较新</span><strong>AI架构18｜Agent 记忆不等于聊天记录</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-070/"><span>较早 →</span><strong>AI模型越来越多，我是怎么选国产模型的？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构16｜生产级 Agent 的八类组件 · 杰克的AI实验室</title>
+  <meta name="description" content="生产级Agent由前端、框架、工具、记忆、模式、运行时、模型和模型运行时八类组件共同构成。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-071/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-04T00:00:00.000Z">2026.10.04</time>
+      
+    </div>
+    <h1>AI架构16｜生产级 Agent 的八类组件</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-071/071_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 16 &#x2F; 24</p>
+<p>生产级Agent由前端、框架、工具、记忆、模式、运行时、模型和模型运行时八类组件共同构成。</p>
+<p>“模型加提示词”可以做出 Agent 演示，却代表不了生产系统。用户怎样发起任务，工具如何授权，状态存在哪里，运行时怎样伸缩，模型在哪里执行，这些问题共同决定系统能否长期工作。</p>
+<p>SECTION 01</p>
+<p>八类组件各管一件事</p>
+<p>Google Cloud 的 Agent 架构指南列出八类核心组件：前端、开发框架、工具、记忆、设计模式、Agent 运行时、模型和模型运行时。这个分法的价值，是把常被混在一起的责任拆开。</p>
+<p>前端负责用户输入、进度与审批；框架组织提示、调用和事件；工具连接外部系统；记忆保存会话状态与长期信息；设计模式决定单体、顺序、并行或多 Agent 协作；Agent 运行时负责进程、伸缩和身份；模型负责推理；模型运行时承担模型服务、容量与加速。</p>
+<p>SECTION 02</p>
+<p>每层都要有可替换边界</p>
+<p>假定换一个模型就必须重写工具，说明接口耦合过紧；换存储就影响规划逻辑，说明状态边界不清。生产架构要为组件定义输入、输出、错误和责任，而不是让框架对象在全系统到处传递。</p>
+<p>Qualia 的 Google Cloud 客户材料提到使用 ADK 组织工具和模型，并在托管环境运行房地产交易辅助流程。这是供应商案例，不应把效果数字当作独立结论。但从结构上看，框架、模型与运行环境分开，确实有利于迭代和治理。</p>
+<p>SECTION 03</p>
+<p>安全与观测贯穿八层</p>
+<p>权限不能只放在工具入口。前端要识别用户，运行时要获得受限身份，记忆要按租户隔离，模型输入输出要经过策略，工具动作还要审计。观测也要贯穿：一次任务从请求、推理、检索到工具执行，都需要统一追踪标识。</p>
+<p>各位，组件多不代表一定要采购八种产品。它们是八类责任，同一平台可以承担多项；但责任不能凭空消失。</p>
+<p>画架构图时，可以为八类组件逐一标出信任边界与状态归属：用户身份在哪验证，工具凭据由谁签发，会话状态落在哪里，模型服务是否跨区域，失败后由哪一层重试。这个练习会迅速暴露“功能能跑但责任不清”的空白。以后替换框架或模型，只要接口与约束不变，其他组件就不必跟着重写。</p>
+<p>容量规划也要按层进行：模型运行时的瓶颈不一定等于 Agent 运行时的瓶颈，工具端还可能有自己的配额。分层测量之后再扩容，才能避免给错误的组件增加资源。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　用八类责任审查完整性，不要把 Agent 简化成模型加提示。</p>
+<p><strong>02</strong>　为每层定义接口、错误和负责人。</p>
+<p><strong>03</strong>　让模型、工具、状态和运行时保持可替换。</p>
+<p><strong>04</strong>　身份、权限与观测必须贯穿整条链路。</p>
+<p><strong>05</strong>　组件类别不等于产品数量，避免为了分层而堆工具。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/5sHSgEunCL-STa68UJ6yrg">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-070/"><span>← 较新</span><strong>AI模型越来越多，我是怎么选国产模型的？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-072/"><span>较早 →</span><strong>国庆在家，我开始试用 ChatGPT 的 dot</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

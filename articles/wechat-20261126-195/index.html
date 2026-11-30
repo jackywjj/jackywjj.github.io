@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>老板看 AI：不要先问模型，要先问&#34;谁来收结果&#34; · 杰克的AI实验室</title>
+  <meta name="description" content="如果一家企业准备上 AI Agent，老板最常问的问题通常是：">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-195/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-04-29T11:24:00.000Z">2026.04.29</time>
+      
+    </div>
+    <h1>老板看 AI：不要先问模型，要先问&#34;谁来收结果&#34;</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-195/195_cover.jpg" alt="封面"></p>
+<p><img src="/images/articles/wechat-20261126-195/195_01.jpg" alt="文章配图"></p>
+<p>如果一家企业准备上 AI Agent，老板最常问的问题通常是：</p>
+<p>“用哪个模型？”</p>
+<p>这个问题当然重要，但不是第一个问题。</p>
+<p>第一个问题应该是：AI 做完以后，结果谁收？谁判断？谁负责下一步？</p>
+<p>《All your agents are going async》讲的是一个很关键的变化：AI 正在从即时聊天变成异步任务。你给它一个目标，它在后台处理，之后再主动回来找你。</p>
+<p>听起来很像一个理想员工。但企业管理里最怕的，恰恰是”有人做了事，却没人接结果”。</p>
+<h2 id="一个常见场景"><a href="#一个常见场景" class="headerlink" title="一个常见场景"></a>一个常见场景</h2><p>老板让 AI 每天早上生成经营简报：</p>
+<ul>
+<li></li>
+</ul>
+<p>• 昨日销售额</p>
+<ul>
+<li></li>
+</ul>
+<p>• 重点客户动态</p>
+<ul>
+<li></li>
+</ul>
+<p>• 库存预警</p>
+<ul>
+<li></li>
+</ul>
+<p>• 生产延期</p>
+<ul>
+<li></li>
+</ul>
+<p>• 现金流风险</p>
+<p>第一周大家觉得很新鲜，第二周开始有人不看，第三周 AI 仍然准时发，但业务动作没有发生。</p>
+<p>问题不在 AI，而在闭环设计。</p>
+<p>一份简报至少要回答五个问题：</p>
+<ul>
+<li></li>
+</ul>
+<ol>
+<li>谁是接收人？</li>
+</ol>
+<ul>
+<li></li>
+</ul>
+<ol start="2">
+<li>哪些信息必须处理？</li>
+</ol>
+<ul>
+<li></li>
+</ul>
+<ol start="3">
+<li>多久内处理？</li>
+</ol>
+<ul>
+<li></li>
+</ul>
+<ol start="4">
+<li>处理动作在哪里记录？</li>
+</ol>
+<ul>
+<li></li>
+</ul>
+<ol start="5">
+<li>未处理是否升级？</li>
+</ol>
+<p>没有这五个问题，AI 只是把”没人看报表”升级成”没人看智能报表”。</p>
+<h2 id="异步-Agent-的老板视角"><a href="#异步-Agent-的老板视角" class="headerlink" title="异步 Agent 的老板视角"></a>异步 Agent 的老板视角</h2><p>老板不需要理解所有技术细节，但要盯住三件事。</p>
+<h3 id="第一，AI-有没有接到真正的业务目标"><a href="#第一，AI-有没有接到真正的业务目标" class="headerlink" title="第一，AI 有没有接到真正的业务目标"></a>第一，AI 有没有接到真正的业务目标</h3><p>“每天汇总新闻”不是业务目标。</p>
+<p>“每天识别可能影响核心客户交付的供应链风险，并提醒责任人处理”才是业务目标。</p>
+<h3 id="第二，AI-有没有接入真实系统"><a href="#第二，AI-有没有接入真实系统" class="headerlink" title="第二，AI 有没有接入真实系统"></a>第二，AI 有没有接入真实系统</h3><p>如果 AI 只会读人工上传的 Excel，它就不是后台员工，只是高级整理员。</p>
+<p>真正有价值的 Agent，要能接触 CRM、ERP、MES、WMS、OA、BI 等系统中的可信数据。</p>
+<h3 id="第三，AI-有没有进入管理节奏"><a href="#第三，AI-有没有进入管理节奏" class="headerlink" title="第三，AI 有没有进入管理节奏"></a>第三，AI 有没有进入管理节奏</h3><p>AI 生成的内容，要进入晨会、周会、项目会、经营会。否则它只是一个旁路工具，热闹一阵就会被忘掉。</p>
+<h2 id="一个简单判断"><a href="#一个简单判断" class="headerlink" title="一个简单判断"></a>一个简单判断</h2><p>你可以用一句话判断 AI 项目是否值得做：</p>
+<p>这个 Agent 如果连续运行 30 天，企业哪个指标会变好？</p>
+<p>如果回答不上来，项目大概率还停留在概念阶段。</p>
+<p>Gartner 在 2025 年提醒，超过 40% 的 Agentic AI 项目可能会在 2027 年底前被取消，原因包括成本上升、业务价值不清和风险控制不足。这个判断并不悲观，它只是提醒企业：不要被”智能体”这个词带着跑。</p>
+<h2 id="老板该问的-8-个问题"><a href="#老板该问的-8-个问题" class="headerlink" title="老板该问的 8 个问题"></a>老板该问的 8 个问题</h2><ul>
+<li></li>
+</ul>
+<p>• 它服务哪个经营指标？</p>
+<ul>
+<li></li>
+</ul>
+<p>• 数据从哪里来？</p>
+<ul>
+<li></li>
+</ul>
+<p>• 结果发给谁？</p>
+<ul>
+<li></li>
+</ul>
+<p>• 哪些动作可以自动做，哪些必须人工确认？</p>
+<ul>
+<li></li>
+</ul>
+<p>• 出错谁负责？</p>
+<ul>
+<li></li>
+</ul>
+<p>• 有没有日志和审计？</p>
+<ul>
+<li></li>
+</ul>
+<p>• 试点周期多久？</p>
+<ul>
+<li></li>
+</ul>
+<p>• 试点失败的退出标准是什么？</p>
+<p>企业 AI 的下一阶段，不是多买几个聊天入口，而是把 AI 放进业务责任链。</p>
+<p>老板不必先问模型参数，先问”谁来收结果”。这个问题问清楚，AI 才可能从演示工具变成经营工具。</p>
+<p>参考资料：</p>
+<ul>
+<li></li>
+</ul>
+<p>• Gartner: Over 40% of Agentic AI Projects Will Be Canceled by End of 2027[1]</p>
+<ul>
+<li></li>
+</ul>
+<p>• Tasks in ChatGPT[2]</p>
+<h4 id="引用链接"><a href="#引用链接" class="headerlink" title="引用链接"></a>引用链接</h4><p>[1] Gartner: Over 40% of Agentic AI Projects Will Be Canceled by End of 2027: <em><a target="_blank" rel="noopener" href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027</a></em><br>[2] Tasks in ChatGPT: <em><a target="_blank" rel="noopener" href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt</a></em></p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/C_KHhH_SJagPCcAAh-iCMQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-194/"><span>← 较新</span><strong>CIO 的新 KPI：不是上线数量，而是&#34;无人盯守时长&#34;</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-196/"><span>较早 →</span><strong>那个把命卖给电影的男人：看完《成龙：还没长大就老了》我沉默了</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

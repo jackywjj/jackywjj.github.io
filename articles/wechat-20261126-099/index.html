@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GPT Image 2.5 不是一个模型，我差点看错了升级重点 · 杰克的AI实验室</title>
+  <meta name="description" content="GPT Image 2.5 不是简单的 2.0 加 0.5，而是把快速生成与高质量编辑拆成 Flare、Sunburst 两条路线。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-099/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-09-17T00:00:00.000Z">2026.09.17</time>
+      
+    </div>
+    <h1>GPT Image 2.5 不是一个模型，我差点看错了升级重点</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-099/099_cover.jpg" alt="封面"></p>
+<p>大家口中的“Image 2.0”，官方名称其实是 <strong>GPT Image 2</strong>；而 GPT Image 2.5 也不是一个更大的单一模型，它分成了 <strong>Flare</strong> 和 <strong>Sunburst</strong>。</p>
+<p>所以，这次升级最值得看的，不只是“画得更好”，而是 OpenAI 开始把图像生产拆成两条路线：一条追求速度，一条追求更高的质量和编辑精度。</p>
+<h2 id="01｜先把三个模型摆清楚"><a href="#01｜先把三个模型摆清楚" class="headerlink" title="01｜先把三个模型摆清楚"></a>01｜先把三个模型摆清楚</h2><p>GPT Image 2 依然是一个能力完整的基线模型，支持自由尺寸、生成、编辑和高保真图像输入。</p>
+<p>GPT Image 2.5 Flare 是小模型，重点是速度。官方给它的定位很直接：<strong>画质与 GPT Image 2 相当，但更适合降低延迟</strong>。</p>
+<p>GPT Image 2.5 Sunburst 则更重质量。官方称它的图像质量高于 GPT Image 2，适合复杂画面、产品保真、人物身份保持，以及对局部修改要求很高的任务。</p>
+<p>换句话说，2.5 不是让一个模型同时包打天下，而是让我们在“快”和“精”之间做更明确的选择。</p>
+<h2 id="02｜真正的提升，不只在第一次生成"><a href="#02｜真正的提升，不只在第一次生成" class="headerlink" title="02｜真正的提升，不只在第一次生成"></a>02｜真正的提升，不只在第一次生成</h2><p>第一是<strong>精准局部修改和主体保留</strong>。比如一张服务器机房的画面，只换掉某个机柜面板，其他灯光、角度、线缆和环境都尽量保持不动；或者把同一台设备放进新的办公室场景，仍要保留外形、材质和标识。这类“只改一点，其他别动”的任务，正是 2.5 的重点。</p>
+<p>第二是<strong>连续编辑的一致性</strong>。官方示例会先生成一个场景，再只改变天气；也会把同一个角色放进下一幅画面。这个能力很适合产品图、品牌角色、系列插画和连续内容生产。不过要注意，官方也明确提醒：多轮修改仍可能漂移。如果某个区域必须像素级不变，最后还是要用蒙版或合成流程兜底。</p>
+<p>第三是<strong>风格和复杂视觉任务的理解</strong>。2.5 的官方示例已经覆盖风格迁移、多张参考图组合、透明抠图、UI 预览、流程图和精确文字。它还增加了 xhigh、max 两档质量设置，而 GPT Image 2 只有 low、medium、high。但档位越高不代表每个提示词都会更好，还是要看任务。</p>
+<h2 id="03｜延迟变快了多少？官方没有给万能答案"><a href="#03｜延迟变快了多少？官方没有给万能答案" class="headerlink" title="03｜延迟变快了多少？官方没有给万能答案"></a>03｜延迟变快了多少？官方没有给万能答案</h2><p>Flare 的确是速度路线，但 OpenAI 没有给出一个适用于所有任务的“快多少秒”或“提升多少百分比”。官方的建议反而很工程化：用同一批提示词、参考图、尺寸和质量档位，在自己的业务里测。</p>
+<p>我很认同这一点。真正应该看的不是单次生成用了几秒，而是<strong>得到一张可用图片需要多少次重试、多少成本和多少人工修正</strong>。生成快但要返工五次，不一定比慢一点、一次过更便宜。</p>
+<h2 id="04｜价格翻倍，但单张图不一定刚好贵一倍"><a href="#04｜价格翻倍，但单张图不一定刚好贵一倍" class="headerlink" title="04｜价格翻倍，但单张图不一定刚好贵一倍"></a>04｜价格翻倍，但单张图不一定刚好贵一倍</h2><p>官方 API 价格按百万 Token 计算。GPT Image 2 的文本输入、图像输入、图像输出分别是 <strong>2.5、4、15 美元</strong>；GPT Image 2.5 的两个模型分别是 <strong>5、8、30 美元</strong>，缓存输入价格也同样翻倍。</p>
+<p>不过这里别简单理解成“每张图一定贵一倍”。模型和质量档位不同，实际消耗的输出 Token 也可能不同。更合理的算法是：<strong>总费用 ÷ 最终通过验收的图片数量</strong>。对生产环境来说，“每张合格图片的成本”比 API 单价更有意义。</p>
+<h2 id="05｜到底怎么选？"><a href="#05｜到底怎么选？" class="headerlink" title="05｜到底怎么选？"></a>05｜到底怎么选？</h2><p>如果 GPT Image 2 的质量已经够用，只是希望批量生成更快，可以先拿同一批任务测试 Flare。它的单位 Token 更贵，所以一定要连同重试率和通过率一起算。</p>
+<p>如果你正在做产品主图、人物一致性、复杂局部编辑、长链路多轮修改，先测试 Sunburst。等质量过关以后，再用 Flare 跑同样的任务，看能不能在可接受质量下换来更低延迟。</p>
+<p>我的判断：<strong>GPT Image 2.5 最重要的变化，不是简单替代 GPT Image 2，而是把图像工作流从“选一个模型”推进到了“按任务路由模型”</strong>。这和今天做 Agent 很像——不是所有工作都交给最强模型，而是让不同模型做最合适的那一段。</p>
+<p>我会继续分享数字化建设、数字化运营、数字化产品和数字化管理的一线思考，欢迎关注「玩AI的杰克」。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/1xIgLJjLn_4d3XEa5Z1eVQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-096/"><span>← 较新</span><strong>同样长得快，为什么育种值可能不一样？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-101/"><span>较早 →</span><strong>种猪育种，为什么让我想到了大模型？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

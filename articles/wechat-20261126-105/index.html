@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构05｜数据质量，本质是一份输入契约 · 杰克的AI实验室</title>
+  <meta name="description" content="训练数据要像API一样拥有来源、结构、统计范围、更新频率、权限和沿袭，清洗只是其中一步。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-105/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-09-14T00:00:00.000Z">2026.09.14</time>
+      
+    </div>
+    <h1>AI架构05｜数据质量，本质是一份输入契约</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-105/105_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 05 &#x2F; 24</p>
+<p>训练数据要像API一样拥有来源、结构、统计范围、更新频率、权限和沿袭，清洗只是其中一步。</p>
+<p>很多团队谈数据质量，首先想到去重、补空值和改格式。这些事情当然要做，但数据“干净”不等于数据“适合学习”。格式完全正确的数据，也可能来自错误的人群、错误的时间窗口，甚至偷偷包含了模型上线时不可能得到的信息。</p>
+<p>SECTION 01</p>
+<p>数据也需要一份接口契约</p>
+<p>软件工程里，API 会约定字段、类型、权限和错误处理。训练数据同样应该有契约：从哪里来，代表什么业务对象，字段如何定义，合理统计范围是多少，多久更新一次，谁能访问，经过哪些转换。没有契约的数据集，只是一份暂时能被程序读懂的文件。</p>
+<p>Google Cloud 的机器学习质量指南强调训练、验证和测试数据要反映目标场景，并避免数据泄露。譬如预测客户是否会流失，却把取消服务之后才产生的字段放入训练集，离线准确率会非常漂亮，但上线时根本拿不到这个信号。这不是模型能力问题，而是时间边界被破坏。</p>
+<p>SECTION 02</p>
+<p>质量要覆盖统计和语义</p>
+<p>除了 Schema，还要检查分布。类别是否极度不平衡？少数群体有没有足够样本？采样方式是否改变了真实比例？一个字段突然大量取默认值，格式校验可能全部通过，模型收到的信息却已经不同。</p>
+<p>语义变化更隐蔽。业务团队重新定义了“活跃用户”，字段名和类型都没变，历史与新数据却不再可比。因此重要特征必须有人负责，定义变化要有版本，流水线要保存沿袭。只有这样，模型异常时才能追到具体来源，而不是重新清洗一遍碰碰运气。</p>
+<p>SECTION 03</p>
+<p>权限也是数据质量的一部分</p>
+<p>生产数据还涉及最小权限、敏感字段、保留周期和用途限制。Google Cloud 的 AI&#x2F;ML 安全指南把数据最小化与输入可信边界放在核心位置。个人观点，不能合法、稳定取得的数据，就不应成为关键特征。否则模型即使有效，也会因为权限或合规变化突然失去输入。</p>
+<p>把数据当作输入契约，真正改变的是团队习惯：不仅问“有没有脏值”，还会问“这份数据为什么能代表明天的业务”。这个问题，比再调一轮参数更值得先解决。</p>
+<p>契约还要进入自动检查。每批数据到达时验证字段、范围、缺失率和新鲜度；统计发生明显变化时暂停下游训练并通知负责人。语义变化无法完全自动识别，所以业务方修改口径时也必须触发评审。技术校验与业务变更流程合在一起，才能避免“数据管道全绿，模型却学错了东西”这种最难发现的故障。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　记录来源和语义：字段能读取，不代表团队理解它代表什么。</p>
+<p><strong>02</strong>　检查时间边界：训练时不能使用上线时不可获得的信息。</p>
+<p><strong>03</strong>　监控统计范围：缺失率、分布和类别比例都应有阈值。</p>
+<p><strong>04</strong>　保留沿袭与版本：定义和转换变化必须能够追踪。</p>
+<p><strong>05</strong>　把权限写进契约：不可持续取得的数据，不应成为核心依赖。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/V1HepjOBwq66lY6pBSfqgw">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-103/"><span>← 较新</span><strong>一头猪的身份记错了，会影响哪些判断？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-107/"><span>较早 →</span><strong>我认识的程序员，怎么一上荧幕就变了？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

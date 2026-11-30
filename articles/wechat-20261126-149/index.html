@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>本地跑起 DeepSeek Harness 后，我先做了 3 件事 · 杰克的AI实验室</title>
+  <meta name="description" content="我没有先研究 DeepSeek Harness 的源码，而是把它跑在本机，用 PDA 小功能、QA 测试和接口操作检验它到底能不能干活。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-149/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>本地跑起 DeepSeek Harness 后，我先做了 3 件事</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-149/149_cover.jpg" alt="封面"></p>
+<p>周末接到 Deepseek 发布Harness 的新闻，没有先去看 Deepseek Harness 的源码，而是把它装到本机，直接拿手头的真实任务试了一下。因为我一直有个习惯：一个工具好不好，先别急着看它有多少概念，看看它能不能把事情做完。连小任务都接不住，架构讲得再漂亮也没用。</p>
+<p>第一次打开以后，我的感觉很熟悉：它和 Codex 有点像。区别是 DeepSeek Harness 以 Web 页面作为入口，真正执行任务的进程仍然在本机。选定工作区以后，它可以在权限范围内读文件、改代码、执行命令和运行测试，不只是坐在聊天框里给建议。</p>
+<h2 id="我是怎么把它跑起来的"><a href="#我是怎么把它跑起来的" class="headerlink" title="我是怎么把它跑起来的"></a>我是怎么把它跑起来的</h2><p>我走的是官方最短的体验路线。先确认 Node.js 版本满足要求，再进入准备作为工作区的项目目录，运行：<br>npx @deepseek-ai&#x2F;dsh web<br>启动后，默认访问 <a href="http://127.0.0.1:3080。进入“设置">http://127.0.0.1:3080。进入“设置</a> → 模型”，填好 DeepSeek API 密钥，然后选择工作区，就可以开始会话了。</p>
+<p>这里要说清楚呀，本机既是它的服务端，也是主要的执行环境，但这不等于它一打开就能读取整块硬盘。它能操作哪些文件、哪些命令需要确认，仍然取决于工作区和权限策略。</p>
+<p><img src="/images/articles/wechat-20261126-149/149_01.png" alt="文章配图"></p>
+<blockquote>
+</blockquote>
+<p>图：DeepSeek Harness 官方文档中的模型配置页面。</p>
+<h2 id="跑起来以后，我先做了-3-件事"><a href="#跑起来以后，我先做了-3-件事" class="headerlink" title="跑起来以后，我先做了 3 件事"></a>跑起来以后，我先做了 3 件事</h2><p>第一件事，是处理产品经理分给我的一些 PDA 相关任务。我没有一上来就让它改大模块，而是让它先读代码和说明，再完成几个小功能。它可以沿着项目上下文修改文件，做完以后继续检查改动，这比生成一段代码、再让我手工复制要顺得多。</p>
+<p>第二件事，是拿它做 QA 测试。代码改完以后，我让它继续跑单元测试，根据报错回头定位问题。开发、测试、修正放在同一条任务链里，这一点对日常的小功能很实用，也更接近一个工程助手，而不是一个代码问答工具。</p>
+<p>第三件事，是让它配合虚拟机和接口环境做操作：启动需要的环境、调用接口、查看返回结果，再判断下一步怎么处理。能做这些事情当然方便，但涉及命令、文件和外部接口时，我还是会看清楚权限，不会因为它能执行，就一路点同意。</p>
+<p><img src="/images/articles/wechat-20261126-149/149_02.png" alt="文章配图"></p>
+<blockquote>
+</blockquote>
+<p>图：DeepSeek Harness 官方文档中的自定义模型提供方页面。</p>
+<h2 id="体验还可以，但我还没学完"><a href="#体验还可以，但我还没学完" class="headerlink" title="体验还可以，但我还没学完"></a>体验还可以，但我还没学完</h2><p>总体来说，这次体验还可以。DeepSeek 模型接入比较直接，Web 页面、本地工作区和工具调用也已经串了起来。但它目前还是开发者预览版本，后面肯定还会变化，我自己也有不少机制没有真正搞明白。</p>
+<p>所以，我打算接着写一个 DeepSeek Harness 系列。不会一上来扎进源码，而是先聊清楚：模型为什么需要 Harness，一个 Agent 到底由哪些部分组成，权限、记忆和多 Agent 又是怎么回事。我也会边用边学，把过程中真正有价值、也真正遇到的问题记录下来。</p>
+<p>总之，完成了工作上的一系列任务，感觉下周发版应该没问题，占用时间最多的，反而是那些个会议。。。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/sSVzVx17kYSxtD1erPe3qw">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

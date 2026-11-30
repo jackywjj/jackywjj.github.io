@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>04. 装Skill之前，先看它到底会做什么 · 杰克的AI实验室</title>
+  <meta name="description" content="碰到一个Skill，介绍里写着“自动完成全流程”，很容易想先装上试试。但它实际会读哪些文件、运行什么脚本、连接什么服务，才决定能不能放进工作里。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-051/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-19T00:00:00.000Z">2026.10.19</time>
+      
+    </div>
+    <h1>04. 装Skill之前，先看它到底会做什么</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-051/051_cover.jpg" alt="封面"></p>
+<p>WorkBuddy实操系列 · 04</p>
+<ol start="4">
+<li>装Skill之前，先看它到底会做什么</li>
+</ol>
+<p>✦ ─ ✦</p>
+<p>玩AI的杰克</p>
+<p>碰到一个Skill，介绍里写着“自动完成全流程”，很容易想先装上试试。但它实际会读哪些文件、运行什么脚本、连接什么服务，才决定能不能放进工作里。</p>
+<p>STEP</p>
+<p>先说明这次缺哪一种能力</p>
+<p>01</p>
+<p>要生成周报，至少包含两件事：根据事实组织内容，把内容保存成能打开的文件。第二件事可能需要文档工具，但第一件事的事实判断仍要由材料和检查负责。</p>
+<p>官方办公文档说明列出了PDF、DOCX、PPTX、XLSX等能力。写作时查看当前技能入口，确认具体名称、来源和使用要求，不只根据“Word大师”之类名称作判断。</p>
+<p>先准备一个只有几行内容的教学文件：</p>
+<p>text</p>
+<p>标题：项目状态测试</p>
+<p>接口开发完成，联调尚未通过。</p>
+<p>重复同步问题共3个，已修复2个。</p>
+<p>验收窗口待确认。</p>
+<p>保存为input&#x2F;test.txt。用它做试验，不直接把完整客户资料或重要项目目录交给一个尚未检查的扩展。</p>
+<p>STEP</p>
+<p>打开说明，看任务范围是否匹配</p>
+<p>02</p>
+<p>Skill通常把使用条件、操作方法和工具资源组织成包。一个常见示意结构如下，具体目录以实际来源为准：</p>
+<p>text</p>
+<p>sample-skill&#x2F;</p>
+<p>├── SKILL.md</p>
+<p>├── references&#x2F;</p>
+<p>└── scripts&#x2F;</p>
+<p>SKILL.md说明什么时候用、怎么做；references保存规则和例子；scripts可能包含真正执行的程序。有些Skill只有文本，有些会安装依赖、联网或运行命令，不能一概而论。</p>
+<p>阅读时重点看四处：适用任务、输入要求、输出方式、失败处理。只写“万能办公助手”却没说明文件与限制，信息还不足以判断。</p>
+<p>STEP</p>
+<p>看脚本做什么，也看请求哪些权限</p>
+<p>03</p>
+<p>说明文字和执行脚本要一起检查。是否读整个用户目录，是否从环境变量取凭据，是否把内容发给外部模型，是否会覆盖文件、删除资料或上传发布，都与使用范围相关。</p>
+<p>可以先让WorkBuddy做只读检查：</p>
+<p>text</p>
+<p>只阅读这份Skill的说明和脚本，不安装、不执行。</p>
+<p>列出它读取与写入的路径、网络服务、依赖及凭据要求。</p>
+<p>指出删除、覆盖、发送消息、上传和付费调用的步骤。</p>
+<p>若说明与脚本不一致，列出具体位置。</p>
+<p>本轮只给检查记录，不修改任何配置。</p>
+<p>模型给出的审阅也不是安全认证。外部服务是什么、凭据为什么需要、程序是否存在不明行为，仍要结合实际源文件判断。发现要求绕过权限、打印密钥或上传无关文件，就停止相关步骤。</p>
+<p><img src="/images/articles/wechat-20261126-051/051_01.png" alt="文章配图"></p>
+<p>STEP</p>
+<p>用小样本确认真正的交付能力</p>
+<p>04</p>
+<p>来源与行为检查后，在客户端当前支持的入口添加或选择能力。记录名称和版本，然后只用测试文件验证生成Word。</p>
+<p>text</p>
+<p>读取input&#x2F;test.txt，生成output&#x2F;test-report.docx。</p>
+<p>保持原文数字、阶段和标题，不增加内容。</p>
+<p>不覆盖输入文件，不上传，不发送消息。</p>
+<p>说明使用的文档能力与实际输出路径。</p>
+<p>如果缺少依赖或没有Word生成能力，说明具体限制，先停下。</p>
+<p>这里的目标是一份文件，而不是一段“已为你生成Word”的回复。到产物区域或工作空间找到它，用Word或WPS打开，检查中文、段落与事实是否完整。</p>
+<p>STEP</p>
+<p>失败时，按原因处理一次</p>
+<p>05</p>
+<p>找不到文件，先看实际工作空间与输出路径；依赖缺失，先阅读安装要求；权限拒绝，核对是否真的需要那个访问范围；文档排版错位，则检查生成格式和查看软件。</p>
+<p>text</p>
+<p>本次文件未能打开。</p>
+<p>先检查输出文件是否存在、大小和格式，说明原因。</p>
+<p>只检查本次教学目录，不扫描其他个人文件。</p>
+<p>需要新增依赖或权限时，先说明范围与处理办法。</p>
+<p>不要重复生成同名文件掩盖失败。</p>
+<p>网络超时可以有限重试，认证失败和权限不足需要处理配置。后者不能通过更换模型或反复发请求来解决。</p>
+<p>STEP</p>
+<p>把检查结果写成一张能力卡</p>
+<p>06</p>
+<p>能力卡不用长：来源与版本、适用任务、需要的权限、验证输入、实际产物、已知限制，就够下一次判断是否适合。</p>
+<p>不同模型、客户端或依赖环境可能影响调用结果。关键任务前用同一份小样本复测，比“已经装过”更能说明当前可用。</p>
+<p>Skill让做法更容易复用，但事实、权限和验收仍要有人负责。先验证一项能力能可靠交付，再扩展流程，工具箱才不会变成一个找不到用途的清单。</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ctPgYsu1tEP2xpyZaw7aZA">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/excel-merge-data-rules/"><span>← 较新</span><strong>合并多张 Excel 表以前，先核对哪些口径？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-052/"><span>较早 →</span><strong>03. 人设配好以后，怎样让工作标准稳定下来</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

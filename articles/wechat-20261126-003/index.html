@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LightGBM 能帮育种预测多少，做一次跨世代对照 · 杰克的AI实验室</title>
+  <meta name="description" content="用同一份模拟种猪数据和同一批第三代验证个体，对照 LightGBM、贝叶斯岭回归与均值基线。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-003/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-11-23T23:30:00.000Z">2026.11.24</time>
+      
+    </div>
+    <h1>LightGBM 能帮育种预测多少，做一次跨世代对照</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-003/003_cover.jpg" alt="封面"></p>
+<blockquote>
+</blockquote>
+<p>即将要离开育种这个行业了，以后还有没有机会回来，我也说不准。刚入行时，遇到有意思的术语就顺手查一查，有些知识连算哪个领域都没弄明白，就这么东学一点、西学一点。最近把这些零散的笔记整理成了几篇文章，也不确定自己理解得对不对。分享出来，请熟悉这些方向的朋友帮忙指正。</p>
+<p>开源育种工具 · 04</p>
+<p>LightGBM</p>
+<p>LightGBM 跑出的 RMSE 是 34.22 g&#x2F;日，贝叶斯岭回归是 34.36 g&#x2F;日。我接着核对了两张输出表的 ID 和世代。差距只有 0.14 g&#x2F;日，只有确认它们来自同一批留出个体，这个对照才成立。</p>
+<p>把第三代整批留出，训练只用前两代。下面从读 CSV 开始，把对齐、打分和 SHAP 加总三个检查放在一段脚本里。</p>
+<p>01</p>
+<p>准备数据和环境</p>
+<p>运行本系列第 03 篇《贝叶斯基因组预测，先验怎么选，没做分型的个体怎么办》的 BGLR 数据与导出步骤，在同一目录得到两张表。</p>
+<p>第一张 pig-demo.csv 记录个体 ID、世代、日增重和 SNP 拷贝数；第二张 brr-holdout.csv 保存 BRR 在第三代的预测。文件里的数值都是模拟示例。</p>
+<p>在Python 虚拟环境安装依赖。下面以 macOS 或 Linux shell 为例，scikit-learn 提供 LGBMRegressor 使用的接口。macOS 若报告缺少 OpenMP 运行库，按项目安装说明检查 libomp 和 Python 架构。</p>
+<p>Bash</p>
+<ul>
+<li></li>
+</ul>
+<p>python3 -m venv .venv source .venv&#x2F;bin&#x2F;activate python -m pip install ‘lightgbm&#x3D;&#x3D;4.7.0’ numpy scikit-learn</p>
+<p>02</p>
+<p>用同一批留出个体打分</p>
+<p>把以下代码保存为 compare.py，运行 python compare.py。模型使用原始 0、1、2 SNP 特征。第三代的日增重只进入打分函数。</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>import numpy as npfrom lightgbm import LGBMRegressor<br>data &#x3D; np.genfromtxt(“pig-demo.csv”, delimiter&#x3D;”,”, names&#x3D;True,                     dtype&#x3D;None, encoding&#x3D;”utf-8”)brr &#x3D; np.genfromtxt(“brr-holdout.csv”, delimiter&#x3D;”,”, names&#x3D;True,                    dtype&#x3D;None, encoding&#x3D;”utf-8”)markers &#x3D; [name for name in data.dtype.names if name.startswith(“SNP”)]X &#x3D; np.column_stack([data[name] for name in markers])y &#x3D; data[“adg”]train &#x3D; data[“generation”] &lt; 3test &#x3D; data[“generation”] &#x3D;&#x3D; 3test_ids &#x3D; data[“id”][test]assert train.any() and test.any() and len(markers) &gt; 0assert len(np.unique(data[“id”])) &#x3D;&#x3D; len(data)assert len(np.unique(brr[“id”])) &#x3D;&#x3D; len(brr)assert set(brr[“id”]) &#x3D;&#x3D; set(test_ids)<br>brr_by_id &#x3D; dict(zip(brr[“id”], brr[“brr”]))brr_pred &#x3D; np.array([brr_by_id[pig_id] for pig_id in test_ids])model &#x3D; LGBMRegressor(    n_estimators&#x3D;180, learning_rate&#x3D;0.05, num_leaves&#x3D;12,    min_child_samples&#x3D;20, random_state&#x3D;717, n_jobs&#x3D;1, verbosity&#x3D;-1)model.fit(X[train], y[train], feature_name&#x3D;markers)tree_pred &#x3D; model.booster_.predict(X[test])<br>for name, pred in [    (“Mean”, np.full(test.sum(), y[train].mean())),    (“BRR”, brr_pred),    (“LightGBM”, tree_pred),]:    rmse &#x3D; np.sqrt(np.mean((pred - y[test]) ** 2))    pearson &#x3D; np.corrcoef(pred, y[test])[0, 1] if np.ptp(pred) &gt; 0 else np.nan    print(f”{name:&gt;8}  n&#x3D;{test.sum()}  RMSE&#x3D;{rmse:.2f}  r&#x3D;{pearson:.3f}”)<br>contribution &#x3D; model.booster_.predict(X[test], pred_contrib&#x3D;True)assert np.allclose(contribution.sum(axis&#x3D;1), tree_pred)top &#x3D; np.argsort(np.mean(np.abs(contribution[:, :-1]), axis&#x3D;0))[-5:][::-1]print(“Largest model contributions:”, [markers[i] for i in top])</p>
+<p>均值基线对每头猪给出同一个预测，相关系数没有定义，所以会显示 nan。读这个表时先看 RMSE 的单位 g&#x2F;日，再看排序趋势。如果换成某个高值群体后相关上升、误差却变大，可能需要再查预测偏移或不同批次的校准。</p>
+<p>本示例的一次复跑中，均值、BRR、LightGBM 的留出 RMSE 分别为 39.96、34.36 和 34.22 g&#x2F;日。两种模型的相关系数都在 0.51 左右。这个差距只描述这一份模拟数据，换群体或换性状后应重新验证。</p>
+<p>pred_contrib&#x3D;True 每行最后一列是基准项，其余列解释模型为什么对某头猪给出这个预测。代码先验收这些贡献和基准项能加回预测值，再输出平均绝对贡献靠前的标记。连锁不平衡可能让多个标记分摊或替代彼此的贡献，模型解释应与关联分析和独立证据一起看。</p>
+<p><img src="/images/articles/wechat-20261126-003/003_01.png" alt="文章配图"></p>
+<p>03</p>
+<p>避坑与验收</p>
+<p>• 按应用场景划分留出。 跨世代验证允许训练集和后代有亲缘，这与预测本群体下一代相符。若要评价新家系或新场区，另做对应留出。</p>
+<p>• 把预处理和调参关在训练数据内。 做缺失填补、降维或标记筛选时，先在训练集拟合，再作用到下一代。有 PCA 时，SHAP 解读的是主成分贡献。</p>
+<p>• 先统一预测目标。 这篇比的是日增重表型预测。真正用于亲本排序时，还需要明确要预测的育种值、遗传基准、固定效应处理和外部验证。</p>
+<p>• 避免用最后一代反复选参数。 可以在前两代内部试参数，再用锁定模型评价第三代。若看过结果后改了模型，应换新的测试批次评价。</p>
+<p>04</p>
+<p>中英术语</p>
+<p>梯度提升决策树 Gradient Boosted Decision Trees, GBDT<br>逐轮用树改进预测</p>
+<p>跨世代验证 Across-Generation Validation<br>用较早世代训练，评估后续世代</p>
+<p>数据泄漏 Data Leakage<br>测试期信息被训练、预处理或调参使用</p>
+<p>均方根误差 Root Mean Squared Error, RMSE<br>误差大小，单位与预测目标一致</p>
+<p>皮尔逊相关系数 Pearson Correlation Coefficient<br>衡量预测与观测的线性相关</p>
+<p>SHAP 值 Shapley Additive Explanations, SHAP Values<br>把模型输出分解为特征贡献与基准项</p>
+<p>如果模型的改动主要让图更好看，先看统一验证表。如果跨世代指标有增益，再用新一批动物确认效果能不能复现。</p>
+<p>#LightGBM #基因组预测 #机器学习 #种猪育种</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/eC8LKqbuvmX3H42y431nvA">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-002/"><span>← 较新</span><strong>换一种选育方案，长期的遗传增益、近交和成本怎么算？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-004/"><span>较早 →</span><strong>贝叶斯基因组预测，先验怎么选，没做分型的个体怎么办？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

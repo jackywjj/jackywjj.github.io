@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>贝叶斯基因组预测，先验怎么选，没做分型的个体怎么办？ · 杰克的AI实验室</title>
+  <meta name="description" content="用 BGLR 比较不同标记效应先验，再用 hibayes 演示把表型、基因型和系谱合到一次预测里。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-004/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-11-22T23:30:00.000Z">2026.11.23</time>
+      
+    </div>
+    <h1>贝叶斯基因组预测，先验怎么选，没做分型的个体怎么办？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-004/004_cover.jpg" alt="封面"></p>
+<blockquote>
+</blockquote>
+<p>即将要离开育种这个行业了，以后还有没有机会回来，我也说不准。刚入行时，遇到有意思的术语就顺手查一查，有些知识连算哪个领域都没弄明白，就这么东学一点、西学一点。最近把这些零散的笔记整理成了几篇文章，也不确定自己理解得对不对。分享出来，请熟悉这些方向的朋友帮忙指正。</p>
+<p>开源育种工具 · 03</p>
+<p>BGLR × hibayes</p>
+<p>同一批 160 头模拟后代，BRR 和 BayesB 跑出了不同的预测误差。我回头看了数据生成式：这份练习刻意让少数位点提供信号，正好能拿来观察先验假设怎样改变结果。</p>
+<p>另一个问题出现在 hibayes 的包内示例里。加上系谱之后，单步模型把预测名单扩到了 1500 个体。下面分别复跑这两件事，一次看留出误差，一次看预测覆盖。</p>
+<p>01</p>
+<p>BGLR：把 BRR 和 BayesB 放到同一个留出集</p>
+<p>BRR 给所有标记的效应同一类正态先验，强度由模型估计。BayesB 允许一部分标记效应为零，其余由重尾的边际分布描述。示例用模拟日增重，故意让一部分标记影响表型，并把第三代整批留出，在拟合时遮住这批个体的表型。</p>
+<p>在空工作目录启动 R，先安装 install.packages(“BGLR”)。下面的矩阵按个体为行、标记为列。第二、第三代的等位基因从上一代抽取，以保留代际联系。这里省略性别、窝次和批次效应，教学目标是预测 g&#x2F;日的表型。</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>set.seed(617);n &lt;- 160L;m &lt;- 240L;M0 &lt;- matrix(rbinom(n * m, 2, 0.30), nrow &#x3D; n);next_gen &lt;- function(parent) {  sire &lt;- sample.int(nrow(parent), n, replace &#x3D; TRUE);  dam &lt;- sample.int(nrow(parent), n, replace &#x3D; TRUE);  from_parent &lt;- function(index) {    draws &lt;- rbinom(n * m, 1, as.vector(parent[index, , drop &#x3D; FALSE]) &#x2F; 2);    matrix(draws, nrow &#x3D; n);  };  from_parent(sire) + from_parent(dam);};M1 &lt;- next_gen(M0);M2 &lt;- next_gen(M1);M &lt;- rbind(M0, M1, M2);colnames(M) &lt;- sprintf(“SNP%04d”, seq_len(m));generation &lt;- rep(1:3, each &#x3D; n);id &lt;- sprintf(“P%04d”, seq_len(nrow(M)));y &lt;- 850 + drop(M[, 1:10] %*% c(16, -18, 13, 21, -20, 11, 17, -15, 12, 18)) +  rnorm(nrow(M), sd &#x3D; 25);<br>test &lt;- generation &#x3D;&#x3D; 3;y_fit &lt;- y;y_fit[test] &lt;- NA_real_;M_centered &lt;- sweep(M, 2, colMeans(M[!test, , drop &#x3D; FALSE]), “-“);stopifnot(all(is.na(y_fit[test])));<br>dir.create(“bglr”, showWarnings &#x3D; FALSE);run_bglr &lt;- function(model) {  set.seed(619);  BGLR::BGLR(y &#x3D; y_fit, ETA &#x3D; list(list(X &#x3D; M_centered, model &#x3D; model)),             nIter &#x3D; 6000, burnIn &#x3D; 2000, thin &#x3D; 5, verbose &#x3D; FALSE,             saveAt &#x3D; paste0(“bglr&#x2F;“, model, “<em>“));};brr &lt;- run_bglr(“BRR”);bayes_b &lt;- run_bglr(“BayesB”);<br>score &lt;- function(pred) {  holdout &lt;- pred[test];  r &lt;- if (sd(holdout) &gt; 0) cor(holdout, y[test]) else NA_real</em>;  c(RMSE &#x3D; sqrt(mean((holdout - y[test])^2)), Pearson_r &#x3D; r);};mean_pred &lt;- rep(mean(y[!test]), length(y));print(rbind(Mean &#x3D; score(mean_pred), BRR &#x3D; score(brr$yHat),            BayesB &#x3D; score(bayes_b$yHat)));</p>
+<p>yHat 是表型尺度上的拟合或预测值。只在 test 上打分，再把结果和训练集均值这个简单基线比较。相关系数关心相对走势，RMSE 给出平均偏差的量级。一次固定种子的演示无法用来确定哪种先验普遍更好。</p>
+<p>一次复跑中，两种模型都用 160 头模拟后代打分。BRR 的 RMSE 为 34.36 g&#x2F;日，BayesB 为 28.51 g&#x2F;日。这里的数据由少数标记驱动，与 BayesB 容许稀疏效应的假设相符。判断这种模式能否外推，需要增加世代、家系与不同的模拟遗传结构。</p>
+<p>如果继续做本系列的 LightGBM 对照，同一会话运行下面两行。先确认 test 对应第三代且两个导出表的个体 ID 唯一。第 07 篇将使用原始 0&#x2F;1&#x2F;2 特征、相同留出世代与 BGLR 的 BRR 预测。</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>write.csv(data.frame(id, generation, adg &#x3D; y, M), “pig-demo.csv”, row.names &#x3D; FALSE);write.csv(data.frame(id &#x3D; id[test], brr &#x3D; brr$yHat[test]),          “brr-holdout.csv”, row.names &#x3D; FALSE);</p>
+<p>02</p>
+<p>hibayes：从个体水平预测到单步预测</p>
+<p>安装 install.packages(“hibayes”)。换用该包自带的示例数据，直接使用附带的基因型 ID 和系谱文件。个体水平模型拟合已分型个体；单步模型把系谱中的未分型个体也纳入预测。两个模型都用 BayesR 示范接口，目的是看覆盖范围。包内表型 T1 是示例字段。</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>demo &lt;- function(filename) system.file(“extdata”, filename, package &#x3D; “hibayes”);pheno &lt;- read.table(demo(“demo.phe”), header &#x3D; TRUE);plink &lt;- hibayes::read_plink(bfile &#x3D; demo(“demo”), mode &#x3D; “A”, threads &#x3D; 1);gid &lt;- as.character(plink$fam[, 2]);ped &lt;- read.table(demo(“demo.ped”), header &#x3D; TRUE, colClasses &#x3D; “character”);<br>stopifnot(ncol(ped) &#x3D;&#x3D; 3, !anyDuplicated(ped[[1]]),          nrow(plink$geno) &#x3D;&#x3D; length(gid));n_ungenotyped &lt;- length(setdiff(ped[[1]], gid));<br>individual &lt;- hibayes::ibrm(  T1 ~ sex + bwt, data &#x3D; pheno, M &#x3D; plink$geno, M.id &#x3D; gid,  method &#x3D; “BayesR”, niter &#x3D; 6000, nburn &#x3D; 2000, seed &#x3D; 621);single_step &lt;- hibayes::ssbrm(  T1 ~ sex + bwt, data &#x3D; pheno, M &#x3D; plink$geno, M.id &#x3D; gid, pedigree &#x3D; ped,  method &#x3D; “BayesR”, niter &#x3D; 6000, nburn &#x3D; 2000, seed &#x3D; 621);print(n_ungenotyped);summary(individual);summary(single_step);</p>
+<p>先核对三个计数：有表型的个体、分型个体、系谱中的个体。再在 summary(single_step) 查看预测个体数，并与系谱的唯一 ID 数核对。正式应用时，父本和母本列要按包文档的顺序和缺失约定整理。分型 ID、系谱 ID 和表型第一列的个体 ID 应使用同一命名体系。</p>
+<p>在 hibayes 3.1.0 的包内示例中，单步模型读入了 500 条表型观测，给出 1500 个个体的预测。覆盖范围扩大后，还要单独检验未分型个体预测的表现。</p>
+<p><img src="/images/articles/wechat-20261126-004/004_01.png" alt="文章配图"></p>
+<p>03</p>
+<p>避坑与验收</p>
+<p>• 先做时间切分，再做预处理和调参。 教学里保留亲缘联系来模拟预测下一代。若目标是推广到其他家系或场区，应按家系或场区再做一轮留出。</p>
+<p>• 检查采样稳定性。 迭代次数只是设置。正式比较要看模型链的轨迹与有效样本量，最好换多个种子；本篇的短链参数用于演示流程。</p>
+<p>• 报告预测覆盖与预测精度两项。 单步模型可以覆盖更多个体。要比较分型和未分型的精度，应为两组定义独立验证集，并报告各自的样本量和指标。</p>
+<p>• 留出表型保持未知。 预测目标个体的基因型和合法可用的系谱可以进入模型，拟合时先遮住它的表型再打分。</p>
+<p>04</p>
+<p>中英术语</p>
+<p>先验分布 Prior Distribution<br>拟合前对标记效应大小、稀疏程度的假设</p>
+<p>贝叶斯岭回归 Bayesian Ridge Regression, BRR<br>本文的线性标记效应基线</p>
+<p>贝叶斯 B 模型 BayesB<br>一部分标记效应为零，其余由重尾先验描述</p>
+<p>贝叶斯 R 混合模型 BayesR<br>用若干效应方差类别描述标记</p>
+<p>马尔可夫链蒙特卡洛 Markov Chain Monte Carlo, MCMC<br>用迭代采样逼近后验分布</p>
+<p>烧入期 Burn-in Period<br>采样初段，通常从后验汇总剔除</p>
+<p>单步贝叶斯回归 Single-Step Bayesian Regression<br>联合使用表型、基因型及系谱的预测</p>
+<p>分型 Genotyping<br>测得个体在遗传标记上的基因型</p>
+<p>先验决定模型如何分配标记效应，系谱决定哪些未分型个体能带着家系信息进入评估。把预测名单和留出成绩一起看，才能回答这次模型改动解决了什么问题。</p>
+<p>#基因组预测 #贝叶斯回归 #BGLR #hibayes</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/XQVwoY3KDyBYNn0sutKI8g">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-003/"><span>← 较新</span><strong>LightGBM 能帮育种预测多少，做一次跨世代对照</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-005/"><span>较早 →</span><strong>日增重和背膘厚，怎么放进同一个遗传评估模型</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

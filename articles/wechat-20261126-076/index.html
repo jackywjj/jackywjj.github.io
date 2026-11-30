@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构15｜不是所有 AI 功能都需要 Agent · 杰克的AI实验室</title>
+  <meta name="description" content="Agent只适合开放式、多步骤、依赖工具且需要动态决策的任务，简单任务应优先保留确定性。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-076/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构15｜不是所有 AI 功能都需要 Agent</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-076/076_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 15 &#x2F; 24</p>
+<p>Agent只适合开放式、多步骤、依赖工具且需要动态决策的任务，简单任务应优先保留确定性。</p>
+<p>Agent 很吸引人，因为它看起来不只是回答，而是能自己规划并完成任务。但从生产架构看，自主性从来不是免费的：每多一步推理和工具调用，就多一份延迟、费用、权限和不可预测性。</p>
+<p>SECTION 01</p>
+<p>先做准入检查</p>
+<p>Google Cloud 当前 Agent 组件指南把摘要、翻译、分类列为通常不需要 Agent 的任务。这些工作目标明确，一次模型调用或固定流程就能完成。硬要加规划循环，结果没有增加，故障面却扩大了。</p>
+<p>我会从六项判断：任务是否开放；是否依赖多个工具；步骤能否预先确定；延迟和预算是否允许多轮调用；错误是否可逆；关键动作能否设置人工审批。只有“动态决策”确实创造价值，才让 Agent 进入方案。</p>
+<p>SECTION 02</p>
+<p>三个相邻任务，三种架构</p>
+<p>把一段对话摘要成工单，一次生成就够；根据知识库回答客服问题，增加 RAG；查询订单后判断是否创建退款工单，则可以用受控 Agent。最后一种任务的重点不是“会思考”，而是能根据查询结果选择动作，并在真正退款前停下来让人确认。</p>
+<p>复杂度要与风险匹配。只读查询可以允许更多自动化，资金、权限和外部消息等副作用操作应默认收紧。工具要最小权限，参数要校验，动作要幂等，整条链路要审计。</p>
+<p>SECTION 03</p>
+<p>优先设计退出路径</p>
+<p>生产 Agent 一定会遇到无法处理的情况：工具超时、上下文不足、循环不止或判断置信度低。系统应设置步数、时间和费用上限，并能转为固定流程、人工处理或只读回答。</p>
+<p>个人观点，Agent 准入最有价值的问题不是“能不能做”，而是“如果不用自主规划，我们会失去什么”。回答不清楚，就先用简单方案。</p>
+<p>准入之后还应做一次反向验证：把 Agent 方案与固定工作流放在同一批任务上比较。除了完成率，还要看平均步骤、端到端时间、费用、需要人工纠正的比例和错误可解释性。如果自主方案只在少数边缘任务上略好，却让大多数请求变慢，可以把它作为异常处理支路，而不是默认入口。架构允许不同复杂度并存，通常比“全站 Agent 化”更稳。</p>
+<p>随着任务变化，可以逐步扩大 Agent 覆盖，而不必一次性重做所有流程。每次扩大范围，都应重新核对权限和失败代价；如果新能力无法稳定带来更高完成率，就退回原来的确定性路径。</p>
+<p>这也是控制技术债的起点。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　一次调用能完成的任务，不要强行 Agent 化。</p>
+<p><strong>02</strong>　用开放性、工具依赖、延迟、预算、风险和审批做准入。</p>
+<p><strong>03</strong>　副作用越大，自主权限越小。</p>
+<p><strong>04</strong>　给循环设置步数、时间和费用上限。</p>
+<p><strong>05</strong>　先设计降级和人工接管，再开放自动执行。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/HpQb74pqatuQbwvVDFl7Aw">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

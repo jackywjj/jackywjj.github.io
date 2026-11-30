@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构11｜生成式 AI 要管理哪些资产？ · 杰克的AI实验室</title>
+  <meta name="description" content="生成式AI上线的不是一个模型，而是提示、链、索引、知识、评估集与安全策略组成的可重现资产集合。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-086/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构11｜生成式 AI 要管理哪些资产？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-086/086_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 11 &#x2F; 24</p>
+<p>生成式AI上线的不是一个模型，而是提示、链、索引、知识、评估集与安全策略组成的可重现资产集合。</p>
+<p>传统模型上线时，我们习惯问“哪个模型版本”。生成式 AI 应用里，这个问题远远不够。同一个模型，只要提示模板、检索索引或安全规则变了，用户得到的答案就可能完全不同。</p>
+<p>SECTION 01</p>
+<p>上线对象是一组资产</p>
+<p>一个常见知识助理至少包含：系统提示、任务链定义、基础模型与参数、嵌入模型、切分策略、向量索引、源知识库、评估集和安全策略。如果做过微调，还会增加数据集与适配器。Google Cloud 的生成式 AI 生命周期指南也把这些组件视为需要独立开发、部署和运营的制品。</p>
+<p>难点在于它们互相耦合。换嵌入模型通常要重建索引；修改切分策略会改变召回；模型升级可能让原提示失效；知识库更新又会改变最终答案。只记录应用代码版本，无法重现某次线上行为。</p>
+<p>SECTION 02</p>
+<p>用发布清单建立组合版本</p>
+<p>我建议为每次发布生成一份组合清单：列出所有资产的唯一版本、来源、评估结果和负责人。线上日志再记录这份组合版本，而不是散落的十几个编号。这样收到错误反馈时，团队能恢复当时的提示、模型、索引和安全策略。</p>
+<p>资产的生命周期也不同。模型可能按月升级，知识每天更新，提示每周调整，安全策略随风险立即变更。发布流水线不能假定它们同步变化，而应针对每类资产设置测试，再用端到端评估检查组合效果。</p>
+<p>SECTION 03</p>
+<p>资产越多，边界越要清楚</p>
+<p>并不是所有内容都塞进同一个注册表。大文件和索引放对象存储或数据库，元数据系统保存引用关系；敏感知识要有权限和保留策略；评估集要防止被开发过程“做熟”，否则分数会越来越好，真实效果未必提高。</p>
+<p>生成式 AI 的工程复杂度，很多时候不在模型本身，而在资产之间的关系。要好好的去做这个事情，关键是保证任何线上答案都能追溯到当时那一整套组合。</p>
+<p>可以把资产分成三种级别：直接影响回答的运行资产、用于验证质量的评估资产、用于解释与治理的元数据。三者存储方式可以不同，但引用关系必须一致。发布失败时，系统要知道应该退回整套运行组合，还是只撤销一批知识。边界越清楚，团队越不容易在紧急情况下误删、误换或留下半新半旧的状态。</p>
+<p>对组合版本还应设置保留周期，确保正在运行和能够回滚的版本不会被后台清理任务提前删除。资产进入归档前，先检查是否仍被线上流量、离线评估或合规记录引用。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　把提示、链、模型、索引、知识和策略都视为生产资产。</p>
+<p><strong>02</strong>　用组合清单描述一次发布，避免只记录模型版本。</p>
+<p><strong>03</strong>　为不同资产设置独立生命周期和质量门禁。</p>
+<p><strong>04</strong>　保存资产间依赖关系，让线上行为可以重现。</p>
+<p><strong>05</strong>　保护评估集与敏感知识，版本管理不能替代权限治理。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/5wry9dW60njieRPlofvWqQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

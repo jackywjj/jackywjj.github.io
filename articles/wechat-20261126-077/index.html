@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我从互联网转到育种，发现了些优化思路 · 杰克的AI实验室</title>
+  <meta name="description" content="从猪的基因组育种谈到互联网系统里的回归建模和多目标优化：两者真正相通的，是定义目标、看清约束、用数据验证。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-077/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-09-29T00:00:00.000Z">2026.09.29</time>
+      
+    </div>
+    <h1>我从互联网转到育种，发现了些优化思路</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-077/077_cover.jpg" alt="封面"></p>
+<p>“</p>
+<p>算法帮我们看清选择📌 本文看点</p>
+<p>01</p>
+<p>育种里的多目标</p>
+<p>02</p>
+<p>互联网系统的取舍</p>
+<p>03</p>
+<p>模型与业务决策</p>
+<p>最近学猪育种，我发现以前做互联网时学的统计、建模和优化，并没有白学。这里说的“基因育种”，我主要指基因组选择，不是基因编辑。乍一看，基因组育种和分布式系统八竿子打不着；往深里看，它们都在回答同一件事：目标不止一个，数据又不完美，怎么做出更合适的选择？</p>
+<p><img src="/images/articles/wechat-20261126-077/077_01.jpg" alt="文章配图"></p>
+<p>01</p>
+<p>BREEDING</p>
+<h3 id="育种不是单项指标越高越好"><a href="#育种不是单项指标越高越好" class="headerlink" title="育种不是单项指标越高越好"></a>育种不是单项指标越高越好</h3><p>先把两个容易混在一起的概念分开。给猪调整饲料里的矿物质比例，是营养配方和饲养管理；根据表型、系谱和基因组信息评估遗传潜力，再选留种猪，才是遗传育种。两件事能一起服务于生产目标，但不是一回事。还有，比如钾在猪营养分类里属于常量矿物质，铁才属于微量矿物质，不能把钾叫作微量元素。</p>
+<p>如果我们研究的是“日粮里的营养配比怎样影响生长、肉质和成本”，可以先用试验数据拟合响应关系，再由优化算法在营养需求、成本等约束下寻找折中方案。回归模型负责预测，优化器负责筛选；NSGA-II 这类方法可以给出一组目标间的权衡方案，但不能只凭算法名就说它是某个猪种的现成答案。猪饲料配方本身就有多目标优化研究；这仍属于营养配方优化，不等于基因育种，更不能只靠相关数据就断言某种元素必然造成某种肉质结果。</p>
+<p>我看到过一项巴克夏与长白、约克夏、杜洛克三元杂交猪的对照研究：研究样本中，巴克夏肉的钾和镁较高；但铁含量没有显著差异，钠、铜、锌、磷等指标又是另一组更高。这个结果很有意思，却不能直接推成“所有黑猪的钾、铁都更高”。它说明品种可能影响肉质与成分，也提醒我们结论有边界：样本、饲料、日龄、肌肉部位和测量条件都得看。</p>
+<p>基因组选择也不是找到一个“好基因”就结束了。它会结合许多基因组标记、表型记录和亲缘信息，估计个体的基因组育种值。不同品种和群体的遗传背景不一样，模型还要用合适的参考群体训练、验证。最后看的是一组性状：生长、饲料效率、繁殖、健康和肉质之间怎么取舍，而不是某个数越高就越好。</p>
+<p>02</p>
+<p>INTERNET</p>
+<h3 id="互联网系统也在找平衡"><a href="#互联网系统也在找平衡" class="headerlink" title="互联网系统也在找平衡"></a>互联网系统也在找平衡</h3><p>这跟互联网里的多目标优化很像。先说集群调度：业务要把服务放到合适的机器上，既要满足 CPU、内存等硬约束，也希望资源利用率、延迟和成本都不错。Kubernetes 调度器官方描述的基本步骤是先过滤不符合条件的节点，再给可行节点评分。我们可以额外用回归模型预测负载或延迟，但不能把“预测模型”和调度器本身混为一谈。</p>
+<p>再看推荐系统。点击率高，不一定成交额高；短期转化好，也未必让用户长期满意。RecSys 2019 有一项电商推荐研究，专门讨论同时优化 GMV 和点击率。多目标优化给出的往往不是一个万能答案，而是一组权衡方案：当业务目标变化时，选择也应该跟着变。</p>
+<p>第三个例子是灰度发布。新版本先给一小部分流量使用，再和旧版本对照错误率、延迟等指标，决定继续放量还是回滚。这里的核心是控制风险、设计对照和看数据；回归模型可以辅助分析指标变化，但灰度实验本身不是回归算法。</p>
+<p>03</p>
+<p>TAKEAWAY</p>
+<h3 id="模型给选择，业务做取舍"><a href="#模型给选择，业务做取舍" class="headerlink" title="模型给选择，业务做取舍"></a>模型给选择，业务做取舍</h3><p>所以我现在理解，育种和互联网真正相通的，不是把遗传算法、回归模型这些名词搬来搬去，而是一套做事方法：先讲清目标，再收集可靠数据、校正干扰因素，明确几个目标之间的冲突，最后拿真实结果验证模型。算法负责帮我们看清选择，业务负责决定愿意为哪个目标付出什么代价。</p>
+<p>从互联网转到育种学习，我觉得旧知识有了新用处。无论是选种、配方，还是给系统分配资源、给用户做推荐，最怕的都是只盯一个指标，然后把它当成全部答案。</p>
+<p>最后回顾一下当初学习P8架构师、百万数据架构师花的白花花的银子，没想到时至今日还能让我从一个完全全新的行业里体会到当时的几个算法，还好当时课程有完全备份，下一步回去蒸馏一下。</p>
+<p>我会继续分享数字化建设、数字化运营、数字化产品和数字化管理的一线思考，欢迎关注“玩AI的杰克”。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/QPrTQgOGCbReZRnTN6_EEw">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-075/"><span>← 较新</span><strong>需求说「很简单」</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-078/"><span>较早 →</span><strong>AI 省下的时间，为什么反而更累？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

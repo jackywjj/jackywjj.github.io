@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>集团IT用WorkBuddy，这12个Skill怎么分工？ · 杰克的AI实验室</title>
+  <meta name="description" content="按需求、架构、原型、接口、SQL和排障梳理12个Skill，看看集团IT如何为WorkBuddy安排具体任务，以及哪些流程需要适配。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-015/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-11-12T00:00:00.000Z">2026.11.12</time>
+      
+    </div>
+    <h1>集团IT用WorkBuddy，这12个Skill怎么分工？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-015/015_cover.jpg" alt="封面"></p>
+<p>集团IT的工作很难只用“写代码”概括。需求要问清楚，系统边界要划清楚，接口要对齐，出了问题还要沿着日志找原因。</p>
+<p>所以，给WorkBuddy配Skill，要顺着这些工作环节来选。今天要写方案，就看文档；要接系统，就先看接口；要查故障，就先找复现证据。</p>
+<p>这篇整理了12个Skill，按需求、架构、原型、连接、SQL、排障和团队复用来分工。你可以把它当一张选择地图，按眼前的任务挑着看。</p>
+<p>01　先看看，你的工作卡在哪儿</p>
+<p>1．需求和约束零散，需要形成技术方案与可执行实施计划。</p>
+<p>2．系统边界不清，需要梳理后端模块、职责与依赖。</p>
+<p>3．业务想法需要变成可讨论的后台或看板原型。</p>
+<p>4．接口规则不统一，内部API还需要封装为MCP工具。</p>
+<p>5．慢查询需要结合SQL、表结构和执行计划审阅。</p>
+<p>6．功能异常需要定位证据，本地Web应用需要按步骤检查。</p>
+<p>7．团队需要查找、审阅和沉淀可复用Skill。</p>
+<p><img src="/images/articles/wechat-20261126-015/015_01.png" alt="文章配图"></p>
+<p>02　这些Skill，各管哪一段</p>
+<p>frontend-design、find-skills、skill-scanner有WorkBuddy官网介绍；文档和MCP条目来自anthropics&#x2F;skills，接口、架构与SQL条目来自wshobson&#x2F;agents，计划和排障条目来自obra&#x2F;superpowers。可在GitHub按仓库名和Skill原名查找。</p>
+<p>官网介绍的条目可先到技能市场按原名查找。开源包可通过“添加技能→上传技能”导入，但Superpowers关联流程、Claude专用命令和子Skill调用需要逐项适配，不能只看导入成功。</p>
+<p>这些名称与用途已核对公开说明；第三方包尚未在WorkBuddy逐项实测。下面的“示例”用于说明任务怎么交代，不表示已经取得相应结果。</p>
+<p>需求与实施计划</p>
+<p>先写清为什么做、改到哪里、怎样验收，再把任务拆到可执行的粒度。</p>
+<p>01 doc-coauthoring</p>
+<p>开源候选，需适配</p>
+<p>解决什么：技术方案、需求及决策文档协作。</p>
+<p>怎么用：导入后提供背景、读者和模板，逐节梳理并检查可读性。</p>
+<p>示例：整理集团报表平台方案，写清系统边界与验收条件。</p>
+<p>02 writing-plans</p>
+<p>开源候选，需适配</p>
+<p>解决什么：将已确认需求拆成实施任务。</p>
+<p>怎么用：提供需求、代码范围和验收条件，先只输出计划。</p>
+<p>示例：拆解领料审批改造的文件、步骤和验证项。</p>
+<p>后端架构</p>
+<p>架构讨论要有现有系统和约束作依据，先把模块职责、依赖方向与测试边界说清楚。</p>
+<p>03 architecture-patterns</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：后端分层、领域边界和依赖关系。</p>
+<p>怎么用：提供现有结构与目标，比较适合的分层方案。</p>
+<p>示例：梳理猪只档案、生产事件、经营报表的模块职责。</p>
+<p>页面原型</p>
+<p>原型适合把想法摆出来讨论。先确认流程与字段，再决定后面的开发。</p>
+<p>04 frontend-design</p>
+<p>WorkBuddy官网介绍</p>
+<p>解决什么：后台、看板和页面原型。</p>
+<p>怎么用：说明用户、页面目标、字段及风格，生成可预览页面。</p>
+<p>示例：制作集团多猪场经营看板演示稿。</p>
+<p>API与连接</p>
+<p>API设计负责接口规则，MCP开发负责把能力封装出来。实际授权、服务部署和访问控制仍需要工程实现。</p>
+<p>05 mcp-builder</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：自有系统的MCP服务开发。</p>
+<p>怎么用：提供API文档与权限要求，完成开发部署后再接入。</p>
+<p>示例：设计只读查询猪场周报的MCP工具。</p>
+<p>06 api-design-principles</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：REST&#x2F;GraphQL接口规范与审阅。</p>
+<p>怎么用：提供接口草案，检查资源、分页、版本与错误格式。</p>
+<p>示例：规范猪只档案查询和生产事件列表接口。</p>
+<p>SQL性能</p>
+<p>慢查询要看数据库类型、数据量和真实执行计划，建议先在测试环境比较。</p>
+<p>07 sql-optimization-patterns</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：执行计划与索引方案分析。</p>
+<p>怎么用：提供数据库类型、SQL、结构和计划，先出建议再测试。</p>
+<p>示例：分析月度物资报表慢查询，比较索引方案。</p>
+<p>排障与验证</p>
+<p>先分清“能复现什么”“掌握哪些证据”和“还缺什么”，再验证修改是否解决了原问题。</p>
+<p>08 webapp-testing</p>
+<p>开源候选，需配置环境</p>
+<p>解决什么：本地Web应用功能检查。</p>
+<p>怎么用：配置Playwright，提供本地测试应用和验收步骤。</p>
+<p>示例：检查领料表单必填校验并保存截图。</p>
+<p>09 systematic-debugging</p>
+<p>开源候选，需适配</p>
+<p>解决什么：按复现、证据和假设定位故障。</p>
+<p>怎么用：提供复现步骤、日志及近期变更，逐个验证假设。</p>
+<p>示例：定位同步任务漏数据发生在哪个处理环节。</p>
+<p>团队Skill管理</p>
+<p>当某个流程反复出现，可以考虑沉淀为Skill。找得到、看过风险和实际可用，是三个不同的判断。</p>
+<p>10 skill-creator</p>
+<p>开源候选，需适配</p>
+<p>解决什么：将固定工作流程写成可复用Skill。</p>
+<p>怎么用：定义输入输出、步骤和边界，用样例检查再迭代。</p>
+<p>示例：起草集团IT周报整理Skill并设计样例验证。</p>
+<p>11 find-skills</p>
+<p>WorkBuddy官网介绍</p>
+<p>解决什么：按需求寻找与比较Skill候选。</p>
+<p>怎么用：按官网名称查找，描述任务和需要的输出。</p>
+<p>示例：为文档整理需求比较候选与依赖。</p>
+<p>12 skill-scanner</p>
+<p>WorkBuddy官网介绍</p>
+<p>解决什么：安装前查看依赖、硬编码和脚本风险。</p>
+<p>怎么用：按官网名称查找，在安装前审阅目标技能包。</p>
+<p>示例：检查待引入Skill有无外发或不必要写入行为。</p>
+<p>03　先选眼前能用上的</p>
+<p>如果现在只能挑几个，我会先看doc-coauthoring、frontend-design和systematic-debugging，分别对应说明白、看得见、查得清。需要实际连系统时，再投入API和MCP开发。</p>
+<p>writing-plans、systematic-debugging和skill-creator带有上游环境或流程约定，使用前需要适配。SQL条目中的建索引、维护库等示例，也不能直接变成生产操作。Skill Scanner只能辅助审阅，不是安全认证。</p>
+<p>对集团IT来说，一项任务是否完成，最终还是看需求、代码、接口和验证证据能不能对上。让WorkBuddy参与其中，也沿着这条线检查。</p>
+<p>之前的WorkBuddy系列教程</p>
+<p>如果你刚开始用WorkBuddy，安装配置、任务怎么说清楚、Skill怎么用，可以回看我之前整理的17篇系列教程，按自己需要的部分挑着看，以下是文章链接。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzUzNjkxOTYxMg==&scene=1&album_id=4735560023278665734&count=10#wechat_redirect">WorkBuddy从安装到工作流</a></p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/T_LEphbVr6ZiEseeBEp33g">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/agent-loop-task-design/"><span>← 较新</span><strong>上｜你以为在用 Agent，其实自己才是那个工作流</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-016/"><span>较早 →</span><strong>从反思到协作与治理，重新看一遍业务</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

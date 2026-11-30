@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>日增重和背膘厚，怎么放进同一个遗传评估模型 · 杰克的AI实验室</title>
+  <meta name="description" content="用模拟种猪的双性状记录和加性关系矩阵拟合 sommer，区分表型相关、遗传相关和育种值。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-005/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-11-22T00:00:00.000Z">2026.11.22</time>
+      
+    </div>
+    <h1>日增重和背膘厚，怎么放进同一个遗传评估模型</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-005/005_cover.jpg" alt="封面"></p>
+<blockquote>
+</blockquote>
+<p>即将要离开育种这个行业了，以后还有没有机会回来，我也说不准。刚入行时，遇到有意思的术语就顺手查一查，有些知识连算哪个领域都没弄明白，就这么东学一点、西学一点。最近把这些零散的笔记整理成了几篇文章，也不确定自己理解得对不对。分享出来，请熟悉这些方向的朋友帮忙指正。</p>
+<p>开源育种工具 · 02</p>
+<p>sommer</p>
+<p>我从模拟数据里遮住了 45 头猪的背膘记录，日增重继续保留。两套模型要回答一个具体问题：在同一批没有背膘记录的个体上，加入日增重后，背膘育种值估计有没有变准？</p>
+<p>这次用 sommer 复跑，两套模型都收敛才开始对照。还有一个容易混淆的接口细节：这个求解路径里，传给模型的是关系矩阵的逆。</p>
+<p>01</p>
+<p>造一份知道遗传相关的练习数据</p>
+<p>下面有 30 头互不相关的父本，每头父本对应 12 个后代，母本各不相同且互不相关。由此构造一个简化的加性关系矩阵：对角线是 1，同父半同胞之间是 0.25，其余是 0。两个性状用标准差尺度模拟，设定遗传相关为 0.45，残差暂设为独立。真实群体的遗传相关和这个模拟值没有直接关系。</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>set.seed(517);n &lt;- 360L;id &lt;- sprintf(“P%03d”, seq_len(n));sire &lt;- rep(seq_len(30), each &#x3D; 12);batch &lt;- factor(rep(1:4, length.out &#x3D; n));<br>A &lt;- 0.25 * outer(sire, sire, “&#x3D;&#x3D;”) + 0.75 * diag(n);dimnames(A) &lt;- list(id, id);G &lt;- matrix(c(1, 0.45, 0.45, 1), nrow &#x3D; 2);u &lt;- t(chol(A)) %<em>% matrix(rnorm(2 * n), nrow &#x3D; n) %</em>% chol(G);wide &lt;- data.frame(  id &#x3D; id, batch &#x3D; batch,  ADG &#x3D; u[, 1] + 0.2 * as.integer(batch) + rnorm(n),  BF &#x3D; u[, 2] - 0.15 * as.integer(batch) + rnorm(n));hold &lt;- seq(4, n, by &#x3D; 8);truth_bf &lt;- setNames(wide$BF[hold], id[hold]);wide$BF[hold] &lt;- NA_real_;</p>
+<p>这里把每个性状的记录存成一行。这样即使背膘缺测，同一头猪的日增重记录还能参与联合模型。真实项目中的关系矩阵应由核验过的系谱或基因型构造；本篇的半同胞公式仅对应上面的假设。</p>
+<p>02</p>
+<p>先跑单性状，再跑双性状</p>
+<p>安装 install.packages(“sommer”)。本例在 4.5.27 上运行，使用 mmes()、vsm() 和 mmes_control()。若本地包没有 mmes_control()，先升级到带此接口的版本，再对照随包教程。矩阵传入 Henderson 方程求解时使用逆矩阵，并明确标注。</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>library(sommer);packageVersion(“sommer”);Ainv &lt;- chol2inv(chol(A));dimnames(Ainv) &lt;- dimnames(A);attr(Ainv, “inverse”) &lt;- TRUE;stopifnot(identical(rownames(Ainv), id), identical(colnames(Ainv), id));<br>long &lt;- rbind(  data.frame(id &#x3D; wide$id, batch &#x3D; wide$batch,             trait &#x3D; “ADG”, value &#x3D; wide$ADG),  data.frame(id &#x3D; wide$id, batch &#x3D; wide$batch,             trait &#x3D; “BF”, value &#x3D; wide$BF));long &lt;- subset(long, !is.na(value));long$trait &lt;- factor(long$trait, levels &#x3D; c(“ADG”, “BF”));long$id &lt;- factor(long$id, levels &#x3D; id);control &lt;- mmes_control(formulation &#x3D; “henderson”,                        convergence &#x3D; list(maxIters &#x3D; 80L));<br>single &lt;- mmes(value ~ batch, random &#x3D; ~ vsm(ism(id), Gu &#x3D; Ainv),               rcov &#x3D; ~ units, data &#x3D; subset(long, trait &#x3D;&#x3D; “BF”),               control &#x3D; control);joint &lt;- mmes(value ~ trait * batch,              random &#x3D; ~ vsm(usm(trait), ism(id), Gu &#x3D; Ainv),              rcov &#x3D; ~ vsm(dsm(trait), ism(units)),              data &#x3D; long, control &#x3D; control);<br>print(c(single &#x3D; single$convergence, joint &#x3D; joint$convergence));print(summary(joint)$varcomp);print(covmatrix_mmes(joint, 1)$correlation);print(head(joint$uList[[1]]));</p>
+<p>usm(trait) 让模型估计两性状的遗传方差和协方差，dsm(trait) 允许两性状的残差方差不同，同时固定残差协方差为零。遗传相关是遗传协方差除以两个遗传标准差的乘积。模拟真值写成 0.45，一轮样本估计会波动。查看随机效应输出时，先核对性状和个体标签，再把个体加性随机效应读作该性状的育种值估计。本示例的结果用标准差尺度表达。</p>
+<p>两模型收敛后，取出背膘被遮住的个体，用同一批模拟真实育种值打分：</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p>stopifnot(isTRUE(single$convergence), isTRUE(joint$convergence));eval_id &lt;- names(truth_bf);true_bv &lt;- u[match(eval_id, id), 2];score &lt;- function(pred) {  c(RMSE &#x3D; sqrt(mean((pred - true_bv)^2)), Pearson_r &#x3D; cor(pred, true_bv));};print(rbind(single &#x3D; score(single$uList[[1]][eval_id, 1]),            joint &#x3D; score(joint$uList[[1]][eval_id, “BF”])));</p>
+<p>一次复跑的遗传相关估计约为 0.40。对 45 个留出个体，单性状、双性状的育种值 RMSE 分别约为 0.98、0.94。真实数据通常没有可直接读取的真实育种值，需要事先约定验证材料和指标。</p>
+<p><img src="/images/articles/wechat-20261126-005/005_01.png" alt="文章配图"></p>
+<p>03</p>
+<p>避坑与验收</p>
+<p>• 区分表型与遗传相关。<br>cor(ADG, BF) 会混入同期管理条件和残差相关。联合模型通过关系矩阵和固定效应分别处理这些来源，结论要连同模型假设一起读。</p>
+<p>• 确认矩阵和模型项配对。 行列名用于记录顺序，此外要核对传入求解器的是关系矩阵还是其逆。误传时，代码通过矩阵维度检查依然可能给出有问题的估计。</p>
+<p>• 区分育种值和表型预测。 对留出的背膘，预测表型时要加回对应批次固定效应，再与 truth_bf 按同一个 ID 比较。若评估的是育种值，本模拟可直接把两模型的背膘 EBV 与模拟真值<br>u[, 2] 比较。两种指标的目标不同。</p>
+<p>• 查方差边界和收敛。 相关贴近 ±1、某个方差贴近零、迭代未收敛，都值得回查数据量与模型结构。真实记录如果存在同窝、重复测定或同批残差相关，应在验证设计和模型中考虑。</p>
+<p>04</p>
+<p>中英术语</p>
+<p>多性状混合模型 Multi-Trait Mixed Model<br>同时估两个及以上性状的模型</p>
+<p>加性遗传关系矩阵 Additive Genetic Relationship Matrix<br>描述个体之间预期共享的加性遗传关系</p>
+<p>遗传协方差 Genetic Covariance<br>两性状加性遗传效应共同变动的程度</p>
+<p>遗传相关 Genetic Correlation<br>标准化后的遗传协方差</p>
+<p>估计育种值 Estimated Breeding Value, EBV<br>个体加性遗传效应的估计</p>
+<p>限制最大似然 Restricted Maximum Likelihood, REML<br>估计方差组分的一种方法</p>
+<p>联合分析能提供过去单性状结果里看不到的遗传相关。下一步，把单性状与双性状的留出结果放到同一个表里，再决定多测一个性状值不值得。</p>
+<p>#种猪育种 #遗传评估 #sommer #多性状分析</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/BpJH_4OQrEHEtj7u2QO21Q">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-004/"><span>← 较新</span><strong>贝叶斯基因组预测，先验怎么选，没做分型的个体怎么办？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-006/"><span>较早 →</span><strong>用 GEMMA 跑 GWAS，从关系矩阵到关联结果</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

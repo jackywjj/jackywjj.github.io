@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构18｜Agent 记忆不等于聊天记录 · 杰克的AI实验室</title>
+  <meta name="description" content="会话状态、长期记忆、RAG知识库和用户画像职责不同，必须分别定义读写、权限、保留与删除边界。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-068/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-07T00:00:00.000Z">2026.10.07</time>
+      
+    </div>
+    <h1>AI架构18｜Agent 记忆不等于聊天记录</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-068/068_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 18 &#x2F; 24</p>
+<p>会话状态、长期记忆、RAG知识库和用户画像职责不同，必须分别定义读写、权限、保留与删除边界。</p>
+<p>为了让 Agent “记住用户”，最直接的做法是把全部聊天历史塞回上下文。短期看很有效，时间一长，费用、延迟和错误信息一起增长。更麻烦的是，系统说不清哪些内容应该长期保留，用户又怎样修改或删除。</p>
+<p>SECTION 01</p>
+<p>四类信息不要混在一起</p>
+<p>短期状态服务于当前任务，例如已选商品、工具执行进度和等待确认的动作；长期记忆保存跨会话仍有价值的偏好或事实；RAG 知识库属于组织内容，不等于某个用户的记忆；用户画像则通常来自明确业务字段和授权数据。</p>
+<p>Google Cloud 的 Agent 组件指南建议区分会话内状态与跨会话记忆，并尽量让运行时保持无状态，把持久信息放到外部存储。这样扩容和故障恢复更简单，也能对数据实施独立权限和保留策略。</p>
+<p>SECTION 02</p>
+<p>记住之前，先定义写入规则</p>
+<p>模型不能自行决定把所有对话都变成永久事实。用户随口说“最近在上海”，不等于永久所在地；模型一次错误总结，更不该污染未来会话。长期记忆应有来源、置信度、更新时间和可撤销性，重要内容最好让用户确认。</p>
+<p>读取也要最小化。当前任务只需要语言偏好，就不必加载历史订单和完整对话。按需召回可以减少上下文噪声，也降低敏感信息泄露风险。存储侧则要支持按用户隔离、保留期限、导出和删除。</p>
+<p>SECTION 03</p>
+<p>记忆失效同样需要治理</p>
+<p>长期记忆会过期。职位、地址、偏好和授权关系都可能变化。系统要允许新事实覆盖旧事实，并记录冲突处理。找不到可靠信息时，Agent 应该重新询问，而不是把模糊记忆说成确定事实。</p>
+<p>Macro 的 Google Cloud 客户材料讨论了跨时间个性化与行动能力。这是供应商公开案例，不能据此推断所有效果，但它说明记忆一旦进入产品，就不只是上下文技巧，而是完整的数据治理问题。</p>
+<p>记忆质量也需要评估。可以检查系统保存了什么、调用时是否相关、是否引用过期信息，以及用户纠正后能否立即生效。仅以“召回了多少历史”作为指标，会鼓励系统记住过多内容。更合理的目标是用尽可能少、足够可信的信息改善当前任务，同时不给用户带来被过度监视的感觉。</p>
+<p>产品界面也应让用户知道系统记住了什么，并提供直接的纠正、关闭与清理入口，而不是把控制权藏在隐私条款里。透明的记忆管理本身就是信任设计的一部分。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　分开短期状态、长期记忆、知识库和用户画像。</p>
+<p><strong>02</strong>　长期记忆要有来源、时间、置信度和确认机制。</p>
+<p><strong>03</strong>　按任务最小化读取，不要默认回灌全部历史。</p>
+<p><strong>04</strong>　支持隔离、保留、导出、纠正和删除。</p>
+<p><strong>05</strong>　记忆不可靠时重新询问，不要把推断写成事实。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/72I4YVWtxfQZT_ZHO0r3jw">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-067/"><span>← 较新</span><strong>WorkBuddy进猪场，先别让AI诊病</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-069/"><span>较早 →</span><strong>AI架构17｜MCP 为什么不是万能连接器？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

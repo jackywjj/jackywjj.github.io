@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>同样长得快，为什么育种值可能不一样？ · 杰克的AI实验室</title>
+  <meta name="description" content="育种值不是一头猪当前的体重或日增重，而是在多头猪、多种性状和亲缘信息中，估计它能遗传给后代的那部分差异。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-096/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-09-18T00:00:00.000Z">2026.09.18</time>
+      
+    </div>
+    <h1>同样长得快，为什么育种值可能不一样？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-096/096_cover.jpg" alt="封面"></p>
+<p>假设有两头猪，日增重都差不多。它们的育种值会一样吗？</p>
+<p>不一定。</p>
+<p>因为日增重是我们看到的“成绩”，育种值要估计的，却是这份成绩里有多少来自可遗传的差异，又有多少来自饲料、批次、日龄、环境和偶然波动。说得再简单一点：<strong>EBV 不是在问这头猪现在表现多好，而是在问它有多大可能把某种优势传给下一代。</strong></p>
+<p><img src="/images/articles/wechat-20261126-096/096_01.png" alt="文章配图"></p>
+<h2 id="第一步：先把一头猪放进三维数据里"><a href="#第一步：先把一头猪放进三维数据里" class="headerlink" title="第一步：先把一头猪放进三维数据里"></a>第一步：先把一头猪放进三维数据里</h2><p>上面这张图用了一个很直观的结构：个体 × 性状 × 时间。</p>
+<p>先看“个体”。每头猪有自己的耳号、性别、品种、父母和出生批次。这里要注意，性别不是每天重新测一次的数据，它更像贴在这头猪身上的固定标签。</p>
+<p>再看“性状”。我们可能关心体重、日增重、背膘、采食量、饲料效率和繁殖表现。不同性状的单位不一样，遗传规律也不一样，不能混成一个简单的平均分。</p>
+<p>最后看“时间”。体重和采食量可以连续记录；背膘通常在规定日龄、体重或测定节点采集；日增重往往是用一段时间内的体重变化算出来的。所以三维结构是成立的，但不能理解成“所有指标每天都测一次”。</p>
+<p><img src="/images/articles/wechat-20261126-096/096_02.jpg" alt="文章配图"></p>
+<p>有了这三层数据，我们才不只是看某一天，而是能看到很多头猪在相同和不同条件下，表现出了怎样的差异。</p>
+<h2 id="第二步：先做公平比较，再找遗传信号"><a href="#第二步：先做公平比较，再找遗传信号" class="headerlink" title="第二步：先做公平比较，再找遗传信号"></a>第二步：先做公平比较，再找遗传信号</h2><p>真正计算 EBV 时，常用的方法叫 BLUP。名字听起来有点学术，其实它在做两件事：<strong>先把可以解释的环境影响摆到明面上，再利用亲缘关系综合判断遗传差异。</strong></p>
+<p>比如，同样的日增重，来自不同日龄、不同性别、不同批次和不同饲养条件，含义并不完全一样。模型会先考虑这些系统性影响，尽量让动物站在更公平的比较线上。</p>
+<p>如果存在重复记录，一种常见的理解方式是：</p>
+<blockquote>
+</blockquote>
+<p>一次观测 &#x3D; 已知环境影响 + 可遗传差异 + 个体长期环境影响 + 临时误差</p>
+<p>接着，模型还会看它的父母、同胞和后代。因为一头猪的自身记录有限，但亲属之间共享一部分遗传信息。现在有了基因组数据，还可以用 DNA 标记计算动物之间更真实的遗传相似度。</p>
+<p>这就是为什么两头猪的实测成绩相近，EBV 仍可能不同。它们经历的环境不同，家系提供的信息不同，数据的多少和质量也不同。BLUP 不是简单平均，而是在整个群体里“借信息”，再估计每头猪可遗传的那部分差异。</p>
+<p><img src="/images/articles/wechat-20261126-096/096_03.jpg" alt="文章配图"></p>
+<h2 id="第三步：得到的不是一个总分，而是一组-EBV"><a href="#第三步：得到的不是一个总分，而是一组-EBV" class="headerlink" title="第三步：得到的不是一个总分，而是一组 EBV"></a>第三步：得到的不是一个总分，而是一组 EBV</h2><p>一头猪不会只有一个笼统的育种值。它可能同时有日增重 EBV、背膘 EBV、采食量 EBV、产仔数 EBV，每个结果还应配一个准确度。</p>
+<p>这里有三个容易误解的地方。</p>
+<p>第一，EBV 的零点是评价体系设定的遗传基准，不是“没有遗传价值”。第二，正数也不一定永远更好，方向要看性状和育种目标。第三，准确度越高，说明这个估计越稳定；年轻动物的数据少，后续加入自身、亲属或后代记录后，EBV 还会更新。</p>
+<p>如果父母双方都有 EBV，在加性遗传的简化解释下，后代的预期育种值大约是父母 EBV 的平均值。换句话说，两头公猪分别与遗传水平接近的母猪群配种，两组后代的平均差异，预期约为两头公猪 EBV 差异的一半。但这说的是群体平均，不是在保证某一头后代一定达到某个数。</p>
+<p><img src="/images/articles/wechat-20261126-096/096_04.jpg" alt="文章配图"></p>
+<h2 id="育种值最后是拿来做什么的？"><a href="#育种值最后是拿来做什么的？" class="headerlink" title="育种值最后是拿来做什么的？"></a>育种值最后是拿来做什么的？</h2><p>最直接的用途当然是选种：在同一评价体系里，更可靠地比较后备猪和种公猪。但它不只是一个排行榜。</p>
+<p>实际工作中，我们还会把多个性状按育种目标和经济价值组合成选择指数。生长快不快、饲料省不省、胴体表现怎么样、繁殖能力好不好，权重可以不同。配种时还要把亲缘关系放进来，在获得遗传进展的同时控制近交风险。</p>
+<p>所以，EBV 真正带来的好处，是把“看起来不错”变成“有数据依据的长期选择”。它让我们不再只凭一头猪今天的外观或一次测定做决定，而是观察整个群体、多代数据和可遗传趋势。</p>
+<p>从数字化角度看，这件事还有一个很重要的提醒：模型只是最后一步。耳号准不准、测定是否一致、批次和环境有没有记录、系谱能不能连起来，才是前面的地基。数据基础不稳，再漂亮的算法也算不出可靠的育种值。</p>
+<p>我会继续分享数字化建设、数字化运营、数字化产品和数字化管理的一线思考，欢迎关注「玩AI的杰克」。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/2I_Yifq7Vv1srlZdAsEopg">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-097/"><span>← 较新</span><strong>为什么技术人员更适合做新媒体运营？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-099/"><span>较早 →</span><strong>GPT Image 2.5 不是一个模型，我差点看错了升级重点</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

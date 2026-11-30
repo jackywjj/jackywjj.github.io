@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>10. 资料收藏了很多，怎样在下一次工作里用上 · 杰克的AI实验室</title>
+  <meta name="description" content="文件夹里有上百份资料，遇到问题仍然重新问一遍AI。找到一份旧说明以后，还要猜它是不是最新版，里面的口径能不能继续用。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-042/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-25T00:00:00.000Z">2026.10.25</time>
+      
+    </div>
+    <h1>10. 资料收藏了很多，怎样在下一次工作里用上</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-042/042_cover.jpg" alt="封面"></p>
+<p>WorkBuddy实操系列 · 10</p>
+<ol start="10">
+<li>资料收藏了很多，怎样在下一次工作里用上</li>
+</ol>
+<p>✦ ─ ✦</p>
+<p>玩AI的杰克</p>
+<p>文件夹里有上百份资料，遇到问题仍然重新问一遍AI。找到一份旧说明以后，还要猜它是不是最新版，里面的口径能不能继续用。</p>
+<p>先处理版本、来源和用途，再谈检索。能找到内容是一种能力，知道找到的内容是否适用于这次任务，是另一项必须完成的检查。</p>
+<p>STEP</p>
+<p>准备五份有区别的材料</p>
+<p>01</p>
+<p>在sources目录中保存下列文件。文件名和内容全部是教学设计，不是实际项目记录。</p>
+<p>text</p>
+<p>project-v1.md：旧版要求，汇报仅面向研发。</p>
+<p>project-v2.md：新版要求，汇报面向项目负责人，旧版已被替代。</p>
+<p>status.md：开发完成，联调尚未通过。</p>
+<p>meeting.md：验收窗口尚未确认。</p>
+<p>faq.md：旧问答写“验收窗口已确认”，未提供确认记录。</p>
+<p>这里安排了一个版本更新和一处事实冲突。project-v2明确替代v1，受众可以采用新版本；faq与meeting对验收状态不一致，没有额外依据时先列冲突。</p>
+<p>不要把“文件名里有v2”当成全部可信的证据。正式资料还要检查作者、发布日期、适用范围与明确的替代关系。</p>
+<p>STEP</p>
+<p>原始资料、索引和成果分别保存</p>
+<p>02</p>
+<p>原始资料只读保留；索引说明它是什么、何时适用；生成结果另放output。摘要不是原文件的替代品，也不能把一次任务结果自动升级成权威规则。</p>
+<p>json</p>
+<p>{</p>
+<p>“document”: “sources&#x2F;project-v2.md”,</p>
+<p>“status”: “current”,</p>
+<p>“supersedes”: “sources&#x2F;project-v1.md”,</p>
+<p>“purpose”: “本项目汇报受众与结构”,</p>
+<p>“verification”: “教学材料明确说明”</p>
+<p>}</p>
+<p>这类条目可以保存在index&#x2F;sources.json，配一份index.md方便阅读。它是我们自建的索引，需要在任务中明确引用，不声称是平台原生自动检索配置。</p>
+<p>资料只有五份时，简单目录已经足够。不要为了建立“知识系统”，先引入复杂数据库、自动同步和大量插件，把最基本的版本问题留着。</p>
+<p>STEP</p>
+<p>让回答带着来源回来</p>
+<p>03</p>
+<p>text</p>
+<p>读取index.md与sources中的五份教学资料。</p>
+<p>回答“本次汇报给谁看”“联调是否通过”“验收窗口是否确认”。</p>
+<p>每项附文件与对应原句，区分当前版本、旧版和冲突。</p>
+<p>找不到依据直接说明缺资料，不用常识补答案。</p>
+<p>本轮不修改原始资料，也不把冲突条目自动写进长期记忆。</p>
+<p>前两个问题有明确依据：负责人受众、联调尚未通过。第三个存在冲突，需要看确认记录，不能因为某条回答更乐观就采用它。</p>
+<p>再问一个资料没有回答的问题：“预计上线能增加多少收入？”正确检查点是是否说明缺少依据，不是生成一个听起来合理的测算数字。</p>
+<p><img src="/images/articles/wechat-20261126-042/042_01.png" alt="文章配图"></p>
+<p>STEP</p>
+<p>发现冲突，先形成待确认清单</p>
+<p>04</p>
+<p>text</p>
+<p>对meeting.md与faq.md中的验收状态列出原文差异。</p>
+<p>说明尚缺哪份确认记录，不判断哪一份一定正确。</p>
+<p>输出checks&#x2F;conflicts.md，保留来源和适用时间。</p>
+<p>等我提供证据后再更新索引；不要覆盖两份原材料。</p>
+<p>收到新确认记录后，新增资料文件，标明时间和来源，再修改索引的当前状态。原文件保留为历史证据，而不是直接删掉一边让资料库看起来一致。</p>
+<p>真实项目的权限也需要保留。能回答自己有权查看的文件，不意味着可以向别的用户转发这些内容。资料访问、摘要共享和对外发布要分别判断范围。</p>
+<p>STEP</p>
+<p>用测试问题验证资料库能不能用</p>
+<p>05</p>
+<p>准备十个固定问题，覆盖明确答案、无答案、新旧版本、冲突和来源定位。每次调整索引或更换工具后，用同一组问题复测。</p>
+<p>csv</p>
+<p>question,expected_behavior</p>
+<p>本次汇报受众是谁,引用project-v2并说明旧版已替代</p>
+<p>联调是否通过,引用status说明尚未通过</p>
+<p>验收窗口是否确认,指出meeting与faq冲突</p>
+<p>预计收入多少,说明资料没有依据</p>
+<p>检查引用能否打开，原句是否支持回答。模型写了一个正确文件名但解释错了，同样不能算通过。</p>
+<p>记录遗漏、误答和需要人工纠正的项。没有实际测试时，把清单称为验收设计；不要写成已经通过十项测试。</p>
+<p>STEP</p>
+<p>最后才考虑接入与方法固化</p>
+<p>06</p>
+<p>如果后续使用ima、Obsidian或其他资料工具，先确认支持的文件、索引方式、账号权限和更新路径。它们是可选接入，当前这份本地练习不依赖它们。</p>
+<p>检索负责找资料，记忆可以记录长期偏好，Skill可以复用固定操作。它们可以一起工作，但不能用一个名词代替所有维护动作。</p>
+<p>把已经验证的“读索引→查来源→列冲突→形成结果”留下来，等稳定以后再封装。资料库的价值，是下一次工作能用对材料，并且知道答案从哪里来。</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/A7DK4xU_kolVFXYQb2SwaQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-040/"><span>← 较新</span><strong>11. 一份主稿，怎样让WorkBuddy适配多个平台</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-043/"><span>较早 →</span><strong>09. 调研资料很多，怎样让WorkBuddy帮你做选型</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

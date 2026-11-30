@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>从反思到协作与治理，重新看一遍业务 · 杰克的AI实验室</title>
+  <meta name="description" content="承接 Reflection，继续聊协作与治理：按业务领域拆分专业能力，明确上下文、工具、目标和责任，再用权限、审批与审计，让 AI 在可控范围内参与业务。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-016/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-11-11T00:00:00.000Z">2026.11.11</time>
+      
+    </div>
+    <h1>从反思到协作与治理，重新看一遍业务</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-016/016_cover.jpg" alt="封面"></p>
+<p>上一篇聊 Reflection，反思。工作过程中发现偏差，核对原因，修改做法，再验证结果，让这次的问题能够改变下一次的工作。</p>
+<p>这一篇继续聊两个词：**Collaboration，协作；Governance，治理。**放到企业里，就是怎样分工，以及怎样让这些分工在可控的范围内运行。</p>
+<p>01</p>
+<p>COLLABORATION</p>
+<p>按业务分工</p>
+<p>我理解的协作，首先是把业务拆清楚。</p>
+<p>放大到集团，可能涉及不同公司、不同业务线；缩小到一项任务，也可能只是两个专业领域的配合。它与组织架构有联系，但不能直接照着部门名单，每个部门配一个 Agent。</p>
+<p>做 Multi-Agent，也就是多智能体系统时，先看两件事：**专业化和隔离。**每个 Agent 要有对应的业务知识、判断依据和验收标准；上下文、工具、子任务目标和责任边界，也要分别明确。共同目标可以一致，但各自负责什么、能看到什么、能改动什么，必须清楚。</p>
+<p>例如，销售 Agent 可以向生产 Agent 查询可供情况，拿到约定范围内的结果；是否能修改生产计划，则是另一项需要单独授权的能力。交换信息，不等于开放全部数据和操作权限。</p>
+<p>这就需要自然语言之外的代码和系统设计：接口怎样交接，账号能读写哪些数据，哪些操作必须被拦住。提示词可以说明职责，真正的权限还要由系统执行。</p>
+<p>这里也会涉及 A2A，一种让 Agent 之间通信与协作的开放协议。它可以帮助不同系统里的 Agent 对接，但业务怎么拆、权限怎么定，仍然需要自己设计；多 Agent 也不一定都要使用 A2A。</p>
+<p>所以，在选择框架之前，先重新检视业务：哪些能力适合独立，哪些信息需要共享，交接时交付什么，由谁验收。再沿着这些边界，推进各个领域的智能化。</p>
+<p>02</p>
+<p>GOVERNANCE</p>
+<p>让运行可控</p>
+<p>分工以后，还需要一套跨领域、跨业务线的共同规则。</p>
+<p>每个 Agent 能调用什么工具，操作哪些数据，执行到什么程度，需要提前限定。运行中超出范围时，系统能不能拦住？涉及改价、付款、删除记录或对外承诺时，哪些需要审批？失败以后，是暂停、重试，还是转给人处理？</p>
+<p>这些都属于治理，而且要贯穿执行前、执行中和执行后。</p>
+<p>例如，查询库存、生成销售建议、正式修改订单，是三种不同的能力。不能因为它们服务于同一个销售目标，就给同样的权限。审批也要对应到具体操作，让人看清准备改什么、影响什么，再决定是否放行。</p>
+<p>运行过程还要留得下记录：谁发起了任务，哪个 Agent 调用了什么工具，依据哪些业务数据，经过谁批准，最后改变了什么。这些记录既帮助排查问题，也为审计和责任认定提供依据，记录本身同样需要控制访问范围。</p>
+<p>可观测性，是让我们看见任务走到了哪里、哪里失败、消耗了多少资源；Harness 则可以理解为支撑 Agent 执行任务的运行框架，承接工具调用、状态管理，并结合权限校验等机制。它们能帮助落实治理，但业务规则、审批权限和责任归属，仍然要由企业明确。</p>
+<p>**AI 承接了执行，企业仍要有人对授权、规则和最终业务结果负责。**这也是我理解的治理：既能限制能力，也能在运行中发现问题、介入处理，事后查清发生了什么。</p>
+<p><img src="/images/articles/wechat-20261126-016/016_01.png" alt="文章配图"></p>
+<p>协作明确领域边界，治理贯穿业务运行</p>
+<p>小结</p>
+<p>协作让我们重新拆分业务，治理让这些分工能够受控运行，再加上上一篇的反思，形成持续改进的机制。</p>
+<p>这让我想到当年的数字化：有些业务把线下流程搬到了线上，有些则重新设计了交易、交付和管理方式。到了 AI 时代，我们同样可以用 AI 理解和辅助现有业务，在数字化基础上继续改进，也可能重构整条业务流程。</p>
+<p><strong>当 AI 开始承接明确的业务任务，它就进入了业务本身。分工、权限、交付和责任，也应该一起进入业务规划。</strong></p>
+<p>#多智能体 #AI治理 #Agent #企业数字化</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/cPa3sgnIHm_6ltbP3MjoIg">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-015/"><span>← 较新</span><strong>集团IT用WorkBuddy，这12个Skill怎么分工？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-017/"><span>较早 →</span><strong>Reflection：反思，藏在业务的每一个角落</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

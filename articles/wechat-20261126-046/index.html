@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构24｜GPU、TPU、存储与网络怎么选？ · 杰克的AI实验室</title>
+  <meta name="description" content="AI基础设施要从训练或推理目标、模型形态、数据路径、通信模式和团队能力反推，而不是先选加速器。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-046/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构24｜GPU、TPU、存储与网络怎么选？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-046/046_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 24 &#x2F; 24</p>
+<p>AI基础设施要从训练或推理目标、模型形态、数据路径、通信模式和团队能力反推，而不是先选加速器。</p>
+<p>谈 AI 基础设施时，讨论常从“要几张 GPU”开始。可训练还是推理、模型多大、数据怎样读取、节点之间怎样通信、延迟目标是多少，这些条件还没明确，先选加速器很容易把局部最优当成系统方案。</p>
+<p>SECTION 01</p>
+<p>从工作负载反推计算</p>
+<p>训练关注吞吐、扩展效率、检查点和长时间稳定性；在线推理更关注 p95 延迟、并发、冷启动和可用性；批量推理则更在意总吞吐与单位成本。GPU 生态广、框架支持丰富，TPU 对适配良好的大规模矩阵工作负载有优势，CPU 仍适合预处理、轻量模型和控制任务。</p>
+<p>选择时要做真实基准，不只比较峰值算力。模型是否需要特定精度，内存能否容纳权重和 KV Cache，软件栈是否成熟，团队能否调优，都会影响实际结果。</p>
+<p>SECTION 02</p>
+<p>存储和网络决定喂不喂得饱</p>
+<p>Google Cloud 的 AI Hypercomputer 存储指南按数据集、检查点和共享访问模式讨论存储选择。大规模训练如果数据读取跟不上，加速器会昂贵地等待；检查点写入太慢，故障恢复时间也会拉长。</p>
+<p>多节点训练还依赖高带宽、低延迟互联。模型并行需要频繁交换张量，数据并行要同步梯度。网络拓扑和通信库不匹配，增加设备数量反而可能降低扩展效率。加速器、存储和网络是一套系统，不能分开采购后再期待自动协同。</p>
+<p>SECTION 03</p>
+<p>容量策略同样属于架构</p>
+<p>在线业务要考虑峰值、配额、区域和故障转移；训练任务可以使用队列、预留或弹性资源，但要权衡启动等待与成本。基础设施还包括镜像、驱动、调度、观测和安全补丁，这些都会形成长期维护负担。</p>
+<p>我的选择顺序是：明确质量和时延目标，描述模型与数据路径，做小规模端到端基准，再根据利用率和单位任务成本扩容。硬件型号只是结果，不是起点。</p>
+<p>基础设施选型还应保留退出路径。模型格式、训练代码和数据布局若过度绑定某种硬件，未来切换会非常昂贵。可以在关键工作负载上保存可移植的基准与配置，定期验证备用资源。不是为了频繁迁移，而是在供应、价格或区域发生变化时，团队仍知道性能会损失多少、需要调整哪些环节。</p>
+<p>端到端压测必须包含数据读取、预处理、通信和结果写回，单测一块芯片无法代表真实吞吐。压测还应持续足够时间，短暂峰值不能证明长任务的稳定性。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong><br>先区分训练、在线推理和批量推理。</p>
+<p><strong>02</strong><br>用真实模型基准比较性能、内存和软件成熟度。</p>
+<p><strong>03</strong><br>让存储吞吐和检查点能力匹配计算规模。</p>
+<p><strong>04</strong><br>把网络拓扑与分布式通信模式一起设计。</p>
+<p><strong>05</strong><br>按端到端利用率和单位任务成本扩容，不要只看峰值算力。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/MNHbvx74Nandb4uGc6-qmA">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

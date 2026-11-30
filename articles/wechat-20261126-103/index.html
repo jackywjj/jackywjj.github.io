@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>一头猪的身份记错了，会影响哪些判断？ · 杰克的AI实验室</title>
+  <meta name="description" content="一条父系记录如何影响近交判断？用一个半同胞案例和两个 Python 方法，讲清通径算法，以及育种数字化为何要重视身份与系谱。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-103/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-09-15T00:00:00.000Z">2026.09.15</time>
+      
+    </div>
+    <h1>一头猪的身份记错了，会影响哪些判断？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-103/103_cover.jpg" alt="封面"></p>
+<p>今天开始讲讲我近几年做的新业务。现在担任一家种猪育种公司的信息化负责人，负责一套养殖和育种 SaaS 管理系统。机缘巧合下接触育种业务后，遇到第一个棘手的业务问题是：一头猪的父亲记错了，会怎样？</p>
+<p>今天重点讲其中一项：配种时对近交程度的判断，声明一下，以下内容完全不涉及公司实际业务，代码均从网络搜索，也完全能解释问题，均为公开的算法。</p>
+<p>GENETICS</p>
+<p>01　近交系数，衡量的是什么？</p>
+<p>先说下概念，猪在常染色体的同一个基因位置有两份拷贝，分别来自父母。如果父母存在亲缘，两份拷贝可能追溯到共同祖先的同一份拷贝。这个概率，用近交系数 F 表示。</p>
+<p>它不是患病概率。近交增加纯合机会，可能使有害隐性变异表现出来，影响繁殖、生长等性状。〔1〕</p>
+<p>用一个假设例子：公猪 B 和母猪 C 同父异母，共同父亲为 G，两头母亲分别是 U、V。假设 G、U、V 互不相关且不近交，B、C 自身的 F 都是 0，但它们配种后，后代 X 的预期 F 为 12.5%。</p>
+<p>判断一对猪的配种组合，要看它们之间的亲缘，不能平均各自的近交系数。</p>
+<p>PATH ANALYSIS</p>
+<p>02　通径算法，就是沿家谱找有效路线。</p>
+<p>从 X 的父母分别向上追溯，找到共同祖先，把每条有效通径的贡献相加：</p>
+<p><strong>Fₓ &#x3D; Σ［(1&#x2F;2)^(n₁+n₂+1) × (1+Fₐ)］</strong></p>
+<p>n₁、n₂ 是父母到共同祖先的代数，Fₐ 是共同祖先自身的近交系数。每代传递引入一个 1&#x2F;2；额外的 1&#x2F;2 与两侧是否追溯到祖先的同一份拷贝有关。</p>
+<p>本例只有 B←G→C 一条通径，两侧各一代：</p>
+<p><strong>Fₓ &#x3D; (1&#x2F;2)³ × (1+0) &#x3D; 12.5%。</strong></p>
+<p>如果共同祖先本身近交，还要计入 Fₐ。两侧路径除了共同祖先，不能重复经过其他个体；同一祖先若有多条有效通径，也要分别累加。〔2〕</p>
+<p><img src="/images/articles/wechat-20261126-103/103_01.jpg" alt="文章配图"></p>
+<p>半同胞配种的简化系谱与通径计算</p>
+<p>PYTHON</p>
+<p>03　用 Python 写一个教学实现。</p>
+<p>下面两个方法读取已准备好的系谱 ped，以“个体：父亲、母亲”记录关系。省略的祖先视为互不相关、不近交的基础个体；运行前须确认编号正确、系谱无循环，未知父母用 None。</p>
+<p>Python</p>
+<p>def paths(x):</p>
+<p>if x is None:</p>
+<p>return</p>
+<p>yield (x,)</p>
+<p>for parent in ped.get(x, (None, None)):</p>
+<p>for p in paths(parent):</p>
+<p>yield (x,) + p</p>
+<p>def F(x):</p>
+<p>s, d &#x3D; ped.get(x, (None, None))</p>
+<p>total &#x3D; 0</p>
+<p>for p in paths(s):</p>
+<p>for q in paths(d):</p>
+<p>a &#x3D; p[-1]</p>
+<p>if a &#x3D;&#x3D; q[-1] and set(p) &amp; set(q) &#x3D;&#x3D; {a}:</p>
+<p>n &#x3D; len(p) + len(q) - 1</p>
+<p>total +&#x3D; 0.5 ** n * (1 + F(a))</p>
+<p>return total</p>
+<p>paths 枚举向上的路径；F 配对父母两侧路径，筛掉重复经过其他个体的组合，再累加贡献。路径长度包含起点，所以代码中的指数等于 n₁+n₂+1。</p>
+<p>这是小系谱演示。复杂系谱的路径数量可能迅速增长，大规模计算需要更高效的方法。〔3〕</p>
+<p>DIGITAL SYSTEMS</p>
+<p>04　数字化要保证计算依据可靠。</p>
+<p>若把 C 的父亲错记为无亲缘的 H，这个例子会算出 0。真实血缘没变，系统却可能漏掉选配提醒。</p>
+<p>因此，系统需要把耳标补换、转场后的身份接起来，检查父母关系；修改系谱后，重算受影响的后代及配种组合，并保留修改依据。</p>
+<p>结果还应显示系谱完整程度。没有找到共同祖先，不代表现实中没有亲缘；记录缺失也可能导致低估。</p>
+<p>AI 可以辅助发现可疑记录、解释结果，近交系数则交给经过验证的算法。对我来说，数字化的价值，是让育种人员知道一个数字怎么来的，以及它所依据的家谱是否可信。</p>
+<p>参考资料</p>
+<p>〔1〕NSIF 猪近交手册<br><a target="_blank" rel="noopener" href="https://swineimprovementfederation.com/swine-genetics-handbook/fs4/">https://swineimprovementfederation.com/swine-genetics-handbook/fs4/</a></p>
+<p>〔2〕通径计算依据<br><a target="_blank" rel="noopener" href="https://www.fao.org/4/x3840e/X3840E03.htm">https://www.fao.org/4/x3840e/X3840E03.htm</a></p>
+<p>〔3〕系谱计算研究<br><a target="_blank" rel="noopener" href="https://arxiv.org/html/1602.04368v1">https://arxiv.org/html/1602.04368v1</a></p>
+<p>作者：玩AI的杰克</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/41QSuNtSFSaVbCUY060uBA">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-101/"><span>← 较新</span><strong>种猪育种，为什么让我想到了大模型？</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-105/"><span>较早 →</span><strong>AI架构05｜数据质量，本质是一份输入契约</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

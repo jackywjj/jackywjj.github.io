@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构08｜模型为什么会悄悄变坏？ · 杰克的AI实验室</title>
+  <meta name="description" content="代码没有报错，模型也可能因输入、概念和业务环境变化而静默退化，监控必须连接复评与回滚。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-098/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构08｜模型为什么会悄悄变坏？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-098/098_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 08 &#x2F; 24</p>
+<p>代码没有报错，模型也可能因输入、概念和业务环境变化而静默退化，监控必须连接复评与回滚。</p>
+<p>普通服务出故障，通常会报错、超时或者宕机。模型变坏却可能什么错误都没有：接口依旧返回 200，延迟也很稳定，只是判断越来越不符合现实。这种静默退化，是机器学习系统最麻烦的故障之一。</p>
+<p>SECTION 01</p>
+<p>先分清五类变化</p>
+<p>数据漂移是输入分布变了，譬如新渠道带来不同用户；概念漂移是输入与目标之间的关系变了，譬如市场环境改变了消费行为；输出漂移是预测结果比例异常；质量下降需要真实标签或人工反馈才能确认；服务故障则包括超时、错误和资源异常。</p>
+<p>这五类信号不能互相替代。输入分布变化不一定让模型失效，输出稳定也不代表判断正确。监控的目的不是发现“有变化”，而是判断变化是否已经影响业务，并触发对应动作。</p>
+<p>SECTION 02</p>
+<p>每个告警都要连接处置路径</p>
+<p>Google Cloud 的预测式 ML 质量与可靠性指南都强调持续监控、金丝雀发布和回滚。实际设计时，应该为每类信号设定观察窗口、阈值和责任人。轻微漂移可以进入复评队列，质量指标跌破门槛需要暂停扩量，高风险业务出现异常则应立即切回旧模型或规则。</p>
+<p>回滚也要提前演练。只保存旧模型不够，因为问题可能来自特征、数据源或服务配置。可恢复单元应包含模型制品、处理逻辑、配置和依赖版本。否则所谓回滚，只是把其中一个零件换回去。</p>
+<p>SECTION 03</p>
+<p>业务反馈是最后一块拼图</p>
+<p>许多任务的真实标签来得很晚，甚至根本没有自动标签。此时要设计替代信号：客服的转人工率、推荐的有效点击、风控的人工复核结果，都比单看模型输出分布更接近真实质量。</p>
+<p>季节和活动也要进入基线。春节流量与平日不同，不应一看到分布变化就报警。好的监控会区分预期波动和异常变化，并保留人工判断空间。个人观点，没有处置路径的仪表盘，只是把未知变成了一堆曲线。</p>
+<p>建立基线时要保存模型刚上线时的输入、输出和业务表现，并按关键人群切片。没有基线，团队只能看到今天与昨天不同，却不知道差异是否已经超出正常范围。告警后也要记录最终结论：是季节波动、数据故障还是概念变化。长期积累这些处置记录，阈值才会越来越准确，而不是永远依靠某个人临时看图判断。</p>
+<p>基线本身发生版本变化时，也要留下说明，避免把监控口径变化误判成模型变化。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　区分五类信号：数据、概念、输出、业务质量和服务状态分别监控。</p>
+<p><strong>02</strong>　不要见漂移就重训：先确认变化是否真的影响目标。</p>
+<p><strong>03</strong>　告警必须绑定动作：复评、暂停、降级和回滚要有明确阈值。</p>
+<p><strong>04</strong>　回滚整套运行单元：模型、特征、配置和依赖都要能恢复。</p>
+<p><strong>05</strong>　接入业务反馈：最终要看模型是否仍在解决原来的问题。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/7pxnry731sZ7Isg-pEbTpA">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

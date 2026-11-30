@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Saul vs Hector：一张梗图讲清 LLM 和 Jev 的区别 · 杰克的AI实验室</title>
+  <meta name="description" content="LLM 一个 token 一个 token 地生成答案，Jev 不生成任何文本，只对预定义决策给出带概率的类型化答案。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-088/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-09-24T00:00:00.000Z">2026.09.24</time>
+      
+    </div>
+    <h1>Saul vs Hector：一张梗图讲清 LLM 和 Jev 的区别</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-088/088_cover.jpg" alt="封面"></p>
+<p>最近刷到一张拿《绝命毒师》和《风骚律师》做的梗图：上半张是能说会道、开口就收不住的 Saul Goodman，标着 LLM；下半张是不能说话、只能按铃的 Hector Salamanca，标着 Jev。第一眼是玩笑，细想一下，这个比喻比不少技术解释都准。</p>
+<p><img src="/images/articles/wechat-20261126-088/088_01.jpg" alt="文章配图"><br>— 上半张 Saul 代表生成式语言模型，下半张 Hector 按铃代表只给确定答案的评估模型</p>
+<p>**LLM 的工作方式是「生成」。**它接收上下文，然后一个 token 接一个 token 地往外写答案。哪怕你要的只是一个小 JSON，每个字段也都是在前一个的基础上串行生成的，前一个不定下来，后面的就写不出来。答案空间是开放的，所以它什么都能聊——Saul 就是这个样子：说得漂亮，也说得多，说完之后你得自己解析、自己校验、自己兜底。</p>
+<p>**Jev 的工作方式是「评估」。**它不生成文本。你先把问题和答案类型定好，它接收同样的上下文，直接对这些预定义决策给出带概率的类型化答案。决策之间只要相互独立，就能并行跑。Hector 按铃，一响就是明确的「是」，没有半句废话。</p>
+<p>它支持三种决策原语。Choice，从已知选项里选一个，比如工单转给工程、账单还是销售；Score，把输入放到有序刻度上，比如低、中、高风险；Noul，判断一个是非条件，并给出它为真的概率。</p>
+<p>**这套结构能落的地方不少。**素材里给的例子是一次部署失败之后，Agent 要同时回答四件事：事故算不算紧急、该交给哪个团队、待执行的命令有没有风险、任务算不算做完。四个问题彼此独立，没有谁依赖谁的答案，所以能一次性并行评估完，四个判断各自带概率返回，而不是等 LLM 写出一段话再回头解析。</p>
+<p>换个问法就是别的场景。客服工单进来，用 Choice 分流：工程、账单还是销售，哪个概率高往哪边走。命令要不要放行、内容风险几级，用 Score 打到低中高档，阈值由代码定。判断任务有没有收尾、条件是否成立，用 Noul 拿一个概率。这类活平时多半是塞给 LLM 做的，靠它输出一段自然语言再解析——现在可以换个只输出判断的模型接。</p>
+<p>概率比选中的那个答案更值钱。转工程 91%、转账单 9%，自动路由没什么好犹豫的；52% 对 48%，就该升级处理，补上下文或者换更强的模型。</p>
+<p><strong>控制权留在普通软件手里</strong>：阈值和后果由代码决定，Jev 只补上那一小段 if 语句从非结构化文本里推不出来的语义判断。</p>
+<p>边界也得说清楚。答案已知、判断依赖语义、一个认真的人扫一眼就能定，这类场景它好用。写作、摘要、代码生成、算术都不在它的范围内，需要多步依赖推理的决策也不行：独立的问题可以并行，依赖前序结果的必须串行。还有一点容易搞混，类型安全只能保证它不返回 schema 之外的畸形输出，保证不了判断正确，合法的选项照样可能选错。</p>
+<p>所以不是谁替代谁。LLM 负责在开放的答案空间里生成新语言，Jev 负责在有界的答案空间里评估已知路径。</p>
+<p>落到 Agent 工程上，我倾向于把「生成」和「判断」拆开：开放式表达交给 LLM，结构化决策交给这类评估模型。不确定性就不再藏在一段自洽的文本里，而是明明白白摆在代码面前的一个数字。这比让一个话痨模型假装自己很确定，靠谱得多。</p>
+<p>CLOSING</p>
+<p>不确定性不再藏在一段自洽的文本里，而是摆在代码面前的一个数字。</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，持续分享 AI、软件工程和企业数字化的真实方法与判断。</p>
+<p>如果你觉得今天这篇有收获，欢迎点赞、在看、转发三连，我们下篇见</p>
+<p>赞</p>
+<p>在看</p>
+<p>收藏</p>
+<p>THANKS FOR READING</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/-rAiImhHMQ5j7_Uur_48Uw">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-085/"><span>← 较新</span><strong>中秋夜，系统可以在线，人要偶尔下线</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-089/"><span>较早 →</span><strong>AI 把会议纪要写得太完整</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

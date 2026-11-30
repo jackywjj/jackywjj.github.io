@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>13. 让WorkBuddy写小工具，先限定改动范围 · 杰克的AI实验室</title>
+  <meta name="description" content="AI写了一个校验脚本，运行起来没有报错。后来才发现，一条空编号被当成正常记录通过了。要修这个问题，首先需要能重现错误的输入，而不是一句“帮我优化一下”。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-037/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>13. 让WorkBuddy写小工具，先限定改动范围</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-037/037_cover.jpg" alt="封面"></p>
+<p>WorkBuddy实操系列 · 13</p>
+<ol start="13">
+<li>让WorkBuddy写小工具，先限定改动范围</li>
+</ol>
+<p>✦ ─ ✦</p>
+<p>玩AI的杰克</p>
+<p>AI写了一个校验脚本，运行起来没有报错。后来才发现，一条空编号被当成正常记录通过了。要修这个问题，首先需要能重现错误的输入，而不是一句“帮我优化一下”。</p>
+<p>我会先给入口、样本和验收，再要求最小修改。这样能知道修复了什么，也能避免一个小问题变成整个目录的重构。</p>
+<p>STEP</p>
+<p>先写输入契约和失败样本</p>
+<p>01</p>
+<p>本次输入包含order_id和amount两列。编号必须非空且唯一；金额要能按小数读取。这里只验证格式，不判断交易是否真实或应该如何处理。</p>
+<p>csv</p>
+<h1 id="valid-csv"><a href="#valid-csv" class="headerlink" title="valid.csv"></a>valid.csv</h1><p>order_id,amount</p>
+<p>0001,100.00</p>
+<p>0002,200.00</p>
+<h1 id="missing-id-csv"><a href="#missing-id-csv" class="headerlink" title="missing-id.csv"></a>missing-id.csv</h1><p>order_id,amount</p>
+<p>,100.00</p>
+<h1 id="duplicate-csv"><a href="#duplicate-csv" class="headerlink" title="duplicate.csv"></a>duplicate.csv</h1><p>order_id,amount</p>
+<p>0001,100.00</p>
+<p>0001,200.00</p>
+<p>把文件名说明行去掉后，分别保存到samples目录。前导零要保留，重复样本要保留两条不同金额，方便发现脚本是否擅自去重。</p>
+<p>再补一份bad-amount.csv，金额写成abc。四组输入中，只有valid应通过；其他三组应报明确错误并返回失败状态。</p>
+<p>STEP</p>
+<p>第一次只读代码，解释错误在哪里</p>
+<p>02</p>
+<p>假设已有版本只检查两列是否存在，没有检查空值与重复。先让WorkBuddy说明它的处理路径，不立刻生成一个全新系统。</p>
+<p>text</p>
+<p>读取教学副本中的validate_csv.py与samples。</p>
+<p>先解释入口、输入契约与当前检查顺序。</p>
+<p>找出missing-id.csv为什么可能被放过，说明影响范围。</p>
+<p>本轮只给修复方案，不修改文件、不安装额外依赖。</p>
+<p>如果它提出数据库、网页界面和定时任务，都超出这次范围。明确保留CSV输入和命令行输出，只修正校验逻辑。</p>
+<p>读项目规则同样有用，但不能用“我已理解全部代码”代替定位到具体分支。指出哪里没有检查，后面的修改才有依据。</p>
+<p>STEP</p>
+<p>把文件读取与校验规则分开</p>
+<p>03</p>
+<p>小工具也要分清职责：读取CSV是一段，判断每行是否合格是另一段。先把校验规则写成一个函数，输入为已经读出的记录，后面换文件入口时也能继续复用。</p>
+<p>下面是原创教学代码中的核心函数，使用Python标准库。这段只检查记录，不负责读取文件或处理命令行；完整工具由下一段任务指令补齐。</p>
+<p>python</p>
+<p>from decimal import Decimal, InvalidOperation</p>
+<p>def validate_rows(rows):</p>
+<p>seen &#x3D; set()</p>
+<p>for number, row in enumerate(rows, 2):</p>
+<p>key &#x3D; (row.get(“order_id”) or “”).strip()</p>
+<p>if not key:</p>
+<p>raise ValueError(f”row {number}: empty order_id”)</p>
+<p>if key in seen:</p>
+<p>raise ValueError(f”row {number}: duplicate order_id {key}”)</p>
+<p>try:</p>
+<p>amount &#x3D; Decimal(row.get(“amount”) or “”)</p>
+<p>except InvalidOperation:</p>
+<p>raise ValueError(f”row {number}: invalid amount”)</p>
+<p>if not amount.is_finite():</p>
+<p>raise ValueError(f”row {number}: nonfinite amount”)</p>
+<p>seen.add(key)</p>
+<p>return len(seen)</p>
+<p>编号一直是文本，检查重复后才继续；金额先解析，再排除NaN等非有限值。行号从2开始，是把CSV表头计为第一行，错误位置能回到样本。</p>
+<p>文件入口还要检查order_id和amount两列是否存在，以UTF-8兼容方式读取，再把记录交给这个函数。缺列、文件不存在和没有传样本路径，都要报告明确原因，不能把它们当成正常空表。</p>
+<p>这个函数不清洗、不汇总、不覆盖文件。正式应用可能需要更多字段、金额精度和业务约束，要另行设计，不能把教学校验说成全面业务审计。</p>
+<p><img src="/images/articles/wechat-20261126-037/037_01.png" alt="文章配图"></p>
+<p>STEP</p>
+<p>限定修改文件和交付内容</p>
+<p>04</p>
+<p>如果让WorkBuddy修已有版本，可以这样交任务。还没有工具时，把第一句替换为“在教学副本新建validate_csv.py”，其余要求保持：</p>
+<p>text</p>
+<p>按已确认方案只修改validate_csv.py。</p>
+<p>使用上面的validate_rows作为核心校验规则，补齐CSV读取与命令行入口。</p>
+<p>保留已有调用方式；读取前检查order_id、amount两列，编号按文本保留。</p>
+<p>正常输出记录数并返回成功状态，错误输出原因和行号并返回失败状态。</p>
+<p>文件不存在、缺列、未传入路径时，也应明确失败；只用Python标准库。</p>
+<p>不要重构无关模块，不修改samples，不读取其他个人目录。</p>
+<p>交付修改差异、运行结果和checks&#x2F;review.md。</p>
+<p>需要改变输入契约时先说明，不自行扩大范围。</p>
+<p>一份差异让我们看清改了哪里，一份运行结果说明修改是否执行。工具解释代码正确，还不能代替实际测试。</p>
+<p>若出现命令失败，记录环境、执行命令和错误；网络无关的代码错误应先修复，不靠换模型反复运行同一失败步骤。</p>
+<p>STEP</p>
+<p>运行能发现原问题的检查</p>
+<p>05</p>
+<p>让工具在教学目录依次执行：</p>
+<p>text</p>
+<p>python3 validate_csv.py samples&#x2F;valid.csv</p>
+<p>python3 validate_csv.py samples&#x2F;missing-id.csv</p>
+<p>python3 validate_csv.py samples&#x2F;duplicate.csv</p>
+<p>python3 validate_csv.py samples&#x2F;bad-amount.csv</p>
+<p>预期valid打印2条，退出状态为0；空编号、重复与金额错误退出状态非0，并指出原因。记录每一组真实结果，不把“四个命令都跑了”误写成“四项都通过”。</p>
+<p>再加入金额0、负数和带前导零的合法编号，看格式检查是否误拒。负数是否允许是业务规则，本篇格式验证不因为符号就拒绝。</p>
+<p>如果程序突然修改了原数据，说明它越过职责；即使输出正确，也需要修正行为。验证包括结果与动作范围，不只有数字。</p>
+<p>STEP</p>
+<p>留下恢复方法，方便下次继续</p>
+<p>06</p>
+<p>保存旧版、最小差异、样本和运行说明。未来加字段，先补能发现问题的样例，再修改逻辑，复跑原来的检查。</p>
+<p>小工具的价值，是把一条明确规则变成可重复操作。先限定输入、改动与验收，WorkBuddy就更容易参与一个可检查的修复过程，而不是交出一份看起来复杂却不知道能否使用的代码。</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/tPnekdPNN8cxTfEgbn0gPQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

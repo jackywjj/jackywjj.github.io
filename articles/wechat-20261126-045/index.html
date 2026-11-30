@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>07. 做汇报PPT之前，先让WorkBuddy理清判断 · 杰克的AI实验室</title>
+  <meta name="description" content="资料已经整理好，下一步让AI做PPT，很容易直接进入配色、图表和页面数量。可真正上会时，负责人首先问的往往是：“这次需要我决定什么？”">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-045/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-22T00:00:00.000Z">2026.10.22</time>
+      
+    </div>
+    <h1>07. 做汇报PPT之前，先让WorkBuddy理清判断</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-045/045_cover.jpg" alt="封面"></p>
+<p>WorkBuddy实操系列 · 07</p>
+<ol start="7">
+<li>做汇报PPT之前，先让WorkBuddy理清判断</li>
+</ol>
+<p>✦ ─ ✦</p>
+<p>玩AI的杰克</p>
+<p>资料已经整理好，下一步让AI做PPT，直接进入配色、图表和页面数量。可真正上会时，负责人首先问的往往是：“这次需要我决定什么？”</p>
+<p>先把决定、证据和待确认项组织好，再生成页面。排版能提高可读性，但不能替代汇报中的判断。</p>
+<p>STEP</p>
+<p>先确定这次汇报服务哪个决定</p>
+<p>01</p>
+<p>本次问题是“是否需要协调额外测试时间”，不是笼统展示工作量。不能根据几条记录直接认定需要加人，更不能编造资源投入回报。</p>
+<p>保存input&#x2F;project.txt：</p>
+<p>text</p>
+<p>订单接口映射说明已完成，共7个字段。</p>
+<p>接口开发完成，联调尚未通过，问题待定位。</p>
+<p>重复同步问题共3个，已修复2个，另1个等待复现。</p>
+<p>上线验收窗口尚未与测试确认。</p>
+<p>本次评审需要确认验收窗口与测试协作安排。</p>
+<p>材料没有负责人名单、排期和人天，就列为需要补充的信息。把“需要讨论是否协调资源”写成问题，避免把一个提议写成已经作出的决定。</p>
+<p>STEP</p>
+<p>让每页先有结论与依据</p>
+<p>02</p>
+<p>先生成故事线。八页是本次教学约定，并不适合所有汇报；内容太少时可以减少页数，不能靠重复摘要凑页。</p>
+<p>text</p>
+<p>读取input&#x2F;project.txt与rules&#x2F;brief.md。</p>
+<p>先输出八页汇报提纲，不生成PPT。</p>
+<p>每页列标题、主要判断、事实依据与待确认项。</p>
+<p>围绕验收窗口和测试协作安排，不增加收益、上线日期或完成率。</p>
+<p>资料不足以支持结论时写缺少什么，等我确认后继续。</p>
+<p>一个参考安排是：评审问题、当前状态、已完成成果、阻塞、验收缺口、需要协调、建议下一步、待决策清单。这里给的是人工参考结构，实际输出可以调整。</p>
+<p>STEP</p>
+<p>先审提纲，再生成简报与PPT</p>
+<p>03</p>
+<p>提纲通过以后，让工具使用同一事实源生成两种文件。简报帮助读者快速看懂，PPT用于会议讲解；两者不应各自创造一个项目版本。</p>
+<p>text</p>
+<p>按确认后的提纲</p>
+<p>生成output&#x2F;decision-brief.docx与output&#x2F;review.pptx。</p>
+<p>两份文件使用同一事实，受众为项目负责人。</p>
+<p>每页一个主要判断，不堆满段落；附可讲解的备注。</p>
+<p>另存checks&#x2F;evidence-map.csv，列页面、表述、来源文件与原句。</p>
+<p>缺少资料的图表不生成，不使用虚构截图。</p>
+<p>文档能力不可用时说明原因，先保存Markdown提纲。</p>
+<p>如果有可用的DOCX和PPTX能力，就按当前入口选择，先看说明、来源和配置要求。文字提纲已生成与可编辑PPT已生成，要分别记录。</p>
+<p><img src="/images/articles/wechat-20261126-045/045_01.png" alt="文章配图"></p>
+<p>STEP</p>
+<p>数字核对以后，再看页面是否好读</p>
+<p>04</p>
+<p>先从证据表检查7个字段、3个问题与修复2个的关系。若有饼图显示完成率，需要追问分母是什么。三个问题的修复情况不能自动代表整个项目的完成比例。</p>
+<p>再实际打开PPT，检查标题、文本是否超出边缘，图表与备注是否完整，中文字体是否正常。投屏可读性需要在实际使用环境看，不能只确认文件存在。</p>
+<p>可以让工具做初步检查：</p>
+<p>text</p>
+<p>检查review.pptx的页数与各页文本内容。</p>
+<p>逐项核对evidence-map.csv，列无来源的数字或结论。</p>
+<p>若能导出页面预览，检查溢出、文字遮挡和图表标注。</p>
+<p>不能检查的项目明确标为未验证，不直接写全部通过。</p>
+<p>自动检查与人工查看各有作用。程序能发现缺页、缺字段，视觉检查能发现字号过小、层级不清；两者都不能代替业务判断。</p>
+<p>STEP</p>
+<p>修正一页，不重做整套事实</p>
+<p>05</p>
+<p>假设“当前状态”页写成“接口开发与联调完成”。指出原材料，限定修改范围，保留已经确认的其他页面。</p>
+<p>text</p>
+<p>第2页的联调完成表述错误。</p>
+<p>按原材料改为“接口开发完成，联调尚未通过，问题待定位”。</p>
+<p>同步检查简报中的相同表述，保留其他事实与页面结构。</p>
+<p>另存review-v2.pptx与decision-brief-v2.docx，记录修订位置。</p>
+<p>不要改变尚未确认的验收日期。</p>
+<p>如果页面只是太满，修改的是表达和版式，不应趁机删掉关键风险。让它缩短文字、调整层级，事实仍保留在备注或简报中，并在来源表中说明对应位置。</p>
+<p>STEP</p>
+<p>留下能继续更新的评审包</p>
+<p>06</p>
+<p>保存原始材料、确认提纲、两份产物和证据表。下次新增进展，先更新事实源，再同步简报与PPT，避免两份文件漂移。</p>
+<p>一次好的汇报，让人知道现状、依据和要决定的事。先把这条线理清，再让WorkBuddy处理格式与文件，页面才有值得呈现的内容。</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/U5ShETtGWgDhFpgS7bRcjg">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/meeting-notes-to-action-items/"><span>← 较新</span><strong>会议纪要写完以后，工作才刚开始</strong></a>
+    
+    
+      <a class="panel" href="/articles/ai-number-reconciliation/"><span>较早 →</span><strong>AI 算出的数字，怎样确认它没有算错</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

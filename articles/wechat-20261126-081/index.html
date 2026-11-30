@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI架构13｜RAG 数据底座怎么选？ · 杰克的AI实验室</title>
+  <meta name="description" content="RAG数据底座应按数据位置、查询模式、关系表达、事务要求、延迟和运维成本选择，而不是追逐流行名词。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-081/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>AI架构13｜RAG 数据底座怎么选？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-081/081_cover.jpg" alt="封面"></p>
+<p>AI ARCHITECTURE · 13 &#x2F; 24</p>
+<p>RAG数据底座应按数据位置、查询模式、关系表达、事务要求、延迟和运维成本选择，而不是追逐流行名词。</p>
+<p>做 RAG 时，向量数据库经常被当成默认答案。其实不少企业知识已经存在关系库、搜索引擎或图数据库里。为了“架构看起来像 RAG”再复制一份数据，反而会增加同步、权限和一致性问题。</p>
+<p>SECTION 01</p>
+<p>先看数据在哪里、怎样被问</p>
+<p>纯文档语义检索、规模较大且需要低延迟近邻搜索时，专门的向量检索能力很合适。业务数据原本就在关系库中，回答还要结合订单状态、用户权限和事务字段，那么在现有数据库中增加向量能力，可能比另建孤岛更简单。</p>
+<p>知识图谱适合关系本身很重要的场景。譬如问“某供应商影响哪些产品和客户”，只靠文本相似度很难稳定走完多跳关系。图结构可以显式表达实体与边，再与语义检索组合。它的代价是建模、维护和数据治理更重，不应为普通 FAQ 强行上图谱。</p>
+<p>SECTION 02</p>
+<p>一张表看七个条件</p>
+<p>我的选择顺序是：数据形态、现有位置、查询模式、规模、延迟、关系表达和运维能力。还要问是否要求事务一致性、混合关键词搜索、严格权限过滤，以及团队是否能长期维护新的存储系统。</p>
+<p>Google Cloud 的多种 RAG 参考架构之所以采用不同数据库，核心并不是产品之间谁更高级，而是工作负载不同。Rogo 的公开客户材料提到同时处理结构化金融数据与非结构化内容，并在数据层组合事务与向量检索。这属于单方公开口径，但它展示了一个重要思路：让数据底座服从查询，而不是让查询迁就某种数据库标签。</p>
+<p>SECTION 03</p>
+<p>复制数据必须计算治理成本</p>
+<p>新建索引意味着要设计增量同步、删除传播、权限继承、备份恢复和重建时间。源文档被撤回后，向量副本也必须及时删除；用户没有权限查看原文，就不能通过语义检索绕过权限。</p>
+<p>个人观点，最好的底座通常不是功能最多的，而是能在既有数据边界内，用最少的新状态完成目标的方案。</p>
+<p>做概念验证时，可以用同一批数据跑三类查询：纯语义、结构化过滤和关系追踪，再记录延迟、召回、同步复杂度与权限实现难度。只比较某一次搜索速度，会忽略后续运营成本。底座选定后还要预演增量更新和批量删除，因为生产知识最常发生的并不是第一次导入，而是每天不断地改变与失效。</p>
+<p>恢复演练也要记录重建索引所需时间，它会直接影响可接受的故障恢复目标。若底座无法在规定时间内从源数据重建，就必须增加快照、双索引或备用查询路径。</p>
+<p>TIPS｜核心要点</p>
+<p><strong>01</strong>　先看现有数据位置，不要无理由复制出新孤岛。</p>
+<p><strong>02</strong>　语义近邻优先向量检索，事务组合优先利用关系能力。</p>
+<p><strong>03</strong>　多跳关系重要时再考虑知识图谱。</p>
+<p><strong>04</strong>　把权限、同步、删除和重建计入总成本。</p>
+<p><strong>05</strong>　按查询模式选底座，不要按流行程度选产品。</p>
+<p>玩AI的杰克</p>
+<p>用技术人的视角，持续拆解 AI 从模型走向生产系统的关键问题。</p>
+<p>AI ARCHITECTURE SERIES</p>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看和转发。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/CQhEsdTIGeE04LN2zXUfvg">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

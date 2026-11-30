@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hermes Agent 在 Raspberry Pi 5 安装指南 · 杰克的AI实验室</title>
+  <meta name="description" content="详解如何在树莓派 5 上部署 Hermes Agent">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-199/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-04-16T11:21:00.000Z">2026.04.16</time>
+      
+    </div>
+    <h1>Hermes Agent 在 Raspberry Pi 5 安装指南</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-199/199_cover.jpg" alt="封面"></p>
+<h3 id="建议优先了解以下几个关键词：Python-多版本、虚拟环境、uv、pip…"><a href="#建议优先了解以下几个关键词：Python-多版本、虚拟环境、uv、pip…" class="headerlink" title="建议优先了解以下几个关键词：Python 多版本、虚拟环境、uv、pip…"></a>建议优先了解以下几个关键词：Python 多版本、虚拟环境、uv、pip…</h3><h2 id=""><a href="#" class="headerlink" title=""></a></h2><h2 id="为什么选择树莓派-5？"><a href="#为什么选择树莓派-5？" class="headerlink" title="为什么选择树莓派 5？"></a>为什么选择树莓派 5？</h2><p>树莓派 5 为 AI 应用部署提供了理想平台：</p>
+<ul>
+<li></li>
+</ul>
+<p>• 更强的性能：BCM2712 四核 Cortex-A76 CPU</p>
+<ul>
+<li></li>
+</ul>
+<p>• PCIe 接口：支持 NVMe SSD</p>
+<ul>
+<li></li>
+</ul>
+<p>• 双 4K 显示输出</p>
+<ul>
+<li></li>
+</ul>
+<p>• 低功耗：约 5W</p>
+<ul>
+<li></li>
+</ul>
+<p>• 开源生态，便宜</p>
+<h2 id="系统要求与准备"><a href="#系统要求与准备" class="headerlink" title="系统要求与准备"></a>系统要求与准备</h2><h3 id="硬件需求"><a href="#硬件需求" class="headerlink" title="硬件需求"></a>硬件需求</h3><p><img src="/images/articles/wechat-20261126-199/199_01.jpg" alt="文章配图"></p>
+<p>组件</p>
+<p>最低配置</p>
+<p>推荐配置</p>
+<p>CPU</p>
+<p>Raspberry Pi 4</p>
+<p>Raspberry Pi 5</p>
+<p>RAM</p>
+<p>4GB</p>
+<p>8GB</p>
+<p>Storage</p>
+<p>32GB microSD</p>
+<p>128GB+ NVMe SSD</p>
+<p>Power</p>
+<p>5V&#x2F;3A USB-C</p>
+<p>5V&#x2F;5A PD</p>
+<h3 id="软件环境准备"><a href="#软件环境准备" class="headerlink" title="软件环境准备"></a>软件环境准备</h3><p>更新系统并安装基础工具：<br>sudo apt update &amp;&amp; sudo apt upgrade -y<br>sudo apt install -y git curl wget vim build-essential</p>
+<h2 id="依赖项安装"><a href="#依赖项安装" class="headerlink" title="依赖项安装"></a>依赖项安装</h2><h3 id="Python-环境配置"><a href="#Python-环境配置" class="headerlink" title="Python 环境配置"></a>Python 环境配置</h3><p>使用 Pyenv 安装 Python 3.11：<br>curl <a target="_blank" rel="noopener" href="https://pyenv.run/">https://pyenv.run</a> | bash<br>export PYENV_ROOT&#x3D;”$HOME&#x2F;.pyenv”<br>pyenv install 3.11.9<br>pyenv global 3.11.9</p>
+<h3 id="核心依赖安装"><a href="#核心依赖安装" class="headerlink" title="核心依赖安装"></a>核心依赖安装</h3><h1 id="Python-虚拟环境"><a href="#Python-虚拟环境" class="headerlink" title="Python 虚拟环境"></a>Python 虚拟环境</h1><p>mkdir -p ~&#x2F;hermes-agent &amp;&amp; cd ~&#x2F;hermes-agent<br>python -m venv venv &amp;&amp; source venv&#x2F;bin&#x2F;activate</p>
+<h1 id="系统级依赖"><a href="#系统级依赖" class="headerlink" title="系统级依赖"></a>系统级依赖</h1><p>sudo apt install -y libffi-dev libssl-dev libpq-dev <br>libxml2-dev libxslt1-dev zlib1g-dev <br>pkg-config cmake gcc g++</p>
+<h3 id="Python-包依赖"><a href="#Python-包依赖" class="headerlink" title="Python 包依赖"></a>Python 包依赖</h3><p>pip install hermes-agent fastapi uvicorn pydantic torch transformers python-dotenv</p>
+<h2 id="Hermes-Agent-部署步骤"><a href="#Hermes-Agent-部署步骤" class="headerlink" title="Hermes Agent 部署步骤"></a>Hermes Agent 部署步骤</h2><h3 id="从-GitHub-克隆源码"><a href="#从-GitHub-克隆源码" class="headerlink" title="从 GitHub 克隆源码"></a>从 GitHub 克隆源码</h3><p>cd ~&#x2F;hermes-agent<br>git clone <a target="_blank" rel="noopener" href="https://github.com/hermes-ai/agent.git">https://github.com/hermes-ai/agent.git</a> .<br>git checkout v1.0.0<br>pip install -e .</p>
+<h3 id="配置环境变量"><a href="#配置环境变量" class="headerlink" title="配置环境变量"></a>配置环境变量</h3><p>创建 .env 文件：<br>HERMES_API_KEY&#x3D;your_api_key_here<br>OPENAI_API_KEY&#x3D;your_openai_key<br>HOST&#x3D;0.0.0.0<br>PORT&#x3D;8000</p>
+<h3 id="启动服务"><a href="#启动服务" class="headerlink" title="启动服务"></a>启动服务</h3><h1 id="开发模式"><a href="#开发模式" class="headerlink" title="开发模式"></a>开发模式</h1><p>uvicorn app.main:app –reload –host 0.0.0.0 –port 8000</p>
+<h1 id="生产模式"><a href="#生产模式" class="headerlink" title="生产模式"></a>生产模式</h1><p>sudo nano &#x2F;etc&#x2F;systemd&#x2F;hermes-agent.service</p>
+<h1 id="配置-systemd-服务…"><a href="#配置-systemd-服务…" class="headerlink" title="配置 systemd 服务…"></a>配置 systemd 服务…</h1><p>sudo systemctl enable hermes-agent<br>sudo systemctl start hermes-agent</p>
+<h2 id="性能优化技巧"><a href="#性能优化技巧" class="headerlink" title="性能优化技巧"></a>性能优化技巧</h2><h3 id="CPU-频率调整"><a href="#CPU-频率调整" class="headerlink" title="CPU 频率调整"></a>CPU 频率调整</h3><p>echo performance | sudo tee &#x2F;sys&#x2F;devices&#x2F;system&#x2F;cpu&#x2F;cpu*&#x2F;cpufreq&#x2F;scaling_governor</p>
+<h3 id="NVMe-SSD-加速"><a href="#NVMe-SSD-加速" class="headerlink" title="NVMe SSD 加速"></a>NVMe SSD 加速</h3><p>sudo mkfs.ext4 &#x2F;dev&#x2F;nvme0n1p1<br>sudo mount &#x2F;dev&#x2F;nvme0n1p1 &#x2F;mnt&#x2F;nvme</p>
+<h3 id="Docker-部署"><a href="#Docker-部署" class="headerlink" title="Docker 部署"></a>Docker 部署</h3><p>curl -fsSL <a target="_blank" rel="noopener" href="https://get.docker.com/">https://get.docker.com</a> -o get-docker.sh<br>sudo sh get-docker.sh<br>docker run -d –name hermes -p 8000:8000 -e HERMES_API_KEY&#x3D;your_key hermes-agent</p>
+<h2 id="常见问题解决"><a href="#常见问题解决" class="headerlink" title="常见问题解决"></a>常见问题解决</h2><h3 id="Q1-Python-版本冲突"><a href="#Q1-Python-版本冲突" class="headerlink" title="Q1: Python 版本冲突"></a>Q1: Python 版本冲突</h3><p>解决方案：使用 pyenv 安装新版本<br>pyenv install 3.11.9 &amp;&amp; pyenv global 3.11.9</p>
+<h3 id="Q2-pip-安装失败"><a href="#Q2-pip-安装失败" class="headerlink" title="Q2: pip 安装失败"></a>Q2: pip 安装失败</h3><p>解决方案：升级 certifi<br>pip install –upgrade certifi<br>sudo apt install -y ca-certificates</p>
+<h3 id="Q3-内存不足"><a href="#Q3-内存不足" class="headerlink" title="Q3: 内存不足"></a>Q3: 内存不足</h3><p>解决方案：增加交换空间，减少 workers<br>sudo dphys-swapfile swapoff</p>
+<h1 id="编辑-etc-dphys-swapfile-设置-CONF-SWAPSIZE-2048"><a href="#编辑-etc-dphys-swapfile-设置-CONF-SWAPSIZE-2048" class="headerlink" title="编辑 &#x2F;etc&#x2F;dphys-swapfile 设置 CONF_SWAPSIZE&#x3D;2048"></a>编辑 &#x2F;etc&#x2F;dphys-swapfile 设置 CONF_SWAPSIZE&#x3D;2048</h1><p>sudo dphys-swapfile setup &amp;&amp; sudo dphys-swapfile swapon</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li></li>
+</ul>
+<p>• Hermes Agent GitHub</p>
+<ul>
+<li></li>
+</ul>
+<p>• Raspberry Pi 5 官方规格</p>
+<ul>
+<li></li>
+</ul>
+<p>• Python Installation Guide</p>
+<ul>
+<li></li>
+</ul>
+<p>• Raspberry Pi Forums</p>
+<ul>
+<li></li>
+</ul>
+<p>• Hugging Face Edge Models</p>
+<ul>
+<li></li>
+</ul>
+<p>• FastAPI Documentation</p>
+<ul>
+<li></li>
+</ul>
+<p>• Uvicorn Server Guide</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/VnjcPcLSHOELXRkUBjQdEg">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/wechat-20261126-198/"><span>← 较新</span><strong>纸上江湖与心里的江湖</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-200/"><span>较早 →</span><strong>《解忧杂货店》最戳我的，不是故事，是这三个字</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

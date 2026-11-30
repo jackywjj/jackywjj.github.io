@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Harness 说“一切皆插件”，我拆完却发现…… · 杰克的AI实验室</title>
+  <meta name="description" content="继续研究 DeepSeek Harness 插件系统后，我反而认同它保留 TypeScript 和工程规范这道门槛：生产级 Agent 不能只靠自然语言，还要设">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-139/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>Harness 说“一切皆插件”，我拆完却发现……</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-139/139_cover.jpg" alt="封面"></p>
+<p>上一篇写完 DeepSeek Harness 的本地部署和第一次使用以后，这几天我又继续看了它的开发者文档，重点是插件这一块。</p>
+<p>刚开始看，我的第一反应是：现在大家都在讲自然语言开发，为什么它还要让开发者写 TypeScript、定义依赖、注册服务和事件？</p>
+<p>但仔细想了一下，我的判断反而变了：<strong>这道门槛可能不是它的缺点，而是它真正想做生态的基础。</strong></p>
+<h2 id="Web-只是入口，真正干活的是本地服务"><a href="#Web-只是入口，真正干活的是本地服务" class="headerlink" title="Web 只是入口，真正干活的是本地服务"></a>Web 只是入口，真正干活的是本地服务</h2><p>DeepSeek Harness 虽然从 Web 页面进入，但真正执行任务的是本地 dsh 进程。选中工作区以后，Agent 才能在权限范围内读写文件、运行命令。</p>
+<p>所以说白了，Web 只是客户端，本机同时承担服务端和执行环境。未来如果增加账号、认证和安全访问机制，理论上可以从移动端连接本地或远程服务。不过这只是我的推测，不是现有能力。</p>
+<p><img src="/images/articles/wechat-20261126-139/139_01.jpg" alt="文章配图"></p>
+<h2 id="插件不是一段提示词，而是一项工程能力"><a href="#插件不是一段提示词，而是一项工程能力" class="headerlink" title="插件不是一段提示词，而是一项工程能力"></a>插件不是一段提示词，而是一项工程能力</h2><p>再看插件，DeepSeek Harness 的核心理念是“一切皆插件”。模型适配器、工具、会话日志、沙箱、Agent Loop，甚至 Web UI，都可以作为插件组合和替换。</p>
+<p>它和我们平时说的 Skill 有一点像，都是把能力封装起来，在特定任务里调用。但官方的 TypeScript 示例还要求插件声明依赖，通过 apply(ctx) 注册工具，并定义输入、输出和执行逻辑。</p>
+<p>自然语言告诉模型“什么时候用”，代码保证“怎么执行、结果长什么样”。两层放在一起，才像可以反复使用的产品能力。</p>
+<p><img src="/images/articles/wechat-20261126-139/139_02.jpg" alt="文章配图"></p>
+<h2 id="我后来想明白了：这个门槛是在逼你先设计"><a href="#我后来想明白了：这个门槛是在逼你先设计" class="headerlink" title="我后来想明白了：这个门槛是在逼你先设计"></a>我后来想明白了：这个门槛是在逼你先设计</h2><p>一个演示功能，可以先跑起来再说；一个准备放进生产环境、甚至做成商品的插件，就不能只写一句“帮我完成某某任务”。你必须提前想清楚：它依赖什么，能访问哪些数据，失败以后怎么办，卸载时怎样清理，哪些参数可以配置，哪些结果必须记录。</p>
+<p>官方的开发清单还要求说明服务 API、扩展点和已知限制，并通过类型检查、测试和构建验证。意思很直接：<strong>不要先堆功能，先把能力边界设计清楚。</strong></p>
+<h2 id="生产级-Agent，不能只靠自然语言"><a href="#生产级-Agent，不能只靠自然语言" class="headerlink" title="生产级 Agent，不能只靠自然语言"></a>生产级 Agent，不能只靠自然语言</h2><p>这一点和我最近做 Agent 工作流时遇到的问题很像。“生成出来”不等于“可以交付”。结果是否完整，可以让另一个模型检查，这是软门禁；目录能不能写、命令是否必须拒绝，则要由代码确定，这是硬门禁。</p>
+<p>还有一些问题既不是简单的对错，也不能完全交给模型。比如方案到底值几分、业务上能不能接受，最后仍然需要人判断。生产级 Agent 至少要把三层放在一起：<strong>代码守住客观底线，模型处理弹性判断，人类负责最终验收。</strong></p>
+<p>有了 TypeScript、服务接口和事件机制，哪些事情由谁决定，反而更容易说清楚。</p>
+<p><img src="/images/articles/wechat-20261126-139/139_03.jpg" alt="文章配图"></p>
+<h2 id="它想建的，可能更像一个-Agent-App-Store"><a href="#它想建的，可能更像一个-Agent-App-Store" class="headerlink" title="它想建的，可能更像一个 Agent App Store"></a>它想建的，可能更像一个 Agent App Store</h2><p>官方仓库已经用 dsh-plugin 主题帮助社区发现插件。再结合 profile、bundle 和 patch，我感觉它想做的不只是工具箱，而是一套可组合、可替换的 Agent 生态。</p>
+<p>这让我想到 Apple 的 App Store。价值不只是“应用多”，还在于共同的能力边界、开发规范和分发方式。门槛也会逼着开发者先回答：插件解决什么问题，放在哪个环节，怎样被稳定调用。</p>
+<p>当然，它目前仍是开发者预览版本，官方也提醒未来会有兼容性破坏。能不能长成这样的生态，还要继续看。</p>
+<h2 id="Harness-不是替马奔跑，而是让方向可控"><a href="#Harness-不是替马奔跑，而是让方向可控" class="headerlink" title="Harness 不是替马奔跑，而是让方向可控"></a>Harness 不是替马奔跑，而是让方向可控</h2><p>“Harness”这个名字挺有意思。把模型想成一匹能力很强的马，它并不替马奔跑，而是用马具、缰绳和规则告诉它往哪里走、什么时候停。</p>
+<p>插件就是这套马具的一部分。它把工具、权限和验收方式装到模型外面，让模型进入一个可控制、可替换、可维护的系统。</p>
+<p>所以看完插件文档以后，我现在反而不希望它把门槛降得太低。做一个玩具，当然可以一句话开干；但要做一个长期能用的 Agent 产品，还是得先设计，再动手。</p>
+<p>下一篇我准备继续拆一拆：一个插件究竟怎样从“功能”变成 Harness 里可以替换的一项能力。</p>
+<p>我会继续分享数字化建设、数字化运营、数字化产品和数字化管理中的一线思考，欢迎关注「玩AI的杰克」。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/iAFbEb2cXXUPDtJTPGw9TA">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

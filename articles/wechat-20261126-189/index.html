@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenClaw、Hermes Agent、Mercury：三个 AI Agent 到底该怎么选？ · 杰克的AI实验室</title>
+  <meta name="description" content="三个工具都在讲&#34;个人 Agent&#34;，但它们解决的其实不是同一个问题。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-189/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>OpenClaw、Hermes Agent、Mercury：三个 AI Agent 到底该怎么选？</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-189/189_cover.jpg" alt="封面"></p>
+<p>最近看 AI Agent 工具，我有个很强烈的感觉：大家嘴上都在说 Agent，但真正比拼的已经不是”能不能调用工具”这么简单了。</p>
+<p>现在的问题变成了：<strong>这个 Agent 以什么方式常驻？记忆放在哪里？工具权限怎么管？从哪个入口触达？能不能长期跑？出了问题能不能收得住？</strong></p>
+<p>这几个问题一摆出来，三个工具的差异就很明显了。它们都不是普通聊天机器人，也都不是单纯的 IDE Copilot，但三者的产品重心完全不一样。</p>
+<p><strong>简单说：</strong></p>
+<ul>
+<li></li>
+</ul>
+<p>• <strong>OpenClaw</strong> 更像一个多渠道 Agent Gateway</p>
+<ul>
+<li></li>
+</ul>
+<p>• <strong>Hermes Agent</strong> 更像一个带长期记忆和技能沉淀能力的自托管个人 Agent</p>
+<ul>
+<li></li>
+</ul>
+<p>• <strong>Mercury</strong> 更像一个权限优先、预算敏感、面向开发者日常工作的本地 Agent 守护进程</p>
+<p>如果你已经入门 AI，想进一步把 Agent 放到自己的工作流里，这三个工具值得放在同一张表里看。但别急着问”谁最强”，先问”我到底要解决什么问题”。</p>
+<h2 id="先给结论：三者不是同一类工具"><a href="#先给结论：三者不是同一类工具" class="headerlink" title="先给结论：三者不是同一类工具"></a>先给结论：三者不是同一类工具</h2><p>工具</p>
+<p>一句话定位</p>
+<p>更适合谁</p>
+<p>关键优势</p>
+<p>主要风险</p>
+<p><strong>OpenClaw</strong><br>多渠道 AI Agent 网关</p>
+<p>想把 Agent 接入 Telegram、WhatsApp、Slack、Web UI 等入口的人</p>
+<p>渠道接入、Gateway、会话路由、多 Agent 工作区</p>
+<p>通道和凭据多，权限边界要认真设计</p>
+<p><strong>Hermes Agent</strong><br>自托管长期个人 Agent</p>
+<p>想要长期记忆、自动技能沉淀、多平台触达的人</p>
+<p>持久记忆、自动技能创建、自托管、MLOps&#x2F;轨迹导出方向</p>
+<p>自主性强，长期运行后要管好记忆和执行边界</p>
+<p><strong>Mercury</strong><br>权限硬化的开发者 Agent</p>
+<p>想在终端、Telegram、GitHub 和计划任务里跑开发工作流的人</p>
+<p>权限审批、Token 预算、SQLite 记忆、Daemon、GitHub 工具</p>
+<p>能力很多，适合技术用户，不适合一上来就全权托管</p>
+<p>这张表背后的逻辑是：**<br>**</p>
+<p><strong>OpenClaw 解决”Agent 从哪里接入人”，Hermes 解决”Agent 如何长期成长”，Mercury 解决”Agent 如何安全地替开发者做事”。</strong></p>
+<p>这三个角度都重要，但优先级取决于你的场景。</p>
+<h2 id="01｜OpenClaw：重点不是-Agent-本身，而是-Gateway"><a href="#01｜OpenClaw：重点不是-Agent-本身，而是-Gateway" class="headerlink" title="01｜OpenClaw：重点不是 Agent 本身，而是 Gateway"></a>01｜OpenClaw：重点不是 Agent 本身，而是 Gateway</h2><p>OpenClaw 官方文档对自己的定义很直接：它是一个自托管 Gateway，把 Discord、Google Chat、iMessage、Matrix、Teams、Signal、Slack、Telegram、WhatsApp、Zalo 等渠道连接到 AI coding agents。你运行一个 Gateway 进程，就能把不同消息入口接到一个始终可用的 AI 助手上。</p>
+<p>这个定位很关键。</p>
+<p>很多人第一次看 OpenClaw，会把它理解成”另一个 Agent 框架”。但更准确的理解是：<strong>它在解决 Agent 的入口、路由和会话交付问题。</strong></p>
+<p><strong>为什么这件事重要？</strong></p>
+<p>因为真实工作里，人并不总是坐在一个网页聊天框前。你可能在电脑上发起任务，出门后想在手机上看进度；你可能在 Telegram 上让 Agent 查资料，在 Web 控制台里看会话，在 Slack 群里让团队一起参与。这个时候，Agent 的问题就不是”模型会不会回答”，而是”消息能不能送到正确的人、正确的会话、正确的设备”。</p>
+<p>OpenClaw 的官方文档里提到，它有 Web Control UI、移动节点、多渠道网关、多 Agent 路由、媒体支持等能力。它的 Agent runtime 使用一个 workspace 作为工作目录，还会注入 AGENTS.md、SOUL.md、TOOLS.md、USER.md 等上下文文件。这个设计有意思：它不是把 Agent 当作一次性聊天，而是把 Agent 当成一个有工作目录、有身份、有工具约定、有会话存储的运行体。</p>
+<p><img src="/images/articles/wechat-20261126-189/189_01.jpg" alt="文章配图"></p>
+<p>如果你的核心诉求是”我想让 Agent 跟着人走，而不是困在一个终端窗口里”，OpenClaw 就很对味。</p>
+<p><strong>但这里也有一个坑：渠道越多，凭据越多，权限越复杂。</strong></p>
+<p>一旦 Agent 能进 Telegram、WhatsApp、Slack、文件系统、工具链、代码仓库，它就不只是一个聊天助手了。它变成了一个带账号、带会话、带执行能力的自动化入口。这个东西放在个人机器上随便跑，真的要小心。</p>
+<p><strong>我的建议是</strong>：OpenClaw 更适合放在隔离环境或专门服务器里，把渠道 allowlist、工作区权限、工具执行策略先收紧，再逐步打开能力。</p>
+<h2 id="02｜Hermes-Agent：重点是”长期记忆-自动技能沉淀”"><a href="#02｜Hermes-Agent：重点是”长期记忆-自动技能沉淀”" class="headerlink" title="02｜Hermes Agent：重点是”长期记忆 + 自动技能沉淀”"></a>02｜Hermes Agent：重点是”长期记忆 + 自动技能沉淀”</h2><p>Hermes Agent 的官方说法很有野心：它是 Nous Research 做的开源自治 Agent，运行在你的服务器或电脑上，拥有持久记忆、自动技能创建、多平台 Gateway、计划任务、并行子 Agent、浏览器和 Web 控制能力。</p>
+<p>这套能力组合看上去很满，但 Hermes 最值得关注的不是”工具多”，而是它对长期运行的理解。</p>
+<p>传统 AI 助手最烦人的地方是什么？你每次开一个新会话，都得重新解释项目背景、偏好、目录结构、之前做过什么、哪些坑不要再踩。说实话，这个体验挺折磨的。你本来想让 AI 替你省时间，结果变成了你每天给它做入职培训。</p>
+<p>Hermes 的主张就是：<strong>Agent 应该越用越懂你。</strong></p>
+<p>它强调 Persistent Memory，能记住项目、偏好和环境；它还强调 Automated Skill Creation，当它解决一个困难问题后，会写成可复用的 skill 文档，下次不再从零开始。这一点对技术人员很有吸引力，因为我们日常工作里有大量”第一次很难，第二次应该自动化”的事情。</p>
+<p><strong>比如：</strong></p>
+<ul>
+<li></li>
+</ul>
+<ol>
+<li>第一次排查某个 CI 问题，你花了半小时整理命令和判断路径</li>
+</ol>
+<ul>
+<li></li>
+</ul>
+<ol start="2">
+<li>Hermes 记录成一个 skill</li>
+</ol>
+<ul>
+<li></li>
+</ul>
+<ol start="3">
+<li>下次类似问题出现，它直接按这条路径走</li>
+</ol>
+<p>这就不是普通问答了，这是把经验沉淀成可执行知识。</p>
+<p>Hermes 还有一个偏 MLOps 的方向：它提到可以生成训练数据、运行 RL 实验、导出 trajectories 用于微调。这个点非常适合对 Agent 轨迹、训练数据、自动化评估感兴趣的技术团队。它不像单纯个人助理，更像一个可以长期观察、记录、复盘、沉淀的实验平台。</p>
+<p><strong>但 Hermes 的风险也在这里：越强调长期记忆和自动成长，越需要治理。</strong></p>
+<p>记忆不是越多越好，技能也不是越多越好。如果没有清理机制、权限边界和人工复核，长期运行的 Agent 很容易积累过时信息、错误经验和不该保存的上下文。对个人来说，这可能只是体验问题；对团队或企业来说，这就是知识污染和合规风险。</p>
+<p>所以 Hermes 更适合那些愿意认真维护 Agent 工作区的人。你不能只把它当”装上就完事”的工具，而要把它当成一个长期同事：要给边界、要看记录、要清理记忆、要审查自动生成的技能。</p>
+<h2 id="03｜Mercury：重点是权限、预算和开发者日常"><a href="#03｜Mercury：重点是权限、预算和开发者日常" class="headerlink" title="03｜Mercury：重点是权限、预算和开发者日常"></a>03｜Mercury：重点是权限、预算和开发者日常</h2><p>Mercury 给我的第一印象很实在：它没有上来就喊”完全自治”，而是把权限硬化、Token 预算、CLI&#x2F;Telegram、GitHub、计划任务这些东西摆在台面上。</p>
+<p>官方页面里写得很清楚：Mercury 有 31 个内置工具、技能系统、多 Agent 编排、GitHub companion、权限硬化，可以 24&#x2F;7 从终端或 Telegram 运行。它的权限模型包括目录级读写范围、命令 blocklist、pending approval flow，以及 Ask Me &#x2F; Allow All 模式。</p>
+<p>这对开发者很重要。</p>
+<p>我自己做技术这么多年，对”Agent 自动执行命令”这件事一直又兴奋又警惕。兴奋是因为它真的能省时间：读文件、改代码、跑测试、提 PR、查 issue，这些工作 Agent 做起来很顺。警惕是因为它一旦误操作，破坏力也很真实。</p>
+<p>Mercury 的方向就是把这个矛盾摊开：**<br>**</p>
+<p><strong>你可以让 Agent 干活，但不要假装权限问题不存在。</strong></p>
+<p>它的几个设计点很适合开发场景：</p>
+<p>设计点</p>
+<p>说明</p>
+<p><strong>权限审批</strong><br>危险动作不应该悄悄执行</p>
+<p><strong>文件范围控制</strong><br>Agent 不应该默认读写整个家目录</p>
+<p><strong>命令 blocklist</strong><br>某些命令天然应该被拦住</p>
+<p><strong>Token 预算</strong><br>长跑型 Agent 不能不管成本</p>
+<p><strong>SQLite 记忆</strong><br>偏好、目标、项目、决策可以结构化保存</p>
+<p><strong>Daemon 模式</strong><br>需要时可以长期后台运行</p>
+<p><strong>GitHub 工具</strong><br>PR、issue、review 这些开发者工作流可以直接接上</p>
+<p><img src="/images/articles/wechat-20261126-189/189_02.jpg" alt="文章配图"></p>
+<p>如果你是已经会用 AI 的 IT 人员，想把 Agent 真正放进自己的开发流里，我会建议你重点研究 Mercury。它不一定是三者里最”宏大”的，但它很接近开发者每天会遇到的问题：能不能跑命令？能不能改文件？能不能记住偏好？能不能别把账单跑爆？能不能出事前问我一句？</p>
+<p>这个方向很朴素，但很关键。</p>
+<h2 id="04｜怎么选：按场景，而不是按热度"><a href="#04｜怎么选：按场景，而不是按热度" class="headerlink" title="04｜怎么选：按场景，而不是按热度"></a>04｜怎么选：按场景，而不是按热度</h2><p>如果只看功能列表，三个工具都会显得很强。可选型不能看谁写得更热闹，要看你的场景。</p>
+<h3 id="场景一：你想把-Agent-接到多个聊天入口"><a href="#场景一：你想把-Agent-接到多个聊天入口" class="headerlink" title="场景一：你想把 Agent 接到多个聊天入口"></a>场景一：你想把 Agent 接到多个聊天入口</h3><p><strong>选 OpenClaw。</strong></p>
+<p>比如你希望通过 Telegram、Slack、WhatsApp、Web UI 都能触发 Agent，希望团队或个人可以在不同设备上继续会话，那 OpenClaw 的 Gateway 思路更贴近需求。</p>
+<p>这里的重点不是让 Agent 写代码多厉害，而是让 Agent 成为一个”可被消息系统触达的持续服务”。</p>
+<h3 id="场景二：你想做一个长期陪跑的个人-Agent"><a href="#场景二：你想做一个长期陪跑的个人-Agent" class="headerlink" title="场景二：你想做一个长期陪跑的个人 Agent"></a>场景二：你想做一个长期陪跑的个人 Agent</h3><p><strong>选 Hermes Agent。</strong></p>
+<p>如果你更在意长期记忆、自动技能沉淀、多平台触达，甚至想研究 Agent 轨迹和训练数据，那 Hermes 的方向更合适。它像一个会成长的个人系统，不只是一个工具入口。</p>
+<p>但你要准备好维护它的记忆和技能库。长期系统最怕的不是空白，而是沉淀了一堆半真半假的东西。</p>
+<h3 id="场景三：你想把-Agent-用在开发者日常工作"><a href="#场景三：你想把-Agent-用在开发者日常工作" class="headerlink" title="场景三：你想把 Agent 用在开发者日常工作"></a>场景三：你想把 Agent 用在开发者日常工作</h3><p><strong>选 Mercury。</strong></p>
+<p>如果你的核心需求是本地终端、GitHub、文件读写、命令执行、计划任务、Telegram 远程触达，而且你非常在意权限审批和成本控制，那 Mercury 更贴近开发者工作台。</p>
+<p>它不是把”安全”写在介绍最后，而是把权限模型放进产品骨架里。这个点我很喜欢。</p>
+<h2 id="05｜我的个人观点：Agent-选型，别只看”自主性”"><a href="#05｜我的个人观点：Agent-选型，别只看”自主性”" class="headerlink" title="05｜我的个人观点：Agent 选型，别只看”自主性”"></a>05｜我的个人观点：Agent 选型，别只看”自主性”</h2><p>最后说点个人观点。</p>
+<p>现在很多 Agent 产品都喜欢强调自主性，听起来很酷：自动规划、自动执行、自动调用工具、自动生成结果。刚开始确实很爽，好像终于有人替你干活了。</p>
+<p>但用久了你会发现，真正决定一个 Agent 能不能长期用的，不是它有多激进，而是它能不能被控制。</p>
+<p><strong>能记住该记住的，忘掉该忘掉的。</strong></p>
+<p><strong>能执行该执行的，拦住不该执行的。</strong></p>
+<p><strong>能主动找你，但不打扰你。</strong></p>
+<p><strong>能长期运行，但不会悄悄失控。</strong></p>
+<p>从这个角度看，OpenClaw、Hermes、Mercury 分别代表了 Agent 产品的三个重要方向：<strong>入口、记忆、边界</strong>。</p>
+<ul>
+<li></li>
+</ul>
+<p>• OpenClaw 解决入口，让 Agent 不再困在一个聊天框里</p>
+<ul>
+<li></li>
+</ul>
+<p>• Hermes 解决成长，让 Agent 不再每次都像新员工</p>
+<ul>
+<li></li>
+</ul>
+<p>• Mercury 解决边界，让 Agent 不再像一个拿着管理员权限到处乱跑的实习生</p>
+<p>如果你问我个人会怎么用，我的选择是这样的：个人消息入口和多渠道触达，我会看 OpenClaw；长期知识沉淀和技能库，我会看 Hermes；真正接到代码仓库和终端执行，我会优先看 Mercury。</p>
+<p><strong>一句话：Agent 的下一阶段，不是谁更像人，而是谁更像一个可治理、可复盘、可长期协作的工作系统。</strong></p>
+<p><img src="/images/articles/wechat-20261126-189/189_03.jpg" alt="文章配图"></p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li></li>
+</ul>
+<p>• OpenClaw 官方文档[1]</p>
+<ul>
+<li></li>
+</ul>
+<p>• OpenClaw Agent Runtime[2]</p>
+<ul>
+<li></li>
+</ul>
+<p>• Hermes Agent 官方网站[3]</p>
+<ul>
+<li></li>
+</ul>
+<p>• Mercury 官方网站[4]</p>
+<ul>
+<li></li>
+<li></li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/-A8DkbhVUiSDmid6-HMXHQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

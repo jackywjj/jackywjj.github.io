@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GPT-6 Astra最佳实践，建议收藏 · 杰克的AI实验室</title>
+  <meta name="description" content="回答太长、问个不停、检查没完？五个工作与生活场景，五段可复制提示词，把任务交代清楚。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-116/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>GPT-6 Astra最佳实践，建议收藏</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-116/116_cover.jpg" alt="封面"></p>
+<p>技术实践者手记 玩AI的杰克</p>
+<p>同样用 GPT-6 Astra为什么你总在返工？</p>
+<p>五个真实使用场景，五段可直接改用的提示词。</p>
+<p>先说清楚，再让 AI 开工</p>
+<p>工作生活</p>
+<p>让 AI 写个方案，它问个不停；让它给个建议，它回了一篇长文。</p>
+<p>我看完 OpenAI 的提示词最佳实践，归纳成五件事：交付要明确、规则要一致、表达要具体、分工要合适、检查要有范围。官方原文</p>
+<p>从技术负责人的角度，我更关心怎么把这些要求变成可执行的任务。下面是按工作和生活场景写的中文示例，可以直接改着用。</p>
+<p>01</p>
+<p>PART</p>
+<p>回答太长</p>
+<p>把交付格式写进任务</p>
+<p>场景：想比较三款吸尘器，结果收到一大段技术科普。</p>
+<p>做法：明确读者、比较维度和篇幅。把这段放在任务开头：</p>
+<p>可复制提示词</p>
+<p>给不懂参数的家人看。用一张表比较这三款吸尘器的价格、重量和清洁维护难度，注明价格来源与日期。最后用两句话推荐一款，说明适合谁。查不到的标注“待核实”。</p>
+<p>关键是说清楚“我要拿这个结果做什么”。</p>
+<p>02</p>
+<p>PART</p>
+<p>问个不停</p>
+<p>区分必须问和可以先做</p>
+<p>场景：让 AI 筹备一次内部分享，它连标题怎么起都要等你拍板。</p>
+<p>做法：提前交代能自行决定的部分，把关键问题集中起来：</p>
+<p>可复制提示词</p>
+<p>帮我准备一场面向非技术同事的 30 分钟 AI 分享，交付六页提纲和一个现场练习。标题和案例由你选择。只有缺失信息会改变主题、预算或受众时才问我；等待期间先完成不受影响的部分。</p>
+<p>需要批准的外部动作，先准备好可审阅的内容，再处理批准步骤。</p>
+<p>03</p>
+<p>PART</p>
+<p>不按当前要求做</p>
+<p>让它指出冲突规则</p>
+<p>场景：你要一篇简短文章，旧写作规则却要求必须写长文、必须配五张图。</p>
+<p>做法：在有项目文件的 Codex 中发送：</p>
+<p>可复制提示词</p>
+<p>检查本次任务涉及的 AGENTS.md 和 Skills。找出与“800 字以内、一张正文插图”冲突的通用要求，列出文件路径、相关原句和调整建议。本轮只检查，不改文件。我的本次明确要求优先于通用写作模板；保留适用的安全与授权边界。</p>
+<p>看到具体冲突后再修改，避免把有用的项目规则一起删掉。</p>
+<p>04</p>
+<p>PART</p>
+<p>检查没完没了</p>
+<p>提前约定验收清单</p>
+<p>场景：只改了报名页上的活动日期，AI 却不断扩大检查范围。</p>
+<p>做法：把此次改动必须通过的检查列出来：</p>
+<p>可复制提示词</p>
+<p>将报名页活动日期改为【日期】。核对页面显示、相关文案和报名截止时间是否一致，完成项目要求及受影响功能的必要检查。若没有新问题，交付修改结果和检查结论；只有发现影响范围扩大时，再增加检查并说明原因。</p>
+<p>省掉重复检查，保留真正能发现问题的检查。</p>
+<p>05</p>
+<p>PART</p>
+<p>大任务一直排队</p>
+<p>拆开互不依赖的工作</p>
+<p>场景：做活动方案，需要同时比较场地、整理报名流程。</p>
+<p>做法：在支持子 Agent 的工具中明确分工：</p>
+<p>可复制提示词</p>
+<p>场地比较和报名流程可以独立进行，请分别处理，最多使用两个子 Agent。统一按【人数、日期、预算】作为前提，最后由主 Agent 汇总，检查时间安排和费用是否冲突。若拆分没有明显收益，就由一个 Agent 完成。</p>
+<p>这是争取更快完成的方法，不能直接理解为更省 Token。</p>
+<p>最后一步这些提示词放在哪里？</p>
+<p>偶尔用一次，直接放在当前任务里。反复适用的表达偏好可以整理成长期规则；只有某个项目需要的约束，放进该项目的 AGENTS.md。不要把每次任务的日期、预算都写成永久要求。</p>
+<p>改完后，挑一个真实任务，记录三件事：等了多久、返工几次、结果能否直接用。有用量记录，再一起比较。</p>
+<p>技术实践者手记</p>
+<p>让 AI 用得更顺，先从把一件事交代清楚开始。</p>
+<p><img src="/images/articles/wechat-20261126-116/116_01.png" alt="文章配图"></p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/E6tH6DQueO_AysIOhDV2pA">公众号原文</a></p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>11. 一份主稿，怎样让WorkBuddy适配多个平台 · 杰克的AI实验室</title>
+  <meta name="description" content="同一个主题，公众号写一篇，头条又写一篇，短视频再单独编一遍。最初只是表达不同，几次修改以后，数字、判断和案例细节也开始不一致。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/wechat-20261126-040/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-10-26T00:00:00.000Z">2026.10.26</time>
+      
+    </div>
+    <h1>11. 一份主稿，怎样让WorkBuddy适配多个平台</h1>
+  </header>
+  <div class="prose"><p><img src="/images/articles/wechat-20261126-040/040_cover.jpg" alt="封面"></p>
+<p>WorkBuddy实操系列 · 11</p>
+<ol start="11">
+<li>一份主稿，怎样让WorkBuddy适配多个平台</li>
+</ol>
+<p>✦ ─ ✦</p>
+<p>玩AI的杰克</p>
+<p>同一个主题，公众号写一篇，头条又写一篇，短视频再单独编一遍。最初只是表达不同，几次修改以后，数字、判断和案例细节也开始不一致。</p>
+<p>留一份主稿作为事实源，再做平台适配。事实修订有一个入口，标题和叙述可以变化，文章才不容易变成几个互相漂移的版本。</p>
+<p>STEP</p>
+<p>先把事实和作者口径整理好</p>
+<p>01</p>
+<p>保存input&#x2F;materials.md，内容明确标为虚构教学材料：</p>
+<p>text</p>
+<p>项目记录：接口开发完成，联调尚未通过。</p>
+<p>问题记录：重复同步问题3个，已修复2个。</p>
+<p>方法判断：先核对材料状态，再形成汇报。</p>
+<p>未知项：验收窗口未确认。</p>
+<p>禁止新增：客户名称、收益数字、上线日期、作者亲测经历。</p>
+<p>作者介绍使用真实公开信息；案例是虚构练习，两者不要混在一起。不能因为采用第一人称，就把教学情境写成自己的客户项目。</p>
+<p>先确定核心观点：AI生成文件以后仍需核对数字与状态。这个判断适合文章，也能转成口播；不需要为每个平台发明一个更夸张的结论。</p>
+<p>STEP</p>
+<p>一份内容包，保留一个主版本</p>
+<p>02</p>
+<p>text</p>
+<p>article&#x2F;</p>
+<p>├── content.md</p>
+<p>├── research.md</p>
+<p>├── assets&#x2F;</p>
+<p>└── platforms&#x2F;</p>
+<p>├── wechat&#x2F;</p>
+<p>├── toutiao&#x2F;</p>
+<p>└── short-video&#x2F;</p>
+<p>主稿存事实、论点与主要叙事；research记录来源与核验；assets保存素材；platforms只存差异。平台稿修改不能反向覆盖主稿，需要改事实就先更新content.md。</p>
+<p>文件名和目录是教学约定，不是平台必须识别的配置。让WorkBuddy读取前，确认当前工作空间就是这份内容包。</p>
+<p>STEP</p>
+<p>先完成主稿，再拆适配要求</p>
+<p>03</p>
+<p>text</p>
+<p>读取materials.md，先生成一份主稿提纲。</p>
+<p>观点围绕数字与状态核对，区分教学案例和作者方法判断。</p>
+<p>不增加未经核验的经历、收益或完成时间。</p>
+<p>确认提纲后生成content.md，并记录事实清单到research.md。</p>
+<p>本轮不上传、不发布。</p>
+<p>主稿通过事实检查以后，再明确公众号需要连贯解释、头条需要独立阅读语境、口播需要听得懂的表达。适配的原因是媒介不同，不是平台允许事实变动。</p>
+<p>这次资料说明也要分开：公众号若有补充文件，可以在材料准备附近以普通正文说明；头条稿不携带微信专属互动提示、二维码或草稿状态。</p>
+<p><img src="/images/articles/wechat-20261126-040/040_01.png" alt="文章配图"></p>
+<p>STEP</p>
+<p>让工具交出差异表，而不是只交新稿</p>
+<p>04</p>
+<p>text</p>
+<p>以content.md为唯一事实源生成平台适配。</p>
+<p>公众号保留完整教程与操作指令，按选定主题排版。</p>
+<p>头条调整开头和标题，不携带微信互动句。</p>
+<p>口播提纲用可说出的句子，保留联调与开发的区别。</p>
+<p>输出platforms内的文件和checks&#x2F;adaptation-diff.md。</p>
+<p>差异表列标题、结构、链接、互动与事实变化；事实不得新增。</p>
+<p>如果口播为了短，把“开发完成，联调未通过”剪成“接口完成”，意思就可能变了。更短的表达仍要保留影响判断的信息。</p>
+<p>正文代码在文章里可以完整展示，口播里应解释它验证什么，具体代码留在相应文字材料中。不能要求观众通过一闪而过的几行代码自己补上关键步骤。</p>
+<p>STEP</p>
+<p>排版与发布能力分别验收</p>
+<p>05</p>
+<p>公众号本系列采用橙青映像，正文17px、紧凑章节标题，一张正文讲解图和一张独立封面。排版Skill负责HTML呈现，发布工具负责按授权提交，不能把生成HTML说成平台已接收。</p>
+<p>text</p>
+<p>先检查各稿数字、阶段、作者和案例属性是否一致。</p>
+<p>公众号HTML不得排入编辑备注、配置或文末来源清单。</p>
+<p>检查图片可加载、手机无横向溢出。</p>
+<p>只交本地预览和检查记录，未经授权不进行任何外部提交。</p>
+<p>排版完成后实际打开预览，检查长代码换行、标题高度与图中文字。主稿里有一张图，HTML里也应只有一张，不把封面重复插入正文。</p>
+<p>发布到草稿箱以后还要回读标题、正文和封面。草稿只是平台中待审的文件，不能标记正式发布。已有草稿修订时按原标识更新，避免重复创建。</p>
+<p>STEP</p>
+<p>修订从主稿开始，保持适配关系</p>
+<p>06</p>
+<p>假设素材确认“已修复2个”要更正为“已修复1个”。先修订主稿与核验记录，再让工具定位所有受影响的稿件，不只改当前打开的那一篇。</p>
+<p>text</p>
+<p>主稿中的问题修复数已按新证据更新。</p>
+<p>请列各平台稿中引用这一事实的位置，只同步相关句子。</p>
+<p>保留平台标题与已确认版式，输出修订记录。</p>
+<p>不改变没有依据的验收日期，不自动提交平台。</p>
+<p>同一份主内容，多种表达，这是长期维护的起点。把事实入口、适配差异和平台状态写清楚，WorkBuddy才能帮你减少重复工作，同时保留能检查的内容链路。</p>
+<p>我是玩AI的杰克，原樊登读书企业版技术负责人、IBM 架构师，有 20 年技术开发与企业数字化实践。持续分享 AI、软件工程和技术运营的经验与思考，欢迎关注。</p>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/vRBXeGm0YkkEcbGK4jS_oQ">公众号原文</a></p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+      <a class="panel" href="/articles/first-reusable-skill/"><span>← 较新</span><strong>怎样把跑通的流程做成自己的第一个 Skill</strong></a>
+    
+    
+      <a class="panel" href="/articles/wechat-20261126-042/"><span>较早 →</span><strong>10. 资料收藏了很多，怎样在下一次工作里用上</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>
