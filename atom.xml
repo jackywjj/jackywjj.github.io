@@ -85,6 +85,20 @@
     <author>
       <name>Jacky Wu</name>
     </author>
+    <id>https://jackywjj.github.io/articles/ai-business-needs-to-delivery/</id>
+    <link href="https://jackywjj.github.io/articles/ai-business-needs-to-delivery/"/>
+    <published>2026-11-08T01:00:00.000Z</published>
+    <summary>
+      <![CDATA[<p>和一位做知识培训的朋友聊过之后，我发现，一个课程能不能帮到人，常常取决于几个具体问题：给哪个岗位的人讲，解决哪件事，学完以后能拿去做什么。做软件也一样。AI 能帮我更快起草方案、实现一部分功能，我还是得先把业务问题弄清楚。</p>
+<p>我原来以为知识培训已经很难做了。聊下]]>
+    </summary>
+    <title>AI 时代，技术人怎样把业务需求变成可交付的工具</title>
+    <updated>2026-11-30T06:28:25.344Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
     <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI Agent" scheme="https://jackywjj.github.io/tags/AI-Agent/"/>
     <category term="软件架构" scheme="https://jackywjj.github.io/tags/%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84/"/>
@@ -273,20 +287,6 @@
     <published>2026-08-29T00:30:00.000Z</published>
     <summary>AI节省工时、改变流程、重做产品和改变商业模式是不同层级，不能用同一组指标证明。</summary>
     <title>企业用AI，先分清提效和重做生意</title>
-    <updated>2026-11-26T16:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="企业数字化" scheme="https://jackywjj.github.io/categories/%E4%BC%81%E4%B8%9A%E6%95%B0%E5%AD%97%E5%8C%96/"/>
-    <category term="AI 工作流" scheme="https://jackywjj.github.io/tags/AI-%E5%B7%A5%E4%BD%9C%E6%B5%81/"/>
-    <category term="团队协作" scheme="https://jackywjj.github.io/tags/%E5%9B%A2%E9%98%9F%E5%8D%8F%E4%BD%9C/"/>
-    <id>https://jackywjj.github.io/articles/prompt-to-team-workflow/</id>
-    <link href="https://jackywjj.github.io/articles/prompt-to-team-workflow/"/>
-    <published>2026-08-27T00:30:00.000Z</published>
-    <summary>提示词只有进入任务契约、品牌资料、审核、版本与反馈流程，才会成为团队生产能力。</summary>
-    <title>怎样把一条好提示词变成团队生产流程</title>
     <updated>2026-11-26T16:00:00.000Z</updated>
   </entry>
 </feed>
