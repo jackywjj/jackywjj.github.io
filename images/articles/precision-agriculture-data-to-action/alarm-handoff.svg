@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="348" viewBox="0 0 640 348" role="img" aria-label="夜班交接前，要能查到三件事">
+<rect width="640" height="348" rx="14" fill="#f5f7fa"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif"><text x="28" y="44" font-size="24" font-weight="bold" fill="#16354a">夜班交接前，要能查到三件事</text>
+<rect x="28" y="68" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="98" font-size="22" fill="#106b75">接单</text><text x="48" y="126" font-size="18" fill="#273a49">谁接到了告警？多久没有回应就转给备班？</text>
+<rect x="28" y="160" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="190" font-size="22" fill="#106b75">核查</text><text x="48" y="218" font-size="18" fill="#273a49">现场看到了什么？设备、网络和读数是否一致？</text>
+<rect x="28" y="252" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="282" font-size="22" fill="#106b75">交班</text><text x="48" y="310" font-size="18" fill="#273a49">谁复核了恢复结果？还有什么需要下一班跟进？</text>
+</g></svg>

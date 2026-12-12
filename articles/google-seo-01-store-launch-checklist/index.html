@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>跨境独立站上线首周，怎么检查 Google 能否找到商品页？ · 杰克的AI实验室</title>
+  <meta name="description" content="用首页、分类页和商品页分别验证发现、抓取、索引与展示。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/google-seo-01-store-launch-checklist/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>跨境独立站上线首周，怎么检查 Google 能否找到商品页？</h1>
+  </header>
+  <div class="prose"><p>美国站的 28L 登机背包已经上架，商品卡能点开。换到 Google 搜，先看到的却是店铺首页。这个结果够不够说明新商品没有收录？得先看首页和商品页分别走到了哪一步。</p>
+<p>案例是一家虚构的旅行收纳用品独立站，商品地址、后台记录和搜索现象均为教学示例。</p>
+<h2 id="先分清四个检查状态"><a href="#先分清四个检查状态" class="headerlink" title="先分清四个检查状态"></a>先分清四个检查状态</h2><ul>
+<li><strong>发现（Discovery）</strong>。Google 通过链接或站点地图等途径得知网页地址。</li>
+<li><strong>抓取（Crawling）</strong>。Googlebot 尝试访问地址以取得网页和相关资源。</li>
+<li><strong>编入索引（Indexing）</strong>。Google 处理内容、评估代表网址，并决定是否存入搜索索引。</li>
+<li><strong>呈现搜索结果（Serving search results）</strong>。用户发出查询时，Google 从可用内容中选择并展示结果。</li>
+</ul>
+<h2 id="先跟着一条商品链接走"><a href="#先跟着一条商品链接走" class="headerlink" title="先跟着一条商品链接走"></a>先跟着一条商品链接走</h2><p>从首页点「登机背包」，再点进黑色 28L 背包。沿途有普通链接，Google 就多了一条找到商品页的路径。站点地图也能提供地址。接下来，Googlebot 要能访问页面、读取正文，Google 才能处理这页是否进入索引。用户搜索时，系统还要根据这次查询决定展示哪些结果。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/fundamentals/how-search-works?hl=zh-cn">Google 搜索运作方式</a></p>
+<p>把这几步分开，新站最容易说混的话就有了答案。「分类里找得到商品」说明网站设计了入口。「网址检查显示已收录」是另一条后台证据。至于搜索某个词是否出现，最后还要看对应市场、网页和时间范围里的搜索表现。</p>
+<p><img src="/images/articles/google-seo-01-store-launch-checklist/illustration-01.png" alt="上线首周怎么查。一条商品网址的四个检查状态"></p>
+<h2 id="先验三种页面，找出问题的范围"><a href="#先验三种页面，找出问题的范围" class="headerlink" title="先验三种页面，找出问题的范围"></a>先验三种页面，找出问题的范围</h2><table>
+<thead>
+<tr>
+<th>检查对象</th>
+<th>看什么</th>
+<th>发现问题后的动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首页</td>
+<td>能否公开访问，链接是否进到重点分类</td>
+<td>登录或跳转异常时，先查站点入口。</td>
+</tr>
+<tr>
+<td>登机背包分类页</td>
+<td>有没有真实商品链接，可否一路点到第 2 页</td>
+<td>新品只在站内搜索出现时，补上可抓取入口。</td>
+</tr>
+<tr>
+<td>28L 商品页</td>
+<td>正确的市场和商品，正文可见，Search Console 状态明确</td>
+<td>少数商品异常时，拿一条已正常收录的同类页作对照。</td>
+</tr>
+</tbody></table>
+<p>在案例里，三个地址均能打开，首页已经收录，分类页也链接了新品。新背包的索引结果单独记录为「待核」。此时先检查该 URL 和它的发现入口，整站改版的成本可以留到证据足够时再考虑。</p>
+<h2 id="买家看到商品的入口也要分开"><a href="#买家看到商品的入口也要分开" class="headerlink" title="买家看到商品的入口也要分开"></a>买家看到商品的入口也要分开</h2><p>美国买家搜品牌，网页结果可能返回首页或商品页。到购物入口比较同款时，可能看到非付费商品信息，也可能看到带广告标识的购物广告。检查记录分别写「网页搜索」「非付费商品信息」「购物广告」，这样出现问题时才能找到对应报告。 <a target="_blank" rel="noopener" href="https://developers.google.com/search/docs/specialty/ecommerce/where-ecommerce-data-can-appear-on-google?hl=zh-cn">电商内容展示位置</a></p>
+<h2 id="首周留下什么记录"><a href="#首周留下什么记录" class="headerlink" title="首周留下什么记录"></a>首周留下什么记录</h2><p>首周记录可以从四列开始：页面地址、从哪里能找到、索引状态、下一次复查。等有搜索展示后再补国家和查询。一个页面只记一条正式网址，后面遇到收录问题，直接沿这条记录追踪。</p>
+<p>如果分类页可以找到、单个商品仍未收录，继续看<a href="/articles/google-seo-product-not-indexed/">单个 SKU 的排查步骤</a>。</p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

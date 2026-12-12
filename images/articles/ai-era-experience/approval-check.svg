@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="348" viewBox="0 0 640 348" role="img" aria-label="审批慢，要改哪一步？">
+<rect width="640" height="348" rx="14" fill="#f5f7fa"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif"><text x="28" y="44" font-size="24" font-weight="bold" fill="#16354a">审批慢，要改哪一步？</text>
+<rect x="28" y="68" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="98" font-size="22" fill="#106b75">先查单据</text><text x="48" y="126" font-size="18" fill="#273a49">抽几张实际单据，对照提交、退回和批准的时间。</text>
+<rect x="28" y="160" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="190" font-size="22" fill="#106b75">如果卡在等待</text><text x="48" y="218" font-size="18" fill="#273a49">看主管的处理频次，再试提醒或调整交接。</text>
+<rect x="28" y="252" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="282" font-size="22" fill="#106b75">如果卡在退回</text><text x="48" y="310" font-size="18" fill="#273a49">查缺失字段，再比较改动前后的退回次数。</text>
+</g></svg>

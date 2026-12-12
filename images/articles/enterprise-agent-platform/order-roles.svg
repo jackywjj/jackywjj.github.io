@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="348" viewBox="0 0 640 348" role="img" aria-label="同一笔订单，三个角色各查什么？">
+<rect width="640" height="348" rx="14" fill="#f5f7fa"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif"><text x="28" y="44" font-size="24" font-weight="bold" fill="#16354a">同一笔订单，三个角色各查什么？</text>
+<rect x="28" y="68" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="98" font-size="22" fill="#106b75">仓库 · 确认交接</text><text x="48" y="126" font-size="18" fill="#273a49">出库记录和实际交给承运商的时间分别是什么？</text>
+<rect x="28" y="160" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="190" font-size="22" fill="#106b75">客服 · 核对物流</text><text x="48" y="218" font-size="18" fill="#273a49">承运商是否已揽收？最新一条轨迹是什么时候？</text>
+<rect x="28" y="252" width="584" height="76" rx="8" fill="white" stroke="#abc4ce"/><text x="48" y="282" font-size="22" fill="#106b75">销售 · 回复客户</text><text x="48" y="310" font-size="18" fill="#273a49">对照约定交期，分清已确认的事实和待核事项。</text>
+</g></svg>

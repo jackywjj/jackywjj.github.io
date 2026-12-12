@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用 AI 做抖音运营：从一条视频到咨询和成交 · 杰克的AI实验室</title>
+  <meta name="description" content="以三条周报视频为例，记录评论、咨询和成交，判断下一条该拍什么。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/douyin-ai-video-operations/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>用 AI 做抖音运营：从一条视频到咨询和成交</h1>
+  </header>
+  <div class="prose"><p>2026 年 12 月 4 日，抖音开放平台发文宣布 CLI 全面上线。前一天，开发者论坛已经发了公告。我看到消息后就在想，做抖音的人今天能把哪件事交给 AI？ <a target="_blank" rel="noopener" href="https://developer.open-douyin.com/forum/synthesize/post/6b11b48ad8bbe09fad62690b">开发者论坛公告</a> · <a target="_blank" rel="noopener" href="https://jishuzhan.net/article/2128752654360350722">12 月 4 日发布文章转载</a></p>
+<h2 id="先看手上的-CLI-能做什么"><a href="#先看手上的-CLI-能做什么" class="headerlink" title="先看手上的 CLI 能做什么"></a>先看手上的 CLI 能做什么</h2><p>这次发布提到了三样东西。抖音 CLI 能让 Codex 这类 AI 工具在你扫码授权后查询账号和作品，早期版本还列了站内搜索、投稿和评论操作。AI 分身 CLI 用来配置分身人设、音色和互动场景。兴趣卡 CLI 是另一套工具，做的是能在抖音里打开的小测验、小玩法。 <a target="_blank" rel="noopener" href="https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-installation-guide.md">官方安装指南</a> · <a target="_blank" rel="noopener" href="https://developer.open-douyin.com/forum/bulletin/post/6b0fedaf450f296f40a78f02">兴趣卡开放公告</a></p>
+<p>版本变得很快。我在 12 月 5 日看的官方发行包是 <strong>1.0.12</strong>。随包命令表还列着自己的作品、作品文本和收藏查询，站内搜索、直接投稿、评论和分身管理已经从这版清单里移出。要试的话，我会先拿它整理作品，发布和回复走抖音后台。 <a target="_blank" rel="noopener" href="https://open.douyin.com/api/douyin/v1/cli/version/">官方版本查询</a></p>
+<p><img src="/images/articles/douyin-ai-video-operations/illustration-copper-cli.jpg" alt="暗青色玻璃终端输出三张胶片，铜质线路在控制开关前停住" title="整理素材是一件事，确认后发出去是另一件事。"></p>
+<h2 id="一条视频发出去，哪一步该交给-AI？"><a href="#一条视频发出去，哪一步该交给-AI？" class="headerlink" title="一条视频发出去，哪一步该交给 AI？"></a>一条视频发出去，哪一步该交给 AI？</h2><p>假设我们发了一条《用 AI 把零散记录整理成周报》。评论区有人问「手机能做吗」，有人问「飞书里的记录怎么整理」，还有人问「我们十几个人，能不能统一写法」。</p>
+<p>三条都回「详情私信」当然快。可第一个问题适合当场答，第二个值得拍一条录屏，第三个才需要问问团队的现状。两种做法都从这里开始比较，目标都是接住这个问题，差别在谁整理、谁回复、谁确认。</p>
+<h3 id="方案甲｜AI-整理，人从后台处理"><a href="#方案甲｜AI-整理，人从后台处理" class="headerlink" title="方案甲｜AI 整理，人从后台处理"></a>方案甲｜AI 整理，人从后台处理</h3><p>把自己能看到的评论和私信摘出来，去掉姓名和公司资料，让 AI 归类、拟回复。平台上的发布和回复由运营处理。用户主动发来私信时，我会先问两句「大家平时在哪交周报？」和「最费时间的是收集还是汇总？」等他说清需求，再看账号能用什么站内预约或留资入口。</p>
+<p>这套做法用现有账号的后台就能起步。报价、交付时间、客户资料怎么处理，仍由负责跟进的人确认。</p>
+<h3 id="方案乙｜把已有权限接进团队工作台"><a href="#方案乙｜把已有权限接进团队工作台" class="headerlink" title="方案乙｜把已有权限接进团队工作台"></a>方案乙｜把已有权限接进团队工作台</h3><p>如果几个同事每天都在回答同一类问题，而且经常漏掉后续跟进，可以把<strong>已开通的</strong>评论或企业私信能力接入工作台。AI 摘要、去重、拟回复，团队继续确认涉及报价和交付的消息。评论接口要申请互动管理，企业私信、留资组件和群消息各有权限。剪辑工具要代用户投稿，也有自己的申请与审核流程。 <a target="_blank" rel="noopener" href="https://open.douyin.com/platform/resource/docs/ability/interaction-management/video-comment-management-solution/">评论管理方案</a> · <a target="_blank" rel="noopener" href="https://open.douyin.com/platform/resource/docs/ability/enterprise-account-open-ability/message-solution/">企业私信接入</a> · <a target="_blank" rel="noopener" href="https://developer.open-douyin.com/docs/resource/zh-CN/dop/operation-standard/platform-capabilities/isv-im-standards">线索业务开放规范</a> · <a target="_blank" rel="noopener" href="https://developer.open-douyin.com/docs/resource/zh-CN/dop/operation-standard/platform-capabilities/useclue">发布能力规范</a></p>
+<p>这里还有个容易叫混的工具，抖音云的 <code>dycloud</code>。如果团队写了一个接收授权消息的服务，可以用它部署。服务能接到什么消息，得回到应用和经营账号的权限。 <a target="_blank" rel="noopener" href="https://developer.open-douyin.com/docs/resource/zh-CN/developer/tools/cloud/develop-guide/local-develop/douyin-cloud-features/cli-tools">抖音云 CLI 文档</a></p>
+<p><img src="/images/articles/douyin-ai-video-operations/illustration-01.png" alt="抖音运营路径，发布后通过评论和私信承接咨询，粉丝群答疑回收选题，带货通过站内商品卡成交" title="从一条视频出发，评论和群聊能回到选题，私信能承接咨询，商品卡能承接成交。"></p>
+<h2 id="想获客，还是想卖一本书？"><a href="#想获客，还是想卖一本书？" class="headerlink" title="想获客，还是想卖一本书？"></a>想获客，还是想卖一本书？</h2><p>同样是办公效率这个主题，想接团队咨询，和想让读者买一本书，视频结束时要请人做的事不一样。</p>
+<h3 id="目标甲｜让有团队需求的人来咨询"><a href="#目标甲｜让有团队需求的人来咨询" class="headerlink" title="目标甲｜让有团队需求的人来咨询"></a>目标甲｜让有团队需求的人来咨询</h3><p>我会拍一条短录屏，把三条虚拟记录喂给 AI，再展示「已完成、卡在哪、下周谁来处理」。原记录没写负责人的地方，让它标「待确认」。片尾问一句「你们最费时间的是收周报，还是给主管做汇总？」涉及 AI 生成合成内容，发布前按平台规范核对标识。 <a target="_blank" rel="noopener" href="https://trust.douyin.com/article/7151778480801102">抖音内容标识使用规范</a></p>
+<p>问题能在评论里答清，就公开答。需要继续沟通的，由用户主动发站内私信。如果账号符合小程序经营条件并具备粉丝群能力，可以在群里做一场周报答疑。AI 帮运营整理去掉敏感信息的高频问题、拟公告，再把值得讲清楚的问题变成下一条视频。 <a target="_blank" rel="noopener" href="https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/operation/operating-workbench">互动经营工作台</a> · <a target="_blank" rel="noopener" href="https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/tutorial/open-capabilities/management/private-domain/private-and-group-message">粉丝群能力概述</a></p>
+<h3 id="目标乙｜让读者判断这本书值不值得买"><a href="#目标乙｜让读者判断这本书值不值得买" class="headerlink" title="目标乙｜让读者判断这本书值不值得买"></a>目标乙｜让读者判断这本书值不值得买</h3><p>假设要带一本办公效率类图书，任务就换成回答买前的问题。拿样书做一段工作交接演示，让 AI 起两版开场，一版从「漏交一项怎么办」说起，一版先给结果。书里有没有这个例子、当前版次和赠品是什么，得对照样书和商品页核实。</p>
+<p>商家可以用具备权限的经营账号卖自家商品，达人可以通过精选联盟选品。短视频挂商品要看实际的带货权限和商品状态。买家想了解价格或下单，就让他点站内商品卡。 <a target="_blank" rel="noopener" href="https://school.jinritemai.com/doudian/web/articlev0/aHXZ3Jpj3Fxf?from=shop_article&from_school=1&should_full_screen=1">抖音电商权限指南</a> · <a target="_blank" rel="noopener" href="https://school.jinritemai.com/doudian/web/course-series/cHSMH4XjcRvj/cHSMH4XjcRvjlHVD3jbxA8wx?from=buying_helps&from_school=1">精选联盟达人指南</a></p>
+<p><img src="/images/articles/douyin-ai-video-operations/illustration-copper-conversion.jpg" alt="一段胶片沿两条铜质轨道分别通往玻璃对话气泡和书上的商品吊牌" title="站内咨询和商品成交，对应两种不同的下一步。"></p>
+<h2 id="三条视频怎么复盘：咨询看跟进，带货看成交"><a href="#三条视频怎么复盘：咨询看跟进，带货看成交" class="headerlink" title="三条视频怎么复盘：咨询看跟进，带货看成交"></a>三条视频怎么复盘：咨询看跟进，带货看成交</h2><p>给自己一周，选同一类观众、同一个目标，用三个真实问题做三条视频。每条都在发布后第三天看一次，付费流量单独记。做咨询，重点看能说清需求、愿意往下聊的人有几个，其中多少约了下一步。做卖货，看商品点击、支付和后续退款。点进商品页的人多但付款少，可以先核对价格、运费和商品页有没有答清视频里提的问题。两边都记制作和返工用了多少时间。</p>
+<blockquote>
+<p>只用表里的数据，找出最值得先查的一步。写明依据、缺的数据和下一条只改的一处。</p>
+</blockquote>
+<p>如果三条周报视频下都在问「飞书怎么做」，下一条就录飞书。要是咨询已经多到每天得翻好几遍对话，才值得看要不要接权限、做工作台。这个顺序能帮我先弄清楚观众需要什么，再决定投入多少开发时间。</p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>

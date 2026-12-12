@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>企业 Agent 中台要建什么？从一笔待交付的订单谈起 · 杰克的AI实验室</title>
+  <meta name="description" content="销售、客服和仓库查同一笔订单时，哪些能力可以共用，哪些判断由各部门负责？">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/enterprise-agent-platform/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <span>原发日期待核</span>
+      
+    </div>
+    <h1>企业 Agent 中台要建什么？从一笔待交付的订单谈起</h1>
+  </header>
+  <div class="prose"><p>客户问销售，周五能收到货吗？销售打开订单系统，看见仓库已经出库。客服查了物流，承运商还没有揽收记录。销售要给客户一个答复，还得找仓库确认货到底交出去了没有。</p>
+<p>假设这家公司已经给销售、客服和仓库配了 AI 助手。这单还是要处理。销售想知道什么时间可以承诺，客服得把已经确认的情况告诉客户，仓库要查货卡在哪一步。三个助手可以查同一笔订单，但它们需要的字段、判断依据和能做的动作各有不同。</p>
+<p><img src="/images/articles/enterprise-agent-platform/illustration-01.png" alt="交付核查场景插画。仓库人员和客服在装卸口核对同一件待交接的包裹。"></p>
+<p>我读到 X 上一篇讨论企业 Agent 中台的帖子，文中把企业要准备的东西归为业务数据、企业知识和可复用的技能。顺着这个思路，如果几条业务线都开始用 Agent，企业得给它们一套共用的接入和运行能力。各部门能按权限查数据、读规则、调工具，执行之后也能查到某一步是谁确认的，出了问题该从哪里查起。这就是我这里说的 Agent中台。</p>
+<h2 id="一笔订单，先弄清哪些事已经发生"><a href="#一笔订单，先弄清哪些事已经发生" class="headerlink" title="一笔订单，先弄清哪些事已经发生"></a>一笔订单，先弄清哪些事已经发生</h2><p>销售看到的“已出库”和客服看到的“待揽收”可以同时成立。它们分别记录仓库和承运商的动作。能不能承诺周五到货，还要看交接是否完成、物流信息是什么时候更新的，以及订单里有没有约定收货时间。</p>
+<p>我会先让负责订单数据的人把这些口径说清楚，再做一个可复用的查询工具。它返回订单状态、来源和更新时间，谁来查就按谁的权限给数据。销售看自己负责的客户订单，仓库看需要处理的出库单。订单、仓储和物流系统照常维护各自的记录，查询工具把当前任务需要的字段取回来。</p>
+<p>如果一条记录缺失，Agent 可以把“已核对到什么”和“还需要谁确认”一起写出来。这样下一位接手的人知道查哪里，也能避免把系统里的状态误当成给客户的承诺。</p>
+<h2 id="老同事依据哪些记录判断交付风险？"><a href="#老同事依据哪些记录判断交付风险？" class="headerlink" title="老同事依据哪些记录判断交付风险？"></a>老同事依据哪些记录判断交付风险？</h2><p>遇到这笔单，一位熟悉交付的同事可能会先问，货物没交给承运商，还是交了但物流状态没更新？这两种情况要找的人不同。前一种要请仓库核查交接，后一种要拿交接凭据找承运商确认。客户如果有约定的收货窗口，改约还要按合同和内部流程处理。</p>
+<p>这些判断可以整理进知识库。有效的交付规则要写出适用范围、版本和维护人。处理过的异常也可以留下来，写明当时看到的线索、谁核实了什么、最后怎么处理。Agent 给出建议时，把用到的条款和订单记录一起带上，员工看得出建议从哪来。</p>
+<p>有些例外得等业务负责人拍板。临时批准的一次改约可以留下记录，等负责人确认它适用于其他订单，再更新日常做法。这样，新同事和 Agent 都能查到当时为什么这样处理，也知道这条经验能用在哪些地方。</p>
+<h2 id="把常做的事做成技能，把系统动作交给接口"><a href="#把常做的事做成技能，把系统动作交给接口" class="headerlink" title="把常做的事做成技能，把系统动作交给接口"></a>把常做的事做成技能，把系统动作交给接口</h2><p><img src="/images/articles/enterprise-agent-platform/order-roles.svg" alt="订单核查中不同角色的工作边界"></p>
+<p>“处理交付异常”可以做成一个 Skill，也就是一套可复用的做事方法。它规定收到订单号后先查哪些记录，什么时候该补问，核实后要交付什么。查询订单、读取物流、创建待办这些具体动作，由相应的业务接口提供。</p>
+<p>第一版可以只许 Agent 查状态、准备异常单，交给员工确认后再创建。工单里带上原订单、异常原因和需要核实的人，提交后拿到工单编号。就算工单接口一时超时，系统也可以先按订单和请求编号查有没有提交成功，避免同一个问题派给仓库两遍。</p>
+<p>企业平台已经有这类设计。阿里云 AgentCore 把构建运行、协作治理和观测评估放在一起。Amazon Bedrock Agents 的文档也给出了在调用指定动作前请求用户确认的机制。至于谁有权确认改约、审批后系统可以改哪个字段，仍要由企业按自己的业务规则配置。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/agentcore/agentcore-product-overview">阿里云 AgentCore 产品概述</a> · <a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html">Amazon Bedrock 动作确认文档</a></p>
+<h2 id="从一条业务跑通，到多个部门用起来"><a href="#从一条业务跑通，到多个部门用起来" class="headerlink" title="从一条业务跑通，到多个部门用起来"></a>从一条业务跑通，到多个部门用起来</h2><p>回到周五要交货的那笔订单。Agent 查到出库时间和物流状态，引用交付规则，建议先向仓库核查。员工核对后创建异常单。仓库补上实际交接记录，销售据此更新给客户的答复。等订单处理完，负责人可以回看，从发现问题到核实花了多久，哪些字段需要手工补，下一次能提前发现什么。</p>
+<p>等客服也要做查件助手，就有了一个检验中台价值的机会。订单查询和物流连接器可以继续用，客服能看到的字段和能创建的工单类型按职责来配。业务负责人维护各自的处理规则，平台团队维护接口、运行记录和评估工具。AWS 的企业架构指南也把身份与权限、审计、评估放进智能体运行这一层。 <a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/governing-and-architecting-the-diversity-of-agentic-ai/agents-layer.html">AWS 智能体架构指南</a></p>
+<p>如果要立项，我会先拿两条都要查订单的流程来对照。看第二条能不能少接一次系统，规则变更后能不能查到受影响的流程，再算上员工复核和返工，看看每单实际花了多少时间。等这些问题有了答案，企业就能决定哪些能力值得统一建设，哪些判断应该继续交给各自的业务团队。</p>
+</div>
+  
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>
