@@ -10,7 +10,106 @@
   <rights>All rights reserved 2026, Jacky Wu</rights>
   <subtitle>记录 AI、软件工程和技术运营的实践，分享做过的项目、用得上的方法和踩过的坑。</subtitle>
   <title>杰克的AI实验室</title>
-  <updated>2026-11-26T16:00:00.000Z</updated>
+  <updated>2026-12-13T01:10:38.473Z</updated>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/ai-era-experience/</id>
+    <link href="https://jackywjj.github.io/articles/ai-era-experience/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>从一笔走得太慢的审批单，看经验如何影响判断和结果。</summary>
+    <title>AI 时代，二十年工作经验在哪一步还能改变结果？</title>
+    <updated>2026-12-13T01:10:38.473Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/douyin-ai-video-operations/</id>
+    <link href="https://jackywjj.github.io/articles/douyin-ai-video-operations/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>以三条周报视频为例，记录评论、咨询和成交，判断下一条该拍什么。</summary>
+    <title>用 AI 做抖音运营：从一条视频到咨询和成交</title>
+    <updated>2026-12-13T01:10:38.595Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/enterprise-agent-platform/</id>
+    <link href="https://jackywjj.github.io/articles/enterprise-agent-platform/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>销售、客服和仓库查同一笔订单时，哪些能力可以共用，哪些判断由各部门负责？</summary>
+    <title>企业 Agent 中台要建什么？从一笔待交付的订单谈起</title>
+    <updated>2026-12-13T01:10:38.538Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/git-three-platforms-wechat/</id>
+    <link href="https://jackywjj.github.io/articles/git-three-platforms-wechat/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>用一个 README 项目练习安装、身份配置、推送、测试分支和发布。</summary>
+    <title>Git 入门：从三平台安装、第一次提交到团队分支协作</title>
+    <updated>2026-12-13T01:10:38.651Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/google-seo-01-store-launch-checklist/</id>
+    <link href="https://jackywjj.github.io/articles/google-seo-01-store-launch-checklist/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>用首页、分类页和商品页分别验证发现、抓取、索引与展示。</summary>
+    <title>跨境独立站上线首周，怎么检查 Google 能否找到商品页？</title>
+    <updated>2026-12-13T01:10:38.704Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/google-seo-11-overseas-buying-guides/</id>
+    <link href="https://jackywjj.github.io/articles/google-seo-11-overseas-buying-guides/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>用一个容量比较案例，把售前问题转成可核查的选购证据。</summary>
+    <title>跨境电商购买指南怎么写？从 28L 和 35L 背包的选择说起</title>
+    <updated>2026-12-13T01:10:38.760Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/jk-country-style-20261129/</id>
+    <link href="https://jackywjj.github.io/articles/jk-country-style-20261129/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>用同一篇样文比较瑞士朱红和丹麦旗红，看看配色、章序和版式怎样配合。</summary>
+    <title>两个周末，72 套文章排版：从两种红色说起</title>
+    <updated>2026-12-13T01:10:38.942Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/precision-agriculture-data-to-action/</id>
+    <link href="https://jackywjj.github.io/articles/precision-agriculture-data-to-action/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>沿着一条温度记录，检查采集、补传、告警和现场处置。</summary>
+    <title>精准农业的数据怎么用起来？从断网补传到夜班告警</title>
+    <updated>2026-12-13T01:10:38.407Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/wechat-draft-books-video-20261129/</id>
+    <link href="https://jackywjj.github.io/articles/wechat-draft-books-video-20261129/"/>
+    <published>2026-12-12T13:22:38.000Z</published>
+    <summary>从个人电脑、游戏开发和围棋传记，读到小说与散文。</summary>
+    <title>把读过的 100 本书做成视频之后，我还想重读什么？</title>
+    <updated>2026-12-13T01:10:38.859Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Jacky Wu</name>
@@ -137,116 +236,5 @@
     <summary>从写公众号、试新Skill和整理项目资料三个场景出发，把任务选材、来源核对、方法复用与成果维护串成可操作的工作流。</summary>
     <title>资料收藏了很多，怎样在下一次工作里用上（续）</title>
     <updated>2026-11-30T06:40:25.533Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI架构" scheme="https://jackywjj.github.io/tags/AI%E6%9E%B6%E6%9E%84/"/>
-    <category term="Agent" scheme="https://jackywjj.github.io/tags/Agent/"/>
-    <id>https://jackywjj.github.io/articles/agent-loop-understanding-debt/</id>
-    <link href="https://jackywjj.github.io/articles/agent-loop-understanding-debt/"/>
-    <published>2026-11-15T00:00:00.000Z</published>
-    <summary>双层循环可以改进“搜索方法本身”，但能力增强也会累积理解债务。人的职责将从逐步操作，转向目标、机制、证据和责任的设计。</summary>
-    <title>下｜AI 越能自己进化，团队越不能放弃理解</title>
-    <updated>2026-11-15T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI架构" scheme="https://jackywjj.github.io/tags/AI%E6%9E%B6%E6%9E%84/"/>
-    <category term="Agent" scheme="https://jackywjj.github.io/tags/Agent/"/>
-    <id>https://jackywjj.github.io/articles/agent-loop-verification-and-stop-rules/</id>
-    <link href="https://jackywjj.github.io/articles/agent-loop-verification-and-stop-rules/"/>
-    <published>2026-11-14T00:00:00.000Z</published>
-    <summary>Agent 能连续工作，不等于它会持续进步。一个可靠循环至少需要验证器、状态、预算、停止条件和人工升级点。</summary>
-    <title>中｜让 AI 通宵干活前，先给它装上裁判和刹车</title>
-    <updated>2026-11-14T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <category term="AI 与软件工程" scheme="https://jackywjj.github.io/categories/AI-%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI架构" scheme="https://jackywjj.github.io/tags/AI%E6%9E%B6%E6%9E%84/"/>
-    <category term="Agent" scheme="https://jackywjj.github.io/tags/Agent/"/>
-    <id>https://jackywjj.github.io/articles/agent-loop-task-design/</id>
-    <link href="https://jackywjj.github.io/articles/agent-loop-task-design/"/>
-    <published>2026-11-13T06:00:00.000Z</published>
-    <summary>很多人只是把聊天窗口换成了 Agent，却仍由自己负责拆任务、检查和重试。真正的变化，是把目标、工具、验证与停止条件设计成闭环。</summary>
-    <title>上｜你以为在用 Agent，其实自己才是那个工作流</title>
-    <updated>2026-11-13T06:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <id>https://jackywjj.github.io/articles/wechat-20261126-015/</id>
-    <link href="https://jackywjj.github.io/articles/wechat-20261126-015/"/>
-    <published>2026-11-12T00:00:00.000Z</published>
-    <summary>按需求、架构、原型、接口、SQL和排障梳理12个Skill，看看集团IT如何为WorkBuddy安排具体任务，以及哪些流程需要适配。</summary>
-    <title>集团IT用WorkBuddy，这12个Skill怎么分工？</title>
-    <updated>2026-11-30T06:40:25.533Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <id>https://jackywjj.github.io/articles/wechat-20261126-016/</id>
-    <link href="https://jackywjj.github.io/articles/wechat-20261126-016/"/>
-    <published>2026-11-11T00:00:00.000Z</published>
-    <summary>承接 Reflection，继续聊协作与治理：按业务领域拆分专业能力，明确上下文、工具、目标和责任，再用权限、审批与审计，让 AI 在可控范围内参与业务。</summary>
-    <title>从反思到协作与治理，重新看一遍业务</title>
-    <updated>2026-11-30T06:40:25.534Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <id>https://jackywjj.github.io/articles/wechat-20261126-017/</id>
-    <link href="https://jackywjj.github.io/articles/wechat-20261126-017/"/>
-    <published>2026-11-10T00:30:00.000Z</published>
-    <summary>从互联网团队到猪场，再到Agent，反思应贯穿任务执行与交付，让每次纠错影响下一次工作。</summary>
-    <title>Reflection：反思，藏在业务的每一个角落</title>
-    <updated>2026-11-30T06:40:25.534Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <id>https://jackywjj.github.io/articles/wechat-20261126-018/</id>
-    <link href="https://jackywjj.github.io/articles/wechat-20261126-018/"/>
-    <published>2026-11-08T23:30:00.000Z</published>
-    <summary>从洞察力、记忆、推理和行动四个方面，重新梳理猪场的管理能力。</summary>
-    <title>为什么说，有没有 AI 都要重建你的猪场？</title>
-    <updated>2026-11-30T06:40:25.535Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <id>https://jackywjj.github.io/articles/ai-business-needs-to-delivery/</id>
-    <link href="https://jackywjj.github.io/articles/ai-business-needs-to-delivery/"/>
-    <published>2026-11-08T01:00:00.000Z</published>
-    <summary>
-      <![CDATA[<p>和一位做知识培训的朋友聊过之后，我发现，一个课程能不能帮到人，常常取决于几个具体问题：给哪个岗位的人讲，解决哪件事，学完以后能拿去做什么。做软件也一样。AI 能帮我更快起草方案、实现一部分功能，我还是得先把业务问题弄清楚。</p>
-<p>我原来以为知识培训已经很难做了。聊下]]>
-    </summary>
-    <title>AI 时代，技术人怎样把业务需求变成可交付的工具</title>
-    <updated>2026-11-30T06:28:25.344Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <id>https://jackywjj.github.io/articles/wechat-20261126-020/</id>
-    <link href="https://jackywjj.github.io/articles/wechat-20261126-020/"/>
-    <published>2026-11-08T00:00:00.000Z</published>
-    <summary>Agent 能跑很久，但“完成”从来不是一个自动词。把目标、边界和验收交给人，执行交给 AI。 #AIAgent #AI编程 #验收标准 #技术负责人 #玩AI</summary>
-    <title>Agent 跑一夜，谁来验收？</title>
-    <updated>2026-11-30T06:40:25.703Z</updated>
   </entry>
 </feed>
