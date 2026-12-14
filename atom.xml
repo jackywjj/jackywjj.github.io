@@ -10,7 +10,18 @@
   <rights>All rights reserved 2026, Jacky Wu</rights>
   <subtitle>记录 AI、软件工程和技术运营的实践，分享做过的项目、用得上的方法和踩过的坑。</subtitle>
   <title>杰克的AI实验室</title>
-  <updated>2026-12-13T01:10:38.473Z</updated>
+  <updated>2026-12-14T07:38:35.280Z</updated>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/orca-parallel-agents/</id>
+    <link href="https://jackywjj.github.io/articles/orca-parallel-agents/"/>
+    <published>2026-12-14T07:37:05.000Z</published>
+    <summary>用 Git 和 Java 21 复现培训报名表被误拒的原因，给出两个 Orca 工作区的任务说明，演示怎样独立设计验收用例。</summary>
+    <title>Orca 多 Agent 协作，用 Git 和 Java 复现一次漏测</title>
+    <updated>2026-12-14T07:38:35.280Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Jacky Wu</name>
@@ -225,16 +236,5 @@
     <summary>WorkBuddy装好以后，怎样把工作组织成自己的工作台？从资料、语境、规则、能力、交付五层，看清它们之间的连接与反馈。</summary>
     <title>WorkBuddy装好了，你的工作台该长什么样？</title>
     <updated>2026-11-30T06:40:25.532Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <id>https://jackywjj.github.io/articles/wechat-20261126-011/</id>
-    <link href="https://jackywjj.github.io/articles/wechat-20261126-011/"/>
-    <published>2026-11-16T00:00:00.000Z</published>
-    <summary>从写公众号、试新Skill和整理项目资料三个场景出发，把任务选材、来源核对、方法复用与成果维护串成可操作的工作流。</summary>
-    <title>资料收藏了很多，怎样在下一次工作里用上（续）</title>
-    <updated>2026-11-30T06:40:25.533Z</updated>
   </entry>
 </feed>

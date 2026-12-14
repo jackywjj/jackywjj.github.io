@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Orca 多 Agent 协作，用 Git 和 Java 复现一次漏测 · 杰克的AI实验室</title>
+  <meta name="description" content="用 Git 和 Java 21 复现培训报名表被误拒的原因，给出两个 Orca 工作区的任务说明，演示怎样独立设计验收用例。">
+  <link rel="canonical" href="https://jackywjj.github.io/articles/orca-parallel-agents/index.html">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="杰克的AI实验室" type="application/atom+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>杰克的AI实验室</span>
+      </a>
+      <div class="main-nav">
+        
+          <a href="/">首页</a>
+        
+          <a href="/categories/">分类</a>
+        
+          <a href="/archives/">归档</a>
+        
+          <a href="/about/">关于我</a>
+        
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="shell site-main" tabindex="-1">
+    <article class="reader panel">
+  <header class="page-header">
+    <div class="post-meta">
+      <time datetime="2026-12-14T07:37:05.000Z">2026.12.14</time>
+      
+    </div>
+    <h1>Orca 多 Agent 协作，用 Git 和 Java 复现一次漏测</h1>
+  </header>
+  <div class="prose"><p>做代码评审时，看到下面两行，你会在哪一行留批注？</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (rows.size() &gt; <span class="number">3</span>) <span class="keyword">return</span> <span class="string">&quot;超额&quot;</span>;</span><br><span class="line"><span class="keyword">return</span> String.join(<span class="string">&quot;,&quot;</span>, learners(rows));</span><br></pre></td></tr></table></figure>
+
+<p>这要看企业买的三个培训名额，究竟按什么算。若每行代表一张独立的入场券，按行数判断或许没问题。若同一门课按不同学员收费，<code>learners</code> 又恰好负责按工号去重，第一行就可能把合规的名单提前挡掉。</p>
+<p>读完 X 上的《全网最全的 Orca 教程，从 0 到 1 带你上手》，我又翻了翻 <a target="_blank" rel="noopener" href="https://orca.dev/docs/first-session">Orca 的入门示例</a>。官方演示让三个 Agent 各做一版，开发者挑一个方案。团队里还有一种常见情况，两个改动都得保留。合并时，谁来检查一个改动有没有让另一个改动失效？</p>
+<p>下面用一份合成名单复现。<strong>实际运行的是 Git 的文件三方合并和 Java 程序</strong>。两份改动是为检验执行顺序专门写的，后文的 Orca 分工按官方文档设计。实验不衡量模型写代码的表现。</p>
+<h2 id="用最后一个工号区分两条规则"><a href="#用最后一个工号区分两条规则" class="headerlink" title="用最后一个工号区分两条规则"></a>用最后一个工号区分两条规则</h2><p>先把业务条件限定清楚。同一家企业、同一门课，三个名额都还空着。工号已经过校验，每个工号代表一名学员。本次只预览一批名单，按工号第一次出现的顺序输出。去重后超过三人，整批退回。</p>
+<table>
+<thead>
+<tr>
+<th>输入工号</th>
+<th>预期结果</th>
+<th>这条用例查什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A B B</td>
+<td>A,B</td>
+<td>重复报名只保留一次</td>
+</tr>
+<tr>
+<td>A B C D</td>
+<td>超额</td>
+<td>第四名学员不能通过</td>
+</tr>
+<tr>
+<td>A B C C</td>
+<td>A,B,C</td>
+<td>第四行不一定是第四个人</td>
+</tr>
+</tbody></table>
+<p>第一条常被写进导入模块的测试，第二条会出现在名额校验的测试里。第三条需要同时用到两个模块的约定。它和第二条只差最后一个字符，看上去几乎是同一条用例，却恰好能区分程序在数行还是数人。</p>
+<p><img src="/images/articles/orca-parallel-agents/illustration-01.png" alt="两份名单都填了四行，最后一个工号不同，验收结果也应不同。"></p>
+<h2 id="在本地重现这次合并"><a href="#在本地重现这次合并" class="headerlink" title="在本地重现这次合并"></a>在本地重现这次合并</h2><p>本次环境为 macOS、Git 2.54.0 和 JDK 21。下面的命令在一个新建的空目录中执行，只生成示例文件。不需要启动 Orca、登录模型或创建 Git 仓库。</p>
+<p>先保存下面的基线文件 <code>base.java</code>。最初的功能只是把名单原样显示出来。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.List;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Roster</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">List</span>&lt;String&gt; <span class="title function_">learners</span><span class="params">(List&lt;String&gt; rows)</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> rows;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">String</span> <span class="title function_">preview</span><span class="params">(String... ids)</span> &#123;</span><br><span class="line">        <span class="type">var</span> <span class="variable">rows</span> <span class="operator">=</span> List.of(ids);</span><br><span class="line">        <span class="keyword">return</span> String.join(<span class="string">&quot;,&quot;</span>, learners(rows));</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        System.out.println(preview(args));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>从同一份基线各改一处。A 版把 <code>learners</code> 改成按工号去重，对有序列表，<a target="_blank" rel="noopener" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html#distinct()"><code>distinct()</code> 会保留首次出现的元素</a>。B 版在 <code>preview</code> 入口加名额检查。以下命令使用 macOS 或 Linux 上的 shell 和 sed。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">sed <span class="string">&#x27;s/return rows;/return rows.stream().distinct().toList();/&#x27;</span> base.java &gt; a.java</span><br><span class="line">sed <span class="string">&#x27;/var rows = List.of(ids);/a\</span></span><br><span class="line"><span class="string">        if (rows.size() &gt; 3) return &quot;超额&quot;;</span></span><br><span class="line"><span class="string">&#x27;</span> base.java &gt; b.java</span><br><span class="line"></span><br><span class="line">java a.java A B B</span><br><span class="line">java b.java A B C D</span><br></pre></td></tr></table></figure>
+
+<p>两次分别得到 <code>A,B</code> 和“超额”，都符合各自的用例。现在用 <a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-merge-file"><code>git merge-file</code></a> 合并。中间参数是共同基线，<code>-p</code> 把结果写到标准输出，保留两个输入版本。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">git merge-file -p a.java base.java b.java &gt; Roster.java</span><br><span class="line"><span class="built_in">echo</span> $?</span><br><span class="line">java Roster.java A B B</span><br><span class="line">java Roster.java A B C D</span><br><span class="line">java Roster.java A B C C</span><br></pre></td></tr></table></figure>
+
+<p>前两条用例仍然通过。留意输出的最后两行。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">0</span><br><span class="line">A,B</span><br><span class="line">超额</span><br><span class="line">超额</span><br></pre></td></tr></table></figure>
+
+<p>退出码 0 说明 Git 合并这两处文本时没有遇到冲突。后面两次输入都是四行，程序都在 <code>rows.size()</code> 这里返回了。用 <code>java a.java A B C C</code> 单独试一下，会得到正确的 <code>A,B,C</code>。<strong>去重代码还在，合并后却有一条路径再也到不了它。</strong></p>
+<p>这也解释了为什么评审时只盯着新增的那一行，容易看漏这个问题。B 版原来调用的 <code>learners</code> 只是透传数据，在它前面数和在它后面数，结果一样。A 版改变了这个前提。</p>
+<h2 id="检查和输出共用一份名单"><a href="#检查和输出共用一份名单" class="headerlink" title="检查和输出共用一份名单"></a>检查和输出共用一份名单</h2><p>把 <code>Roster.java</code> 中的 <code>preview</code> 方法替换为下面这段。先得到有效名单，后面的名额检查和结果输出都用它。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">String</span> <span class="title function_">preview</span><span class="params">(String... ids)</span> &#123;</span><br><span class="line">    <span class="type">var</span> <span class="variable">people</span> <span class="operator">=</span> learners(List.of(ids));</span><br><span class="line">    <span class="keyword">if</span> (people.size() &gt; <span class="number">3</span>) <span class="keyword">return</span> <span class="string">&quot;超额&quot;</span>;</span><br><span class="line">    <span class="keyword">return</span> String.join(<span class="string">&quot;,&quot;</span>, people);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>再跑下面四条命令。最后一条多加了一个 D，防止程序只看前三行就放行。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">java Roster.java A B B</span><br><span class="line">java Roster.java A B C C</span><br><span class="line">java Roster.java A B C D</span><br><span class="line">java Roster.java A B C C D</span><br></pre></td></tr></table></figure>
+
+<p>修正后的输出依次为 <code>A,B</code>、<code>A,B,C</code>、“超额”和“超额”。还可以用 <code>C A B C</code> 检查顺序，应该得到 <code>C,A,B</code>。实际项目里，把这些输入和预期值写成自动断言，随合并候选版本一起跑。</p>
+<p>这段程序只处理一批数据。假如已有学员占了名额，先要确定本批新增了几个人。两个操作员同时导入时，还得保证两批不会同时拿走最后一个名额。这两件事都超出了这个纯函数的验证范围。</p>
+<h2 id="回到-Orca，两个工作区怎么分"><a href="#回到-Orca，两个工作区怎么分" class="headerlink" title="回到 Orca，两个工作区怎么分"></a>回到 Orca，两个工作区怎么分</h2><p><a target="_blank" rel="noopener" href="https://orca.dev/docs">Orca</a> 可以在一个桌面窗口里管理 Codex、Claude Code 等编程助手。它借助 <a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-worktree">Git 工作树</a>，让同一仓库的多个分支分别在不同目录里工作。已有开发环境的团队可以先从一个测试仓库试起。安装方式见<a target="_blank" rel="noopener" href="https://orca.dev/docs/install">官方安装页</a>，macOS 通过 Homebrew 安装时要写全名 <code>brew install --cask stablyai/orca/orca</code>，避免装到同名软件。</p>
+<p>打开 Add Repo，选中本地仓库，点仓库旁的加号。分别建立两个<a target="_blank" rel="noopener" href="https://orca.dev/docs/model/worktrees">工作区</a>，选择同一个起始提交，记下提交号。这样，后面发现行为不一致时，可以先排除起点不同这个因素。</p>
+<p>如果只是改上面的几行代码，一个会话就够。项目里还有导入页面、接口、导出文件和现有测试时，第二个工作区可以承担独立验收设计。下面是两段可以直接改用的任务说明。</p>
+<h3 id="工作区一-·-按报名人数核名额"><a href="#工作区一-·-按报名人数核名额" class="headerlink" title="工作区一 · 按报名人数核名额"></a>工作区一 · 按报名人数核名额</h3><blockquote>
+<p>先定位名单预览入口。限定同一企业、同一课程，本批可用三个名额。同一工号按第一次出现保留，超过三个不同工号就整批退回。只修改预览逻辑和对应单元测试。不写开通记录，不发通知。交回改动文件、执行过的测试命令和仍未覆盖的情况。</p>
+</blockquote>
+<h3 id="工作区二-·-给名单导入出题"><a href="#工作区二-·-给名单导入出题" class="headerlink" title="工作区二 · 给名单导入出题"></a>工作区二 · 给名单导入出题</h3><blockquote>
+<p>阅读原版本的公开入口和报名规则，只在测试目录新增验收用例。三个名额，同一工号重复报名只占一个。构造两张行数相同、只有最后一个工号不同、验收结果相反的表。逐条写明预期名单或退回原因，别调用生产代码的去重函数来计算预期值。保留原版本上的失败输出，不改业务实现。</p>
+</blockquote>
+<p>第二个工作区可以先交出失败的测试。负责合并的开发者把测试和实现放到同一个候选版本上，核对差异，再运行测试。这里要看两次结果。同一条用例能在错误版本上失败，也能在修正版本上通过，才知道它真能抓住这次回归。</p>
+<p>如果仍然误拒，到差异视图里给 <code>rows.size()</code> 所在行加批注，要求返回实际参与计数的工号。通过 <a target="_blank" rel="noopener" href="https://orca.dev/docs/review/annotate-ai-diff">Annotate AI Diff</a> 的 Send to agent 把相关批注一次发给负责修改的助手。需要协调多个任务时，再用 <a target="_blank" rel="noopener" href="https://orca.dev/docs/cli/orchestration">Orchestration</a> 跟踪各个任务和待决定的问题。报名按人还是按行计，留给业务负责人确认。</p>
+<h3 id="两个目录也可能连着同一个库"><a href="#两个目录也可能连着同一个库" class="headerlink" title="两个目录也可能连着同一个库"></a>两个目录也可能连着同一个库</h3><p>新工作树缺依赖时，可以在 <a target="_blank" rel="noopener" href="https://orca.dev/docs/model/orca-yaml"><code>orca.yaml</code></a> 里配置项目已有的初始化脚本，用 <code>setupAgentStartupPolicy: wait-for-setup</code> 等初始化成功再启动助手。它只控制启动次序。</p>
+<p>如果用 <code>.worktreeinclude</code> 把同一份测试配置复制到两个目录，两份配置里的连接地址也会一样。一个测试刚写入报名记录，另一个测试就可能读到。涉及写入时，为每个工作区分配独立测试库或 schema 和独立服务端口。做不到就把这部分测试排队跑。上面的 Java 实验只读命令行输入，避开了这类干扰。</p>
+<h2 id="定时核对，没消息就没问题？"><a href="#定时核对，没消息就没问题？" class="headerlink" title="定时核对，没消息就没问题？"></a>定时核对，没消息就没问题？</h2><p>名单通过后，运营还得核对开通记录。报名是 A、B、C，开通是 A、B、B，总数相等，C 却找不到，B 还得查一查有没有重复记录。</p>
+<p>这类核对可以让脚本按批次比对工号。只有异常原因需要整理、需要交给不同岗位跟进时，再考虑安排一个 <a target="_blank" rel="noopener" href="https://orca.dev/docs/bots">Orca Bot</a> 读取脱敏差异，生成内部待办。按<a target="_blank" rel="noopener" href="https://orca.dev/docs/bots/security">官方权限说明</a>，使用支持审批的助手时可选 Ask for approval，并在数据源一侧限制读取范围。核对任务不需要课程开通和通知权限。</p>
+<p>Orca CLI 的<a target="_blank" rel="noopener" href="https://orca.dev/docs/cli/automations">定时任务预检</a>支持 <code>--precheck</code>。命令返回 0 才继续运行，非零、出错或超时都会跳过。这里有个容易被忽略的区别。</p>
+<table>
+<thead>
+<tr>
+<th>预检前发生的事</th>
+<th>这个例子里怎样处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两份文件齐全，发现新的异常</td>
+<td>返回 0，交给助手整理差异</td>
+</tr>
+<tr>
+<td>两份文件齐全，没有新异常</td>
+<td>记下核对批次及结果，返回非零值，跳过模型调用</td>
+</tr>
+<tr>
+<td>文件缺失、读表失败或检查超时</td>
+<td>预检失败或超时。另设监控检查本批是否产出有效结果，缺失时提醒负责人</td>
+</tr>
+</tbody></table>
+<p>后两种情况都可能在 Orca 里显示为 <code>skipped_precheck</code>。只盯着 Bot 有没有发消息，会把“今天没拿到数据”误判成“今天没有问题”。</p>
+<p>回头看，这和开头那份名单是同一个验收习惯。看到“四行”，还要问是哪几个人。看到“跳过”，还要问这一批到底核对过没有。把两种看起来一样、业务结果却应该不同的输入摆在一起，往往比多开一个编程助手更快发现问题。</p>
+</div>
+  
+</article>
+
+  <nav class="article-neighbors" aria-label="相邻文章">
+    
+    
+      <a class="panel" href="/articles/ai-era-experience/"><span>较早 →</span><strong>AI 时代，二十年工作经验在哪一步还能改变结果？</strong></a>
+    
+  </nav>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Jacky Wu</span>
+      <a href="/">杰克的AI实验室</a>
+    </div>
+  </footer>
+</body>
+</html>
