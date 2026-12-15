@@ -10,7 +10,18 @@
   <rights>All rights reserved 2026, Jacky Wu</rights>
   <subtitle>记录 AI、软件工程和技术运营的实践，分享做过的项目、用得上的方法和踩过的坑。</subtitle>
   <title>杰克的AI实验室</title>
-  <updated>2026-12-14T07:38:35.280Z</updated>
+  <updated>2026-12-15T10:53:34.020Z</updated>
+  <entry>
+    <author>
+      <name>Jacky Wu</name>
+    </author>
+    <id>https://jackywjj.github.io/articles/astra-flash-course-refund/</id>
+    <link href="https://jackywjj.github.io/articles/astra-flash-course-refund/"/>
+    <published>2026-12-15T10:53:34.000Z</published>
+    <summary>用四组消息顺序复现课程误关，再设计长上下文推理、持久任务、并行工具调用和批量迁移的验收方法，附 Java 21 示例和 API 费用算例。</summary>
+    <title>GPT-6.3 Astra 和 DeepSeek V4.1 Flash 怎么选？从 Java 退款逻辑到整库迁移</title>
+    <updated>2026-12-15T10:53:34.020Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Jacky Wu</name>
@@ -225,16 +236,5 @@
     <summary>用虚拟书店和公众号两个项目，讲清工作台、换机迁移、选题防重、云端记忆、工作流和 Skill 的六个具体做法。</summary>
     <title>最近使用 workbuddy 几个最佳实践</title>
     <updated>2026-11-26T16:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Jacky Wu</name>
-    </author>
-    <id>https://jackywjj.github.io/articles/wechat-20261126-010/</id>
-    <link href="https://jackywjj.github.io/articles/wechat-20261126-010/"/>
-    <published>2026-11-17T00:00:00.000Z</published>
-    <summary>WorkBuddy装好以后，怎样把工作组织成自己的工作台？从资料、语境、规则、能力、交付五层，看清它们之间的连接与反馈。</summary>
-    <title>WorkBuddy装好了，你的工作台该长什么样？</title>
-    <updated>2026-11-30T06:40:25.532Z</updated>
   </entry>
 </feed>
