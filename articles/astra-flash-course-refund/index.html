@@ -41,14 +41,15 @@
     </div>
     <h1>GPT-6.3 Astra、DeepSeek V4.1 Flash 和 Skydive，怎么用？</h1>
   </header>
-  <div class="prose"><p>给开发团队选 AI，先看大家的时间花在哪儿。要花半天才能想清楚怎么做，我会先试 Astra。做法已经定了，还有一大批活儿等着干，就先试 Flash。</p>
+  <div class="prose"><p><img src="/images/articles/astra-flash-course-refund/cover.jpg" alt="像素关卡里，探路仪标出路线，浮桥逐块升起，鼠标点亮通往出口的最后一块桥板。"></p>
+<p>给开发团队选 AI，先看大家的时间花在哪儿。要花半天才能想清楚怎么做，我会先试 Astra。做法已经定了，还有一大批活儿等着干，就先试 Flash。</p>
 <p><strong><a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> 适合需要反复推敲的工作。</strong> 读长文档时，我会让它把散落在几十个章节里的条件串起来，找出前后矛盾的地方。打开 Codex 的持久模式，Astra 可以连续工作数小时，根据每轮结果调整思路。</p>
 <p><strong><a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek-V4.1-Flash-1214</a></strong> 采用稀疏混合专家（MoE）架构，能读文字，也能看图，支持<a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">最长 100 万 token 的上下文</a>。网页端、App 和 API 都已切到新版，原来用 <code>deepseek-flash</code> 的程序不用改调用方式。</p>
 <p>这次 Flash 快在哪儿？<strong>并行工具调用（Parallel Tool Calling）</strong>让 Agent 能把互不依赖的请求一起发出去，省掉了挨个等待的时间。在 <a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek 的对比测试</a>中，两个版本的输出长度相近，1214 版完成整项任务花的时间明显少于 1017 版。</p>
 <p><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra</a> 也支持百万 token 级上下文。做整库迁移，我会让 Astra 理清依赖、定下改法，再让 Flash 分批重构。最后把重试和返工都算上，看看改好一个模块要花多少钱。</p>
 <p><strong><a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">Skydive</a> 是 Mac 版 ChatGPT 正在逐步开放的新功能。</strong> 授权后，说话或打字就能让它看着屏幕，跨应用点击、输入。用 Codex 的持久模式，交代完目标就可以去忙别的。用 Skydive，方便的地方恰恰是能随时插一句，边看边改。</p>
 <h2 id="我在-Codex-里试了一下"><a href="#我在-Codex-里试了一下" class="headerlink" title="我在 Codex 里试了一下"></a>我在 Codex 里试了一下</h2><p>我在一段 Java 代码的副本里，故意把“追加”改成“覆盖”。原来的四组测试居然全过了。我让一个没看过原版的 Codex 助手照着规则补一条测试。它换了个操作顺序，一跑，原版通过，改坏的那版报错了。回头一看，<strong>原来那四组测试，第一步全都一样。</strong></p>
-<p><img src="/images/articles/astra-flash-course-refund/illustration-01.png" alt="原版和改坏版都通过了前四组测试。第五条换了操作顺序，只有原版通过。"></p>
+<p><img src="/images/articles/astra-flash-course-refund/wechat-leaflight.png" alt="原版和改坏版都通过了前四组测试。第五条换了操作顺序，只有原版通过。"></p>
 <h2 id="接下来，我想这么用"><a href="#接下来，我想这么用" class="headerlink" title="接下来，我想这么用"></a>接下来，我想这么用</h2><ul>
 <li><strong>Astra 陪我做架构评审。</strong> 开会前先让它挑毛病。哪条新需求和现有接口有冲突？把需求原文和对应的代码行号标出来。</li>
 <li><strong>Flash 帮我维护写作和排版的 Skill。</strong> 每次改完公共脚本，让它拿几篇旧文并行跑一遍，把标题、配图和段落里意外改动的地方标出来。</li>
