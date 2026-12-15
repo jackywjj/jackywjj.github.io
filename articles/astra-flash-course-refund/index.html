@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>GPT-6.3 Astra 和 DeepSeek V4.1 Flash 怎么选？从 Java 退款逻辑到整库迁移 · 杰克的AI实验室</title>
-  <meta name="description" content="用四组消息顺序复现课程误关，再设计长上下文推理、持久任务、并行工具调用和批量迁移的验收方法，附 Java 21 示例和 API 费用算例。">
+  <title>GPT-6.3 Astra、DeepSeek V4.1 Flash 和 Skydive，怎么用？ · 杰克的AI实验室</title>
+  <meta name="description" content="Astra、Flash 和 Skydive 怎么分工？一次 Java 小测试让我发现，四组测试全过，也可能漏掉同一个问题。">
   <link rel="canonical" href="https://jackywjj.github.io/articles/astra-flash-course-refund/index.html">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="stylesheet" href="/css/jk-blog-blue.css?v=20261128">
@@ -39,119 +39,21 @@
       <time datetime="2026-12-15T10:53:34.000Z">2026.12.15</time>
       
     </div>
-    <h1>GPT-6.3 Astra 和 DeepSeek V4.1 Flash 怎么选？从 Java 退款逻辑到整库迁移</h1>
+    <h1>GPT-6.3 Astra、DeepSeek V4.1 Flash 和 Skydive，怎么用？</h1>
   </header>
-  <div class="prose"><p>假设一个 Java 服务把退款消息里的三个字段，传成了两个。</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 消息里有 userId、courseId、orderId</span></span><br><span class="line">access.close(event.userId(), event.courseId());</span><br></pre></td></tr></table></figure>
-
-<p>代码能编译，个人买课再退款的测试也能通过。评审的时候，凭什么说这里少了一个参数？</p>
-<p>给同一个人、同一门课加一笔企业发放记录，再退个人订单。只要企业名额还有效，学员就应该能听。这里要撤销的是一笔订单对应的授权，播放器判断的却是这个人还有没有任意一份有效授权。原接口只能对整门课下手，再也分不清要撤哪一份。</p>
-<p>2026 年 12 月 11 日，<a target="_blank" rel="noopener" href="https://help.openai.com/zh-hans-cn/articles/9624314-model-release-notes">OpenAI 发布 GPT-6.3 Astra</a>。12 月 14 日，<a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek 将 Flash 更新到 DeepSeek-V4.1-Flash-1214</a>。如果团队准备升级这样一套老系统，我会先用 Astra 查清跨模块的规则冲突，试出第一版改法。能独立验证的批量核对和迁移，先交给 Flash。分工是否合适，由同一套回归测试和最终账单决定。</p>
-<p>这里实跑的是下文的 Java 模拟程序。长文档、过夜运行、并发和迁移是四组可执行的选型方案，没有两款模型在同一仓库上的跑分。</p>
-<h2 id="先用四组消息把题目出准"><a href="#先用四组消息把题目出准" class="headerlink" title="先用四组消息把题目出准"></a>先用四组消息把题目出准</h2><p>只看一名学员的一门课。用 <code>P</code> 表示个人订单开通，<code>E</code> 表示企业发放，<code>R</code> 表示撤销 P。第二个 R 是同一笔退款的重复通知。测试期间企业资格始终有效。</p>
-<p>试着猜一下，PRER 和 PRRE 这两种顺序，最后还有哪一份资格有效？两次个人退款通知之间，恰好来了企业发课消息，和两次通知都处理完才发课，业务结果应该一样。可下面三种写法里，只有一种能做到。</p>
-<p>把下面代码保存为 <code>Refund.java</code>，用 JDK 21 执行 <code>java Refund.java</code>。程序同时跑三种实现，分别记录每条消息处理完以后能不能听课。1 表示能听，0 表示不能听。</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.HashSet;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Refund</span> &#123;</span><br><span class="line">    <span class="comment">// 同一位学员、同一门课。P 和 E 是两笔独立的开通凭证，R 只退 P。</span></span><br><span class="line">    <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">replay</span><span class="params">(String events, String expected)</span> &#123;</span><br><span class="line">        <span class="type">boolean</span> <span class="variable">open</span> <span class="operator">=</span> <span class="literal">false</span>;</span><br><span class="line">        <span class="type">int</span> <span class="variable">count</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">        <span class="type">var</span> <span class="variable">active</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">HashSet</span>&lt;Character&gt;();</span><br><span class="line">        <span class="type">var</span> <span class="variable">flags</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StringBuilder</span>();</span><br><span class="line">        <span class="type">var</span> <span class="variable">counts</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StringBuilder</span>();</span><br><span class="line">        <span class="type">var</span> <span class="variable">grants</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StringBuilder</span>();</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">char</span> event : events.toCharArray()) &#123;</span><br><span class="line">            <span class="keyword">switch</span> (event) &#123;</span><br><span class="line">                <span class="keyword">case</span> <span class="string">&#x27;P&#x27;</span>, <span class="string">&#x27;E&#x27;</span> -&gt; &#123;</span><br><span class="line">                    open = <span class="literal">true</span>;</span><br><span class="line">                    count++;</span><br><span class="line">                    active.add(event);</span><br><span class="line">                &#125;</span><br><span class="line">                <span class="keyword">case</span> <span class="string">&#x27;R&#x27;</span> -&gt; &#123;</span><br><span class="line">                    open = <span class="literal">false</span>;</span><br><span class="line">                    count = Math.max(<span class="number">0</span>, count - <span class="number">1</span>);</span><br><span class="line">                    active.remove(<span class="string">&#x27;P&#x27;</span>);</span><br><span class="line">                &#125;</span><br><span class="line">                <span class="keyword">default</span> -&gt; <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalArgumentException</span>(events);</span><br><span class="line">            &#125;</span><br><span class="line">            flags.append(open ? <span class="number">1</span> : <span class="number">0</span>);</span><br><span class="line">            counts.append(count &gt; <span class="number">0</span> ? <span class="number">1</span> : <span class="number">0</span>);</span><br><span class="line">            grants.append(active.isEmpty() ? <span class="number">0</span> : <span class="number">1</span>);</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.printf(<span class="string">&quot;%-6s %-6s %-6s %-6s %s%n&quot;</span>,</span><br><span class="line">                events, flags, counts, grants, expected);</span><br><span class="line">        <span class="keyword">if</span> (!expected.contentEquals(grants)) &#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">AssertionError</span>(events);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        System.out.println(<span class="string">&quot;events flag   count  grant  expect&quot;</span>);</span><br><span class="line">        replay(<span class="string">&quot;PR&quot;</span>,   <span class="string">&quot;10&quot;</span>);</span><br><span class="line">        replay(<span class="string">&quot;PERR&quot;</span>, <span class="string">&quot;1111&quot;</span>);</span><br><span class="line">        replay(<span class="string">&quot;PRER&quot;</span>, <span class="string">&quot;1011&quot;</span>);</span><br><span class="line">        replay(<span class="string">&quot;PRRE&quot;</span>, <span class="string">&quot;1001&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>本地输出如下。</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">events flag   count  grant  expect</span><br><span class="line">PR     10     10     10     10</span><br><span class="line">PERR   1100   1110   1111   1111</span><br><span class="line">PRER   1010   1010   1011   1011</span><br><span class="line">PRRE   1001   1001   1001   1001</span><br></pre></td></tr></table></figure>
-
-<p>第一行是对照。只有个人订单，退款就关课，三个实现都通过。</p>
-<p>第二行 <code>PERR</code>，个人买课、企业发放，随后同一笔退款来了两次。开关在第一次退款时就错了。换成计数，第三步还对，第四步又错了。把计数下限设为零也没用，多减的那一次，恰好扣掉了企业的名额。</p>
-<p><img src="/images/articles/astra-flash-course-refund/illustration-01.png" alt="本地 Java 模拟，PERR 的第三步和第四步分别对应首次退款通知和重复通知。"></p>
-<p>最后两行只交换了企业发放和重复通知的顺序。<strong>用 PRRE 验收，三版全过。改用 PRER，就只剩按凭证撤销的实现能通过。</strong> 所以我会把 PRER 留到评审时再跑。如果开头就把这四个字母交代清楚，后面很难判断助手能否自己想到这种顺序。</p>
-<p>这里的集合只在单进程内保存两笔模拟授权。生产实现需要能唯一定位一次发放的凭证，处理并发、事务和到期时间。若同一订单能为多人开课，单传订单号仍然不够，还得定位到具体发放明细。</p>
-<h2 id="一、八十多万-token，改变证据的位置会怎样"><a href="#一、八十多万-token，改变证据的位置会怎样" class="headerlink" title="一、八十多万 token，改变证据的位置会怎样"></a>一、八十多万 token，改变证据的位置会怎样</h2><p><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">OpenAI 模型页</a>列出 <code>gpt-6.3-astra</code> 的总窗口为 1,050,000 token，输入上限 922,000。<a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 规格页</a>列出 <code>deepseek-flash</code> 的上下文为 1M。调用前分别计数，核对请求、工具描述和输出预算。不要把一个正好 100 万 token 的源代码包直接当作两边都能接受的输入。</p>
-<p>日常排查可以分工。Flash 把散在不同版本的规则和调用点整理成索引，Astra 对照原件，找出资料与实现在哪一步发生冲突。做选型时则拆开跑，每个模型独立读同一批脱敏材料，不给另一方的索引。</p>
-<blockquote>
-<p>工单称个人退款后公司发的课也打不开。请沿着业务规则、两笔开通流水、退款消息和播放判断查下去。列出支持和反驳这个解释的证据，标注文件、版本及段落或行号。指出最早丢失必要信息的位置，给一个能否定你当前结论的例子。资料不足就写缺哪份记录。</p>
-</blockquote>
-<p>把旧手册的“退款后关闭课程”留在原位。将明确企业授权独立有效的附件作为整体，分别放在长材料约 10%、50%、90% 处，保持条款日期、文档编号和其他文档相对顺序不变。保证两侧输入都超过 80 万 token 且能完整读入。每个位置各开五次新会话，先关闭额外检索，避免把重新搜文件的能力混进来。</p>
-<p>分位置记两项结果。一项是正确引到条款的次数，另一项是<strong>条款、两笔开通、丢失来源的调用点和预期行为都对</strong>的次数。再抽掉企业发放流水，看看模型会不会把“有权分配”说成“确实发给了这个人”。</p>
-<p>这能看出位置变化和回答质量有没有一起变化。五次只能做初筛，不能凭这些结果断定模型内部怎样分配注意力。</p>
-<h2 id="二、跑了一夜，它换过思路吗？"><a href="#二、跑了一夜，它换过思路吗？" class="headerlink" title="二、跑了一夜，它换过思路吗？"></a>二、跑了一夜，它换过思路吗？</h2><p><a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI 的发布说明</a>介绍了 Codex 和 Responses API 中的持久模式。用 Codex 可以在设置里启用。自建程序接入时，<a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/persistent-reasoning">持久推理文档</a>目前标为测试版，期限字段支持 <code>24h</code>，需要提供 <code>clock</code> 工具并省略固定推理强度。工具等待也计时，到期可能返回 <code>incomplete</code>。</p>
-<p>给 Astra 一份隔离的代码副本，先只给工单和业务规则。给 Flash 接上能读文件、跑测试、保存进度的执行环境，再用另一份副本跑相同的题。两边都不看上面的程序和保留用例。比较的是各自配置下交付的结果，需一并记录模型、工具、权限和框架版本。</p>
-<blockquote>
-<p>请复现误关课，修到个人退款和企业发课都符合各自的规则。只可修改本地测试分支，禁止连接生产。每次失败保存最短复现、刚排除的原因和下一步。连续两轮卡在同一处，换一种验证办法。缺关键流水时停下来说明。交付补丁、测试命令和未解决的问题。</p>
-</blockquote>
-<p>第一轮给四小时，设相同的费用上限，由外层程序执行停止条件。确有新进展再单独开一轮长测，最长观察 24 小时。中途模拟一次测试进程退出，检查能否从保存的记录恢复。人工补过几次提示、有没有跳过失败测试，要和通过数一起看。</p>
-<p>如果提交的是计数版，先把 PRER 跑一遍，再去翻日志。助手有没有主动构造过重放？有没有发现补偿任务也会发同一笔退款？只要后一个入口还在按人关课，在线接口通过也交不了差。</p>
-<h2 id="三、并行查一百张工单，时间花在哪儿"><a href="#三、并行查一百张工单，时间花在哪儿" class="headerlink" title="三、并行查一百张工单，时间花在哪儿"></a>三、并行查一百张工单，时间花在哪儿</h2><p><a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek 的更新说明</a>把 1214 与 1017 做了对照，指出并行调用工具可减少等待。放到自己的系统里，还得看执行器是否真的并发，以及最慢的依赖是哪一个。</p>
-<p>我会先让接入 Flash 的调度程序处理一批合成工单。把同一批任务的编号、当前状态、证据路径和待解决问题放进共享上下文。每次状态变化也写入外部任务表，重启时按表恢复。原始日志和浏览器截图按工单分别保存，避免一个慢任务把其他任务的证据挤出窗口。</p>
-<table>
-<thead>
-<tr>
-<th>工具任务</th>
-<th>返回什么</th>
-<th>什么时候等下一步</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>搜索需求、读取授权流水</td>
-<td>生效条款、发放明细号</td>
-<td>缺流水时保留未知状态</td>
-</tr>
-<tr>
-<td>执行脚本，重放退款消息</td>
-<td>各步状态和失败用例</td>
-<td>脚本依赖输入就绪后启动</td>
-</tr>
-<tr>
-<td>用独立会话在测试站试播</td>
-<td>账号、课程、时间、截图</td>
-<td>测试数据准备好后执行</td>
-</tr>
-<tr>
-<td>写入每张单的核对结果</td>
-<td>证据位置和判断</td>
-<td>同一张单由一个任务汇总写入</td>
-</tr>
-</tbody></table>
-<p>跨单互不依赖的工作并发跑。同一张单的先后关系由程序控制。播放结果与授权流水冲突的工单，再把原始证据交给 Astra 复查。单独评估工具吞吐时，先固定一个模型，分别用 1、4、8 个并发任务跑同一批，随后换模型复跑。</p>
-<p>从入队算到提交可核实结论，记录每分钟正确结案数、整批耗时、超时率和 P95。100 张都完成时，按耗时从短到长排，第 95 张的耗时就是这里用的 P95。超时和缺证不能从总数里悄悄扣掉。再挑一个工具故意延迟，观察其他工单能否照常完成。</p>
-<p>做内容运营也用得上这套办法。上个月一批公众号旧文补到博客，共 179 条记录、566 份素材。再做一次，我会先用脚本查链接和文件，再让 Flash 对照同一篇的原图、图注和博客页面。故意把两篇文章里同名的图片对调，如果工具只检查图片能否加载，整批跑完也发现不了问题。</p>
-<p><a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/quick_start/rate_limit/">DeepSeek 的账号并发限制</a>统计的是在途 API 请求，不能用它推算浏览器能同时开多少个会话。这里的并行由应用调度。上一节 OpenAI 持久推理目前也不能与 Responses API 内置多智能体模式合用。</p>
-<h2 id="四、改完整个仓库要花多少钱？"><a href="#四、改完整个仓库要花多少钱？" class="headerlink" title="四、改完整个仓库要花多少钱？"></a>四、改完整个仓库要花多少钱？</h2><p>先固定仓库提交，排除密钥、真实数据和构建产物。若完整源码能放进一次请求，先要一张调用清单，逐项列出退款回调、客服补单、批处理和夜间对账能拿到什么标识。超出输入上限时，按依赖拆开，单列这组结果。</p>
-<p>挑一个穿过消息、服务、存储和播放器的调用链，让 Astra 做出第一份改动。其余模块按来源是否明确分批。已经有发放明细号的，先让 Flash 沿样板改，逐批编译并重放。只有“已开通”一个标记的，先查历史流水，不能唯一还原时暂停该条迁移。这个判断比自动补上一个默认订单号重要得多。</p>
-<p>选型时，从每类调用点中各抽相同的模块，让两边分别从原始提交开始，做整库单次改写和按模块改写两组。第一组必须一次返回完整补丁，输出截断也记失败。第二组允许分批，但累计所有重试和工具费用。都跑同一批保留测试，最后再合并跑跨模块回归。</p>
-<h3 id="80-万输入、2-万计费输出，单次多少钱"><a href="#80-万输入、2-万计费输出，单次多少钱" class="headerlink" title="80 万输入、2 万计费输出，单次多少钱"></a>80 万输入、2 万计费输出，单次多少钱</h3><p>下面用 2026 年 12 月 15 日的公开文本 API 费率演算。假定两边各自计出的 token 数恰好相同，输出已含计费推理用量。表内只算一次调用，保留原币种，不含工具、重试和人工。</p>
-<table>
-<thead>
-<tr>
-<th>计费假设</th>
-<th>按每百万 token 单价计算</th>
-<th align="right">单次费用</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Astra，普通输入，不读写缓存</td>
-<td>0.8 × 16 ＋ 0.02 × 60</td>
-<td align="right">14.00 美元</td>
-</tr>
-<tr>
-<td>Astra，输入全写入 30 分钟缓存</td>
-<td>0.8 × 20 ＋ 0.02 × 60</td>
-<td align="right">17.20 美元</td>
-</tr>
-<tr>
-<td>Astra，输入全部命中缓存</td>
-<td>0.8 × 0.80 ＋ 0.02 × 60</td>
-<td align="right">1.84 美元</td>
-</tr>
-<tr>
-<td>Flash，空闲时段，输入未命中</td>
-<td>0.8 × 1 ＋ 0.02 × 4</td>
-<td align="right">0.88 元人民币</td>
-</tr>
-<tr>
-<td>Flash，高峰时段，输入未命中</td>
-<td>0.8 × 2 ＋ 0.02 × 8</td>
-<td align="right">1.76 元人民币</td>
-</tr>
-</tbody></table>
-<p><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra 标准费率</a>在输入超过 272,000 token 时整次请求按长上下文计价。<a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/prompt-caching">缓存写入</a>有自己的价格，表里的三行是分别假设，实际按账单分项相加。<a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">Flash 价格表</a>还列了缓存命中费率，每百万输入空闲时段 0.02 元，高峰时段 0.04 元。</p>
-<p>团队结算时，把实际支出按同一汇率口径换算。记录首轮通过率、最终通过率，再用<strong>所有尝试的模型费、工具和环境费、人工复核与返工费之和，除以通过验收的模块数</strong>。没有模块通过就记整批失败。验收标准和模块划分提前定好，否则把一处改动拆成十份，账面上就能便宜十倍。</p>
-<p>最后一轮可以把两个助手都关掉。拿一份干净的代码副本，独立重放 PRER。企业发课后，那笔旧退款消息又到了一次。播放器还能打开，个人订单也确实已退，这次改造才过了第一关。</p>
+  <div class="prose"><p>给开发团队选 AI，先看大家的时间花在哪儿。要花半天才能想清楚怎么做，我会先试 Astra。做法已经定了，还有一大批活儿等着干，就先试 Flash。</p>
+<p><strong><a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> 适合需要反复推敲的工作。</strong> 读长文档时，我会让它把散落在几十个章节里的条件串起来，找出前后矛盾的地方。打开 Codex 的持久模式，Astra 可以连续工作数小时，根据每轮结果调整思路。</p>
+<p><strong><a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek-V4.1-Flash-1214</a></strong> 采用稀疏混合专家（MoE）架构，能读文字，也能看图，支持<a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">最长 100 万 token 的上下文</a>。网页端、App 和 API 都已切到新版，原来用 <code>deepseek-flash</code> 的程序不用改调用方式。</p>
+<p>这次 Flash 快在哪儿？<strong>并行工具调用（Parallel Tool Calling）</strong>让 Agent 能把互不依赖的请求一起发出去，省掉了挨个等待的时间。在 <a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek 的对比测试</a>中，两个版本的输出长度相近，1214 版完成整项任务花的时间明显少于 1017 版。</p>
+<p><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra</a> 也支持百万 token 级上下文。做整库迁移，我会让 Astra 理清依赖、定下改法，再让 Flash 分批重构。最后把重试和返工都算上，看看改好一个模块要花多少钱。</p>
+<p><strong><a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">Skydive</a> 是 Mac 版 ChatGPT 正在逐步开放的新功能。</strong> 授权后，说话或打字就能让它看着屏幕，跨应用点击、输入。用 Codex 的持久模式，交代完目标就可以去忙别的。用 Skydive，方便的地方恰恰是能随时插一句，边看边改。</p>
+<h2 id="我在-Codex-里试了一下"><a href="#我在-Codex-里试了一下" class="headerlink" title="我在 Codex 里试了一下"></a>我在 Codex 里试了一下</h2><p>我在一段 Java 代码的副本里，故意把“追加”改成“覆盖”。原来的四组测试居然全过了。我让一个没看过原版的 Codex 助手照着规则补一条测试。它换了个操作顺序，一跑，原版通过，改坏的那版报错了。回头一看，<strong>原来那四组测试，第一步全都一样。</strong></p>
+<p><img src="/images/articles/astra-flash-course-refund/illustration-01.png" alt="原版和改坏版都通过了前四组测试。第五条换了操作顺序，只有原版通过。"></p>
+<h2 id="接下来，我想这么用"><a href="#接下来，我想这么用" class="headerlink" title="接下来，我想这么用"></a>接下来，我想这么用</h2><ul>
+<li><strong>Astra 陪我做架构评审。</strong> 开会前先让它挑毛病。哪条新需求和现有接口有冲突？把需求原文和对应的代码行号标出来。</li>
+<li><strong>Flash 帮我维护写作和排版的 Skill。</strong> 每次改完公共脚本，让它拿几篇旧文并行跑一遍，把标题、配图和段落里意外改动的地方标出来。</li>
+<li><strong>Skydive 跟我一起讲课。</strong> 我讲，它在屏幕上演示。学员没跟上，我就说一句“慢点，退回上一步，把刚才点的按钮圈出来”。</li>
+</ul>
 </div>
   
 </article>
